@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Cesto Aramado | Gondopar FLEXPRO</title>
+<title>Cesto Aramado | FLEXPRO | Gondopar</title>
 
 <style>
 :root{
@@ -25,8 +25,6 @@ body{
 }
 
 a{color:inherit}
-
-/* CABEÇALHO */
 
 .cabecalho{
   background:rgba(255,255,255,.94);
@@ -95,8 +93,6 @@ a{color:inherit}
   background:#f2f9fd;
 }
 
-/* CONTEÚDO */
-
 .conteudo{
   max-width:1300px;
   margin:auto;
@@ -122,8 +118,6 @@ h1{
   font-size:15px;
   line-height:1.7;
 }
-
-/* VISUALIZADOR PRINCIPAL */
 
 .painel{
   overflow:hidden;
@@ -178,7 +172,7 @@ h1{
   height:min(72vw,760px);
   min-height:350px;
   border:0;
-  background:#ffffff;
+  background:white;
 }
 
 .instrucao{
@@ -201,8 +195,6 @@ h1{
 .abrir-externo:hover{
   text-decoration:underline;
 }
-
-/* BLOCOS DE INFORMAÇÕES */
 
 .bloco{
   margin-top:28px;
@@ -285,8 +277,6 @@ h1{
   color:var(--azul-claro);
 }
 
-/* DIMENSÕES */
-
 .modelo-dimensoes{
   margin:0 0 15px;
   color:var(--azul-claro);
@@ -294,6 +284,8 @@ h1{
   font-weight:700;
   letter-spacing:1px;
 }
+
+/* DIMENSÕES */
 
 .tabela{
   width:100%;
@@ -321,8 +313,6 @@ h1{
 .tabela tr:last-child td{
   border-bottom:0;
 }
-
-/* RODAPÉ */
 
 footer{
   padding:28px;
@@ -381,26 +371,16 @@ footer{
     min-height:0;
   }
 
-  .bloco{
-    padding:20px;
-  }
-
-  .modelos{
-    gap:10px;
-  }
+  .bloco{padding:20px}
+  .modelos{gap:10px}
 
   .modelo{
     min-height:130px;
     padding:15px 8px;
   }
 
-  .modelo-nome{
-    font-size:11px;
-  }
-
-  .modelo-status{
-    font-size:10px;
-  }
+  .modelo-nome{font-size:11px}
+  .modelo-status{font-size:10px}
 
   .tabela th,
   .tabela td{
@@ -408,9 +388,7 @@ footer{
     font-size:12px;
   }
 
-  .tabela th{
-    width:140px;
-  }
+  .tabela th{width:140px}
 }
 
 @media(max-width:420px){
@@ -475,7 +453,7 @@ footer{
     explore cada opção em 360° e consulte suas dimensões.
   </p>
 
-  <!-- VISUALIZADOR PRINCIPAL -->
+  <!-- VISUALIZADOR 360 -->
 
   <section class="painel" id="painel360">
 
@@ -526,7 +504,7 @@ footer{
 
   </section>
 
-  <!-- SELEÇÃO DE MODELOS -->
+  <!-- MODELOS DISPONÍVEIS -->
 
   <section class="bloco">
 
@@ -541,22 +519,21 @@ footer{
         aria-pressed="true">
 
         <svg
-          viewBox="0 0 24 24"
+          viewBox="0 0 48 48"
           fill="none"
-          stroke-width="1.5"
-          stroke-linecap="round"
+          stroke-width="2"
           stroke-linejoin="round"
           aria-hidden="true">
 
-          <path d="M3 7h18l-2 10H5L3 7Z"/>
-          <path d="M8 7V4h8v3"/>
-          <path d="M9 8v8M15 8v8"/>
-          <path d="M6 17v4M18 17v4"/>
+          <path d="M5 12H43L38 31H10Z"/>
+          <path d="M12 31V42M36 31V42"/>
+          <path d="M16 12L18 31M24 12V31M32 12L30 31"/>
+          <path d="M8 21H40"/>
 
         </svg>
 
         <span class="modelo-nome">
-          CESTO ARAMADO
+          ARAMADO
         </span>
 
         <span class="modelo-status">
@@ -572,24 +549,23 @@ footer{
         aria-pressed="false">
 
         <svg
-          viewBox="0 0 24 24"
+          viewBox="0 0 48 48"
           fill="none"
-          stroke-width="1.5"
-          stroke-linecap="round"
+          stroke-width="2"
           stroke-linejoin="round"
           aria-hidden="true">
 
-          <path d="M3 3h18l-2 7H5L3 3Z"/>
-          <path d="M3 13h18l-2 7H5l-2-7Z"/>
-          <path d="M5 10v3M19 10v3"/>
-          <path d="M5 20v2M19 20v2"/>
-          <path d="M9 4v5M15 4v5"/>
-          <path d="M9 14v5M15 14v5"/>
+          <path d="M5 5H43L39 18H9Z"/>
+          <path d="M5 25H43L39 38H9Z"/>
+          <path d="M12 18V25M36 18V25"/>
+          <path d="M12 38V45M36 38V45"/>
+          <path d="M17 5L19 18M24 5V18M31 5L29 18"/>
+          <path d="M17 25L19 38M24 25V38M31 25L29 38"/>
 
         </svg>
 
         <span class="modelo-nome">
-          CESTO ARAMADO 2 ANDARES
+          ARAMADO 2 ANDARES
         </span>
 
         <span class="modelo-status">
@@ -602,7 +578,7 @@ footer{
 
   </section>
 
-  <!-- DIMENSÕES DINÂMICAS -->
+  <!-- DIMENSÕES -->
 
   <section class="bloco">
 
@@ -611,34 +587,32 @@ footer{
     <p
       class="modelo-dimensoes"
       id="nomeDimensoes">
+
       CESTO ARAMADO
+
     </p>
 
-    <table class="tabela" aria-live="polite">
+    <table class="tabela">
 
-      <tbody>
+      <tr>
+        <th>Profundidade (P)</th>
+        <td id="profundidade">650 mm</td>
+      </tr>
 
-        <tr>
-          <th scope="row">Profundidade</th>
-          <td id="profundidade">550 mm</td>
-        </tr>
+      <tr>
+        <th>Largura (L)</th>
+        <td id="largura">1000 mm</td>
+      </tr>
 
-        <tr>
-          <th scope="row">Largura</th>
-          <td id="largura">1000 mm</td>
-        </tr>
+      <tr>
+        <th>Altura (A)</th>
+        <td id="altura">900 mm</td>
+      </tr>
 
-        <tr>
-          <th scope="row">Altura</th>
-          <td id="altura">900 mm</td>
-        </tr>
-
-        <tr>
-          <th scope="row">Estrutura</th>
-          <td id="estrutura">Aço</td>
-        </tr>
-
-      </tbody>
+      <tr>
+        <th>Estrutura</th>
+        <td id="estrutura">Aço</td>
+      </tr>
 
     </table>
 
@@ -652,7 +626,7 @@ footer{
 
 <script>
 
-/* CONFIGURAÇÃO DOS MODELOS */
+/* CADASTRO DOS MODELOS */
 
 const modelos = {
 
@@ -660,12 +634,14 @@ const modelos = {
 
     nome:"CESTO ARAMADO",
 
-    arquivo:
-      "../KeyShotXR/CESTO_ARAMADO_FLEXPRO.12.html",
+    arquivo:"../KeyShotXR/CESTO%20ARAMADO.48.html",
 
-    profundidade:"550 mm",
+    profundidade:"650 mm",
+
     largura:"1000 mm",
+
     altura:"900 mm",
+
     estrutura:"Aço"
 
   },
@@ -674,12 +650,14 @@ const modelos = {
 
     nome:"CESTO ARAMADO 2 ANDARES",
 
-    arquivo:
-      "../KeyShotXR/CESTO%20ARAMADO%202%20ANDARES.13.html",
+    arquivo:"../KeyShotXR/CESTO%20ARAMADO%202%20ANDARES.13.html",
 
     profundidade:"650 mm",
+
     largura:"1000 mm",
+
     altura:"900 mm",
+
     estrutura:"Aço"
 
   }
@@ -700,9 +678,9 @@ const botoes =
 
 let modeloAtual = null;
 
-/* ALTERAR MODELO PRINCIPAL */
+/* TROCA DE MODELO */
 
-function selecionarModelo(id,rolarPagina = false){
+function selecionarModelo(id,rolarPagina=false){
 
   const modelo = modelos[id];
 
@@ -712,10 +690,11 @@ function selecionarModelo(id,rolarPagina = false){
 
   modeloAtual = id;
 
-  const url360 = new URL(
-    modelo.arquivo,
-    document.baseURI
-  ).href;
+  const url360 =
+    new URL(
+      modelo.arquivo,
+      document.baseURI
+    ).href;
 
   visualizador.src = url360;
 
@@ -727,29 +706,24 @@ function selecionarModelo(id,rolarPagina = false){
   nomeVisualizador.textContent =
     modelo.nome;
 
-  /* ATUALIZAR DIMENSÕES */
-
   document.getElementById(
     "nomeDimensoes"
   ).textContent = modelo.nome;
 
-  document.getElementById(
-    "profundidade"
-  ).textContent = modelo.profundidade;
-
-  document.getElementById(
-    "largura"
-  ).textContent = modelo.largura;
-
-  document.getElementById(
-    "altura"
-  ).textContent = modelo.altura;
-
-  document.getElementById(
+  const campos = [
+    "profundidade",
+    "largura",
+    "altura",
     "estrutura"
-  ).textContent = modelo.estrutura;
+  ];
 
-  /* ATUALIZAR BOTÕES */
+  campos.forEach(campo => {
+
+    document.getElementById(
+      campo
+    ).textContent = modelo[campo];
+
+  });
 
   botoes.forEach(botao => {
 
@@ -791,7 +765,7 @@ function selecionarModelo(id,rolarPagina = false){
 
 }
 
-/* EVENTOS DOS BOTÕES */
+/* EVENTOS */
 
 botoes.forEach(botao => {
 
