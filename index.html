@@ -178,7 +178,9 @@ h1{
   background:white;
 }
 
-.painel-filtros.aberto{display:block}
+.painel-filtros.aberto{
+  display:block;
+}
 
 .painel-filtros h2{
   font-size:12px;
@@ -383,7 +385,9 @@ footer{
     margin:auto;
   }
 
-  .card-conteudo{padding:17px}
+  .card-conteudo{
+    padding:17px;
+  }
 
 }
 
@@ -398,6 +402,7 @@ footer{
   <div class="cabecalho">
 
     <div>
+
       <img
         id="logo"
         class="logo"
@@ -407,6 +412,7 @@ footer{
       <span id="logoTexto" class="logo-texto">
         GONDOPAR
       </span>
+
     </div>
 
     <div class="marca">
@@ -511,8 +517,10 @@ const logo = document.getElementById("logo");
 const logoTexto = document.getElementById("logoTexto");
 
 logo.onerror = function(){
+
   logo.style.display = "none";
   logoTexto.style.display = "block";
+
 };
 
 if(logo.complete && logo.naturalWidth === 0){
@@ -876,9 +884,9 @@ const dadosProdutos = [
 
   [
     "Cesto MDF",
-    null,
+    "AMBIENTAÇÃO_CESTO MDF",
     "cestos",
-    null
+    "produtos/cesto-mdf.html"
   ],
 
   [
