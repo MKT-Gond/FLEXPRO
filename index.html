@@ -1028,7 +1028,14 @@ function criarImagem(nomeImagem){
     document.createElement("img");
 
   img.alt = nomeImagem;
-  img.loading = "lazy";
+ img.loading = "lazy";
+
+/* AJUSTE DA IMAGEM DO PORTA ENCARTE */
+
+if(nomeImagem === "AMBIENTAÇÃO_PORTA ENCARTE"){
+  img.style.objectFit = "contain";
+  img.style.objectPosition = "center";
+}
 
   const extensoes = [
     ".png",
