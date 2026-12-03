@@ -909,8 +909,6 @@ const dadosProdutos = [
     null
   ],
 
-  /* MOBILIÁRIO DESCARTE ATUALIZADO */
-
   [
     "Mobiliário Descarte",
     "AMBIENTAÇÃO_DESCARTE",
@@ -918,18 +916,13 @@ const dadosProdutos = [
     "produtos/mobiliario-descarte.html"
   ],
 
-  [
-    "Display de Balcão Grande",
-    null,
-    "acessorios",
-    null
-  ],
+  /* DISPLAY DE BALCÃO UNIFICADO */
 
   [
-    "Display de Balcão Pequeno",
+    "Display de Balcão",
     null,
     "acessorios",
-    null
+    "produtos/display-balcao.html"
   ],
 
   [
@@ -1150,7 +1143,10 @@ function criarCard(produto){
 
   abrir.className = "abrir";
 
-  if(produto.categoria === "suportes"){
+  if(
+    produto.categoria === "suportes" ||
+    produto.pagina === "produtos/display-balcao.html"
+  ){
 
     descricao.textContent =
       "Conheça os modelos disponíveis.";
