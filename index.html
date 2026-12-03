@@ -869,34 +869,13 @@ const dadosProdutos = [
     "produtos/cesto-aramado.html"
   ],
 
-  /* SUPORTES PARA MONITOR */
+  /* SUPORTES PARA MONITOR UNIFICADOS */
 
   [
-    "Suporte Simples",
+    "Suportes para Monitor",
     null,
     "suportes",
-    null
-  ],
-
-  [
-    "Suporte Duplo",
-    null,
-    "suportes",
-    null
-  ],
-
-  [
-    "Suporte Simples + Numeração",
-    null,
-    "suportes",
-    null
-  ],
-
-  [
-    "Suporte Duplo + Numeração",
-    null,
-    "suportes",
-    null
+    "produtos/suportes-monitor.html"
   ],
 
   /* ACESSÓRIOS E COMPLEMENTOS */
@@ -1163,18 +1142,30 @@ function criarCard(produto){
   const descricao =
     document.createElement("p");
 
-  descricao.textContent = produto.pagina
-    ? "Visualização interativa do produto."
-    : "Página do produto em preparação.";
-
   const abrir =
     document.createElement("span");
 
   abrir.className = "abrir";
 
-  abrir.textContent = produto.pagina
-    ? "EXPLORAR EM 360° →"
-    : "EM PREPARAÇÃO →";
+  if(produto.categoria === "suportes"){
+
+    descricao.textContent =
+      "Conheça os modelos disponíveis.";
+
+    abrir.textContent =
+      "CONHECER MODELOS →";
+
+  }else{
+
+    descricao.textContent = produto.pagina
+      ? "Visualização interativa do produto."
+      : "Página do produto em preparação.";
+
+    abrir.textContent = produto.pagina
+      ? "EXPLORAR EM 360° →"
+      : "EM PREPARAÇÃO →";
+
+  }
 
   conteudo.appendChild(categoria);
   conteudo.appendChild(titulo);
