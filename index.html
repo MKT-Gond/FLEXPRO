@@ -1039,7 +1039,19 @@ function criarImagem(nomeImagem){
   img.alt = nomeImagem;
   img.loading = "lazy";
 
-  /* PRESERVAR O PÉ DO PORTA ENCARTE */
+  /* PRESERVAR A BASE DO PORTA ENCARTE E DO TOTEM */
+
+if(
+  nomeImagem === "AMBIENTAÇÃO_PORTA ENCARTE" ||
+  nomeImagem === "AMBIENTAÇÃO_TOTEM TABLET"
+){
+
+  img.classList.add("porta-encarte");
+
+  img.style.objectFit = "cover";
+  img.style.objectPosition = "center bottom";
+
+}
 
   if(nomeImagem === "AMBIENTAÇÃO_PORTA ENCARTE"){
 
