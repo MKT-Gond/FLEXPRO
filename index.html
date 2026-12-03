@@ -909,11 +909,13 @@ const dadosProdutos = [
     null
   ],
 
+  /* PORTA ENCARTE ATUALIZADO */
+
   [
     "Porta Encarte",
-    null,
+    "AMBIENTAÇÃO_PORTA ENCARTE",
     "acessorios",
-    null
+    "produtos/porta-encarte.html"
   ],
 
   [
@@ -1130,6 +1132,16 @@ function criarCard(produto){
 
     abrir.textContent =
       "CONHECER MODELOS →";
+
+  }else if(
+    produto.pagina === "produtos/porta-encarte.html"
+  ){
+
+    descricao.textContent =
+      "Conheça o produto e suas dimensões.";
+
+    abrir.textContent =
+      "CONHECER PRODUTO →";
 
   }else{
 
