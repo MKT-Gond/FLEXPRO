@@ -178,9 +178,7 @@ h1{
   background:white;
 }
 
-.painel-filtros.aberto{
-  display:block;
-}
+.painel-filtros.aberto{display:block}
 
 .painel-filtros h2{
   font-size:12px;
@@ -261,10 +259,12 @@ h1{
   object-position:center;
 }
 
-/* PRESERVAR A BASE DO PORTA ENCARTE E TOTEM */
+/* ENQUADRAMENTO ESPECIAL */
+/* PRESERVAR A BASE DOS PRODUTOS */
 
 .card-imagem img.porta-encarte,
-.card-imagem img.totem-tablet{
+.card-imagem img.totem-tablet,
+.card-imagem img.cesto-mdf{
   object-fit:cover;
   object-position:center bottom;
 }
@@ -393,9 +393,7 @@ footer{
     margin:auto;
   }
 
-  .card-conteudo{
-    padding:17px;
-  }
+  .card-conteudo{padding:17px}
 
 }
 </style>
@@ -861,6 +859,8 @@ const dadosProdutos = [
     "produtos/cesto-aco.html"
   ],
 
+  /* CESTO MDF - ENQUADRAMENTO CORRIGIDO */
+
   [
     "Cesto MDF",
     "AMBIENTAÇÃO_CESTO MDF",
@@ -914,16 +914,12 @@ const dadosProdutos = [
     "produtos/display-balcao.html"
   ],
 
-  /* TOTEM PARA TABLET COM 360 */
-
   [
     "Totem para Tablet",
     "AMBIENTAÇÃO_TOTEM TABLET",
     "acessorios",
     "produtos/totem-tablet.html"
   ],
-
-  /* PORTA ENCARTE COM 360 */
 
   [
     "Porta Encarte",
@@ -1060,6 +1056,17 @@ function criarImagem(nomeImagem){
   if(nomeImagem === "AMBIENTAÇÃO_TOTEM TABLET"){
 
     img.classList.add("totem-tablet");
+
+    img.style.objectFit = "cover";
+    img.style.objectPosition = "center bottom";
+
+  }
+
+  /* PRESERVAR A BASE DO CESTO MDF */
+
+  if(nomeImagem === "AMBIENTAÇÃO_CESTO MDF"){
+
+    img.classList.add("cesto-mdf");
 
     img.style.objectFit = "cover";
     img.style.objectPosition = "center bottom";
