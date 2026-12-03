@@ -1,0 +1,850 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Suportes para Monitor | FLEXPRO | Gondopar</title>
+
+<style>
+:root{
+  --azul:#092d59;
+  --azul-claro:#2582a5;
+  --cinza:#698197;
+  --borda:#dbe9f0;
+}
+
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  min-height:100vh;
+  font-family:Arial,Helvetica,sans-serif;
+  color:var(--azul);
+  background:linear-gradient(125deg,#f8fcff,#eaf8fc 50%,#e0f3f9);
+}
+
+a{color:inherit}
+
+.cabecalho{
+  background:rgba(255,255,255,.94);
+  border-bottom:1px solid var(--borda);
+}
+
+.cabecalho-interno{
+  max-width:1500px;
+  margin:auto;
+  padding:22px 35px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+}
+
+.marca{
+  display:flex;
+  align-items:center;
+  gap:25px;
+}
+
+.logo{
+  display:block;
+  width:210px;
+  max-height:70px;
+  object-fit:contain;
+}
+
+.divisoria{
+  width:1px;
+  height:48px;
+  background:#d0e0e9;
+}
+
+.marca-texto{
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+}
+
+.marca-texto strong{
+  font-size:22px;
+  font-weight:800;
+  letter-spacing:4px;
+}
+
+.marca-texto span{
+  font-size:11px;
+  color:var(--cinza);
+  letter-spacing:1.5px;
+}
+
+.voltar{
+  padding:14px 22px;
+  border:1px solid var(--borda);
+  border-radius:12px;
+  background:white;
+  text-decoration:none;
+  font-size:12px;
+  font-weight:700;
+  white-space:nowrap;
+}
+
+.voltar:hover{background:#f2f9fd}
+
+.conteudo{
+  max-width:1300px;
+  margin:auto;
+  padding:42px 25px 75px;
+}
+
+.categoria{
+  color:var(--azul-claro);
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:2px;
+}
+
+h1{
+  margin:15px 0;
+  font-size:clamp(30px,4vw,48px);
+  letter-spacing:-1px;
+}
+
+.descricao{
+  margin:0 0 30px;
+  color:var(--cinza);
+  font-size:15px;
+  line-height:1.7;
+}
+
+.painel{
+  overflow:hidden;
+  border:1px solid var(--borda);
+  border-radius:17px;
+  background:white;
+  box-shadow:0 15px 35px rgba(9,45,89,.07);
+}
+
+.painel-cabecalho{
+  min-height:60px;
+  padding:18px 24px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+  border-bottom:1px solid var(--borda);
+  background:#f9fcfe;
+}
+
+.painel-titulo{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:1px;
+}
+
+.indicador{
+  width:9px;
+  height:9px;
+  flex-shrink:0;
+  border-radius:50%;
+  background:#24b6d2;
+}
+
+.painel-tipo{
+  color:var(--cinza);
+  font-size:12px;
+  white-space:nowrap;
+}
+
+.visualizador-area{
+  padding:15px;
+  background:white;
+}
+
+.visualizador{
+  display:block;
+  width:100%;
+  height:min(72vw,760px);
+  min-height:350px;
+  border:0;
+  background:white;
+}
+
+.preparacao{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:20px;
+  min-height:450px;
+  padding:30px;
+  border:1px dashed #c5dce7;
+  border-radius:12px;
+  background:#f7fbfd;
+  color:#91adba;
+  text-align:center;
+}
+
+.preparacao svg{
+  width:85px;
+  height:85px;
+  stroke:#91adba;
+}
+
+.preparacao strong{
+  font-size:14px;
+  letter-spacing:1px;
+}
+
+.preparacao span{
+  font-size:12px;
+  color:var(--cinza);
+}
+
+.instrucao{
+  padding:0 20px 15px;
+  color:var(--cinza);
+  text-align:center;
+  font-size:12px;
+}
+
+.abrir-externo{
+  display:block;
+  width:fit-content;
+  margin:0 auto 25px;
+  color:var(--azul-claro);
+  font-size:12px;
+  font-weight:700;
+  text-decoration:none;
+}
+
+.bloco{
+  margin-top:28px;
+  padding:26px 30px;
+  border:1px solid var(--borda);
+  border-radius:17px;
+  background:rgba(255,255,255,.94);
+}
+
+.bloco h2{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  margin:0 0 20px;
+  font-size:19px;
+}
+
+.bloco h2::before{
+  content:"";
+  width:8px;
+  height:22px;
+  border-radius:4px;
+  background:#d80019;
+}
+
+.modelos{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:18px;
+}
+
+.modelo{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:12px;
+  min-height:160px;
+  padding:24px 15px;
+  border:2px solid var(--borda);
+  border-radius:12px;
+  background:#f8fcfe;
+  color:var(--azul);
+  font-family:inherit;
+  text-align:center;
+  cursor:pointer;
+  transition:all .2s ease;
+}
+
+.modelo:hover:not(:disabled){
+  border-color:var(--azul-claro);
+  background:#eef8fc;
+}
+
+.modelo.ativo{
+  border-color:var(--azul);
+  background:#edf6fb;
+}
+
+.modelo:disabled{
+  cursor:default;
+  opacity:.75;
+}
+
+.modelo svg{
+  width:65px;
+  height:55px;
+  stroke:var(--azul-claro);
+}
+
+.modelo-nome{
+  font-size:14px;
+  font-weight:700;
+}
+
+.modelo-status{
+  font-size:11px;
+  color:var(--cinza);
+  font-weight:700;
+}
+
+.modelo.ativo .modelo-status{
+  color:var(--azul-claro);
+}
+
+.tabela{
+  width:100%;
+  border-collapse:collapse;
+}
+
+.tabela th,
+.tabela td{
+  padding:17px 15px;
+  border-bottom:1px solid #e6edf2;
+  text-align:left;
+  font-size:14px;
+}
+
+.tabela th{
+  width:250px;
+  font-weight:700;
+}
+
+.tabela td{
+  color:var(--cinza);
+}
+
+.tabela tr:last-child th,
+.tabela tr:last-child td{
+  border-bottom:0;
+}
+
+footer{
+  padding:28px;
+  border-top:1px solid var(--borda);
+  color:var(--cinza);
+  text-align:center;
+  font-size:12px;
+}
+
+[hidden]{
+  display:none !important;
+}
+
+@media(max-width:700px){
+
+  .cabecalho-interno{padding:18px 15px}
+  .marca{gap:12px}
+  .logo{width:120px}
+  .divisoria{height:35px}
+
+  .marca-texto strong{
+    font-size:14px;
+    letter-spacing:2px;
+  }
+
+  .marca-texto span{
+    font-size:9px;
+    letter-spacing:0;
+  }
+
+  .voltar{
+    padding:11px;
+    font-size:10px;
+  }
+
+  .conteudo{padding:30px 15px 55px}
+  .painel-cabecalho{padding:15px 12px}
+
+  .painel-titulo,
+  .painel-tipo{font-size:10px}
+
+  .visualizador-area{padding:6px}
+
+  .visualizador{
+    height:430px;
+    min-height:0;
+  }
+
+  .preparacao{min-height:320px}
+  .bloco{padding:20px}
+  .modelos{gap:10px}
+
+  .modelo{
+    min-height:140px;
+    padding:15px 8px;
+  }
+
+  .modelo-nome{font-size:11px}
+  .modelo-status{font-size:10px}
+
+  .tabela th,
+  .tabela td{
+    padding:14px 8px;
+    font-size:12px;
+  }
+
+  .tabela th{width:140px}
+}
+
+@media(max-width:420px){
+
+  .logo{width:95px}
+  .marca{gap:8px}
+
+  .marca-texto strong{
+    font-size:12px;
+    letter-spacing:1px;
+  }
+
+  .marca-texto span{font-size:8px}
+
+}
+</style>
+</head>
+
+<body>
+
+<header class="cabecalho">
+  <div class="cabecalho-interno">
+
+    <div class="marca">
+
+      <a href="../index.html">
+        <img
+          class="logo"
+          src="../imagens/logo-gondopar.png"
+          alt="Gondopar">
+      </a>
+
+      <div class="divisoria"></div>
+
+      <div class="marca-texto">
+        <strong>FLEXPRO</strong>
+        <span>LINHA DE GÔNDOLAS</span>
+      </div>
+
+    </div>
+
+    <a class="voltar" href="../index.html">
+      ← CATÁLOGO
+    </a>
+
+  </div>
+</header>
+
+<main class="conteudo">
+
+  <div class="categoria">
+    LINHA FLEXPRO · SUPORTES PARA MONITOR
+  </div>
+
+  <h1>SUPORTES PARA MONITOR</h1>
+
+  <p class="descricao">
+    Conheça os modelos de suportes para monitor
+    da linha FLEXPRO, desenvolvidos para complementar
+    os mobiliários e organizar os pontos de atendimento.
+  </p>
+
+  <!-- VISUALIZADOR 360 -->
+
+  <section class="painel" id="painel360">
+
+    <div class="painel-cabecalho">
+
+      <div class="painel-titulo">
+        <span class="indicador"></span>
+
+        <span id="nomeVisualizador">
+          SUPORTES PARA MONITOR
+        </span>
+      </div>
+
+      <div class="painel-tipo">
+        KEYSHOTXR · 360°
+      </div>
+
+    </div>
+
+    <div class="visualizador-area">
+
+      <div class="preparacao" id="preparacao">
+
+        <svg
+          viewBox="0 0 80 80"
+          fill="none"
+          stroke-width="2"
+          stroke-linejoin="round"
+          aria-hidden="true">
+
+          <path d="M40 10L63 23V49L40 62L17 49V23Z"/>
+          <path d="M17 23L40 36L63 23"/>
+          <path d="M40 36V62"/>
+          <path d="M10 56C15 72 65 72 70 56"/>
+          <path d="M61 58L70 56L72 65"/>
+
+        </svg>
+
+        <strong>
+          VISUALIZAÇÃO 360° EM PREPARAÇÃO
+        </strong>
+
+        <span>
+          Em breve, explore os modelos interativos.
+        </span>
+
+      </div>
+
+      <iframe
+        id="visualizador"
+        class="visualizador"
+        title="Suporte para monitor em 360 graus"
+        allowfullscreen
+        hidden>
+      </iframe>
+
+    </div>
+
+    <p class="instrucao" id="instrucao" hidden>
+      Clique e arraste sobre o produto
+      para visualizar em 360°.
+    </p>
+
+    <a
+      id="abrir360"
+      class="abrir-externo"
+      target="_blank"
+      rel="noopener noreferrer"
+      hidden>
+
+      Abrir visualização 360° em nova guia
+
+    </a>
+
+  </section>
+
+  <!-- MODELOS -->
+
+  <section class="bloco">
+
+    <h2>MODELOS DISPONÍVEIS</h2>
+
+    <div class="modelos" id="listaModelos"></div>
+
+  </section>
+
+  <!-- DIMENSÕES -->
+
+  <section class="bloco">
+
+    <h2>DIMENSÕES DISPONÍVEIS</h2>
+
+    <table class="tabela">
+
+      <tr>
+        <th>Profundidade (P)</th>
+        <td id="profundidade">A definir</td>
+      </tr>
+
+      <tr>
+        <th>Largura (L)</th>
+        <td id="largura">A definir</td>
+      </tr>
+
+      <tr>
+        <th>Altura (A)</th>
+        <td id="altura">A definir</td>
+      </tr>
+
+      <tr>
+        <th>Estrutura</th>
+        <td id="estrutura">A definir</td>
+      </tr>
+
+    </table>
+
+  </section>
+
+</main>
+
+<footer>
+  Gondopar – soluções e mobiliários especiais
+</footer>
+
+<script>
+
+/* CADASTRO DOS MODELOS */
+
+const modelos = [
+
+  {
+    id:"simples",
+    nome:"SUPORTE SIMPLES",
+    arquivo:null,
+    duplo:false,
+    numeracao:false,
+    profundidade:"A definir",
+    largura:"A definir",
+    altura:"A definir",
+    estrutura:"A definir"
+  },
+
+  {
+    id:"duplo",
+    nome:"SUPORTE DUPLO",
+    arquivo:null,
+    duplo:true,
+    numeracao:false,
+    profundidade:"A definir",
+    largura:"A definir",
+    altura:"A definir",
+    estrutura:"A definir"
+  },
+
+  {
+    id:"simplesNumeracao",
+    nome:"SUPORTE SIMPLES + NUMERAÇÃO",
+    arquivo:null,
+    duplo:false,
+    numeracao:true,
+    profundidade:"A definir",
+    largura:"A definir",
+    altura:"A definir",
+    estrutura:"A definir"
+  },
+
+  {
+    id:"duploNumeracao",
+    nome:"SUPORTE DUPLO + NUMERAÇÃO",
+    arquivo:null,
+    duplo:true,
+    numeracao:true,
+    profundidade:"A definir",
+    largura:"A definir",
+    altura:"A definir",
+    estrutura:"A definir"
+  }
+
+];
+
+const visualizador =
+  document.getElementById("visualizador");
+
+const preparacao =
+  document.getElementById("preparacao");
+
+const abrir360 =
+  document.getElementById("abrir360");
+
+const instrucao =
+  document.getElementById("instrucao");
+
+const nomeVisualizador =
+  document.getElementById("nomeVisualizador");
+
+const listaModelos =
+  document.getElementById("listaModelos");
+
+let modeloAtual = null;
+
+/* ÍCONES */
+
+function criarIcone(modelo){
+
+  const monitores = modelo.duplo
+
+    ? `
+      <rect x="5" y="8" width="35" height="25" rx="2"/>
+      <rect x="50" y="8" width="35" height="25" rx="2"/>
+      <path d="M22 33V42H68V33"/>
+      <path d="M45 42V62"/>
+    `
+
+    : `
+      <rect x="22" y="8" width="46" height="30" rx="2"/>
+      <path d="M45 38V62"/>
+    `;
+
+  const numero = modelo.numeracao
+
+    ? `
+      <rect x="35" y="45" width="20" height="14"
+        rx="2" fill="white"/>
+      <text x="45" y="55" text-anchor="middle"
+        font-size="9" fill="#092d59"
+        stroke="none">01</text>
+    `
+
+    : "";
+
+  return `
+    <svg
+      viewBox="0 0 90 75"
+      fill="none"
+      stroke-width="2"
+      stroke-linejoin="round"
+      aria-hidden="true">
+
+      ${monitores}
+
+      <path d="M27 63H63"/>
+
+      ${numero}
+
+    </svg>
+  `;
+
+}
+
+/* CRIAR BOTÕES */
+
+function criarModelos(){
+
+  listaModelos.innerHTML = "";
+
+  modelos.forEach(modelo => {
+
+    const botao =
+      document.createElement("button");
+
+    botao.type = "button";
+    botao.className = "modelo";
+    botao.dataset.modelo = modelo.id;
+    botao.disabled = !modelo.arquivo;
+
+    botao.setAttribute("aria-pressed","false");
+
+    botao.innerHTML = `
+
+      ${criarIcone(modelo)}
+
+      <span class="modelo-nome">
+        ${modelo.nome}
+      </span>
+
+      <span class="modelo-status">
+        ${modelo.arquivo
+          ? "VISUALIZAR MODELO →"
+          : "EM PREPARAÇÃO"}
+      </span>
+
+    `;
+
+    botao.addEventListener("click",()=>{
+
+      selecionarModelo(modelo.id,true);
+
+    });
+
+    listaModelos.appendChild(botao);
+
+  });
+
+}
+
+/* SELECIONAR MODELO */
+
+function selecionarModelo(id,rolarPagina=false){
+
+  const modelo =
+    modelos.find(item => item.id === id);
+
+  if(!modelo || !modelo.arquivo || modeloAtual === id){
+    return;
+  }
+
+  modeloAtual = id;
+
+  const url360 =
+    new URL(modelo.arquivo,document.baseURI).href;
+
+  preparacao.hidden = true;
+  visualizador.hidden = false;
+  abrir360.hidden = false;
+  instrucao.hidden = false;
+
+  visualizador.src = url360;
+
+  visualizador.title =
+    modelo.nome + " em 360 graus";
+
+  abrir360.href = url360;
+
+  nomeVisualizador.textContent = modelo.nome;
+
+  [
+    "profundidade",
+    "largura",
+    "altura",
+    "estrutura"
+
+  ].forEach(campo => {
+
+    document.getElementById(campo).textContent =
+      modelo[campo];
+
+  });
+
+  document.querySelectorAll(".modelo").forEach(botao => {
+
+    const selecionado =
+      botao.dataset.modelo === id;
+
+    botao.classList.toggle("ativo",selecionado);
+
+    botao.setAttribute(
+      "aria-pressed",
+      String(selecionado)
+    );
+
+    botao.querySelector(".modelo-status").textContent =
+      selecionado
+      ? "MODELO SELECIONADO"
+      : botao.disabled
+        ? "EM PREPARAÇÃO"
+        : "VISUALIZAR MODELO →";
+
+  });
+
+  if(rolarPagina){
+
+    document.getElementById("painel360").scrollIntoView({
+      behavior:"smooth",
+      block:"start"
+    });
+
+  }
+
+}
+
+/* INICIALIZAÇÃO */
+
+criarModelos();
+
+const primeiroDisponivel =
+  modelos.find(modelo => modelo.arquivo);
+
+if(primeiroDisponivel){
+
+  selecionarModelo(primeiroDisponivel.id);
+
+}
+
+</script>
+
+</body>
+</html>
