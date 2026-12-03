@@ -178,7 +178,9 @@ h1{
   background:white;
 }
 
-.painel-filtros.aberto{display:block}
+.painel-filtros.aberto{
+  display:block;
+}
 
 .painel-filtros h2{
   font-size:12px;
@@ -259,9 +261,11 @@ h1{
   object-position:center;
 }
 
-/* ENQUADRAMENTO DO PORTA ENCARTE */
+/* ENQUADRAMENTO DO PORTA ENCARTE E TOTEM */
+/* PRESERVA A BASE E CORTA A PARTE SUPERIOR */
 
-.card-imagem img.porta-encarte{
+.card-imagem img.porta-encarte,
+.card-imagem img.totem-tablet{
   object-fit:cover;
   object-position:center bottom;
 }
@@ -390,7 +394,9 @@ footer{
     margin:auto;
   }
 
-  .card-conteudo{padding:17px}
+  .card-conteudo{
+    padding:17px;
+  }
 
 }
 </style>
@@ -909,7 +915,7 @@ const dadosProdutos = [
     "produtos/display-balcao.html"
   ],
 
-  /* TOTEM PARA TABLET - IMAGEM ATUALIZADA */
+  /* TOTEM PARA TABLET */
 
   [
     "Totem para Tablet",
@@ -1039,23 +1045,22 @@ function criarImagem(nomeImagem){
   img.alt = nomeImagem;
   img.loading = "lazy";
 
-  /* PRESERVAR A BASE DO PORTA ENCARTE E DO TOTEM */
-
-if(
-  nomeImagem === "AMBIENTAÇÃO_PORTA ENCARTE" ||
-  nomeImagem === "AMBIENTAÇÃO_TOTEM TABLET"
-){
-
-  img.classList.add("porta-encarte");
-
-  img.style.objectFit = "cover";
-  img.style.objectPosition = "center bottom";
-
-}
+  /* PRESERVAR A BASE DO PORTA ENCARTE */
 
   if(nomeImagem === "AMBIENTAÇÃO_PORTA ENCARTE"){
 
     img.classList.add("porta-encarte");
+
+    img.style.objectFit = "cover";
+    img.style.objectPosition = "center bottom";
+
+  }
+
+  /* PRESERVAR A BASE DO TOTEM PARA TABLET */
+
+  if(nomeImagem === "AMBIENTAÇÃO_TOTEM TABLET"){
+
+    img.classList.add("totem-tablet");
 
     img.style.objectFit = "cover";
     img.style.objectPosition = "center bottom";
