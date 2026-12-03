@@ -259,7 +259,6 @@ h1{
   object-position:center;
 }
 
-/* ENQUADRAMENTO ESPECIAL */
 /* PRESERVAR A BASE DOS PRODUTOS */
 
 .card-imagem img.porta-encarte,
@@ -859,8 +858,6 @@ const dadosProdutos = [
     "produtos/cesto-aco.html"
   ],
 
-  /* CESTO MDF - ENQUADRAMENTO CORRIGIDO */
-
   [
     "Cesto MDF",
     "AMBIENTAÇÃO_CESTO MDF",
@@ -893,11 +890,14 @@ const dadosProdutos = [
 
   /* ACESSÓRIOS E COMPLEMENTOS */
 
+  /* EXPOSITOR DE ESPARADRAPO */
+  /* PÁGINA DISPONÍVEL, SEM IMAGEM E SEM 360 */
+
   [
     "Expositor de Esparadrapo",
     null,
     "acessorios",
-    null
+    "produtos/expositor-esparadrapo.html"
   ],
 
   [
@@ -1165,6 +1165,8 @@ function criarCard(produto){
 
   abrir.className = "abrir";
 
+  /* PRODUTOS COM MODELOS UNIFICADOS */
+
   if(
     produto.categoria === "suportes" ||
     produto.pagina === "produtos/display-balcao.html"
@@ -1175,6 +1177,21 @@ function criarCard(produto){
 
     abrir.textContent =
       "CONHECER MODELOS →";
+
+  /* EXPOSITOR SEM ROTAÇÃO 360 */
+
+  }else if(
+    produto.pagina ===
+    "produtos/expositor-esparadrapo.html"
+  ){
+
+    descricao.textContent =
+      "Conheça o produto e suas dimensões.";
+
+    abrir.textContent =
+      "CONHECER PRODUTO →";
+
+  /* DEMAIS PRODUTOS */
 
   }else{
 
