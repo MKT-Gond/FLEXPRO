@@ -259,6 +259,13 @@ h1{
   object-position:center;
 }
 
+/* CORREÇÃO EXCLUSIVA DO PORTA ENCARTE */
+
+.card-imagem img.porta-encarte{
+  object-fit:cover;
+  object-position:center bottom;
+}
+
 /* IMAGEM EM PREPARAÇÃO */
 
 .sem-imagem{
@@ -909,7 +916,7 @@ const dadosProdutos = [
     null
   ],
 
-  /* PORTA ENCARTE ATUALIZADO */
+  /* PORTA ENCARTE */
 
   [
     "Porta Encarte",
@@ -1028,14 +1035,19 @@ function criarImagem(nomeImagem){
     document.createElement("img");
 
   img.alt = nomeImagem;
- img.loading = "lazy";
+  img.loading = "lazy";
 
-/* AJUSTE DA IMAGEM DO PORTA ENCARTE */
+  /* AJUSTE EXCLUSIVO DO PORTA ENCARTE */
+  /* PREENCHE O QUADRADO E PRESERVA A BASE */
 
-if(nomeImagem === "AMBIENTAÇÃO_PORTA ENCARTE"){
-  img.style.objectFit = "contain";
-  img.style.objectPosition = "center";
-}
+  if(nomeImagem === "AMBIENTAÇÃO_PORTA ENCARTE"){
+
+    img.classList.add("porta-encarte");
+
+    img.style.objectFit = "cover";
+    img.style.objectPosition = "center bottom";
+
+  }
 
   const extensoes = [
     ".png",
