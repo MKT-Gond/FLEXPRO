@@ -32,6 +32,7 @@ body{
 /* CABEÇALHO */
 
 header{
+  background:rgba(255,255,.85);
   background:rgba(255,255,255,.85);
   border-bottom:1px solid var(--borda);
 }
@@ -259,7 +260,7 @@ h1{
   object-position:center;
 }
 
-/* CORREÇÃO EXCLUSIVA DO PORTA ENCARTE */
+/* ENQUADRAMENTO DO PORTA ENCARTE */
 
 .card-imagem img.porta-encarte{
   object-fit:cover;
@@ -916,7 +917,7 @@ const dadosProdutos = [
     null
   ],
 
-  /* PORTA ENCARTE */
+  /* PORTA ENCARTE COM 360 */
 
   [
     "Porta Encarte",
@@ -1037,8 +1038,7 @@ function criarImagem(nomeImagem){
   img.alt = nomeImagem;
   img.loading = "lazy";
 
-  /* AJUSTE EXCLUSIVO DO PORTA ENCARTE */
-  /* PREENCHE O QUADRADO E PRESERVA A BASE */
+  /* PRESERVAR O PÉ DO PORTA ENCARTE */
 
   if(nomeImagem === "AMBIENTAÇÃO_PORTA ENCARTE"){
 
@@ -1151,16 +1151,6 @@ function criarCard(produto){
 
     abrir.textContent =
       "CONHECER MODELOS →";
-
-  }else if(
-    produto.pagina === "produtos/porta-encarte.html"
-  ){
-
-    descricao.textContent =
-      "Conheça o produto e suas dimensões.";
-
-    abrir.textContent =
-      "CONHECER PRODUTO →";
 
   }else{
 
