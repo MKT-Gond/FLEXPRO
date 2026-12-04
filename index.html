@@ -6,19 +6,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>FLEXPRO | Gondopar</title>
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
 <style>
 
 :root{
   --azul:#092d59;
-  --azul-escuro:#062344;
-  --vermelho:#d80019;
+  --vermelho:#e60012;
   --cinza:#68798a;
-  --borda:#dce4ea;
-  --fundo:#f4f6f8;
+  --borda:#e1e6eb;
   --largura:1440px;
 }
 
@@ -33,9 +27,9 @@ html{
 body{
   margin:0;
   min-height:100vh;
-  font-family:'Montserrat',Arial,sans-serif;
-  background:var(--fundo);
+  font-family:Arial,Helvetica,sans-serif;
   color:var(--azul);
+  background:#ffffff;
 }
 
 a{
@@ -51,78 +45,110 @@ button{
   cursor:pointer;
 }
 
-/* CABEÇALHO */
+/* BARRA SUPERIOR INSTITUCIONAL */
 
 header{
-  background:#ffffff;
-  border-bottom:1px solid #e5e9ed;
+  width:100%;
+  background:var(--vermelho);
+  color:#ffffff;
 }
 
-.cabecalho{
-  width:min(var(--largura),94%);
-  min-height:76px;
+.barra-superior{
+  width:95%;
+  min-height:44px;
   margin:auto;
   display:flex;
   align-items:center;
   justify-content:space-between;
-  gap:20px;
+  gap:25px;
 }
 
-.identidade{
+.contatos{
   display:flex;
   align-items:center;
+  flex-wrap:wrap;
+  gap:24px;
 }
 
-.logo{
-  display:block;
-  width:200px;
-  max-height:58px;
-  object-fit:contain;
-}
-
-.logo-texto{
-  display:none;
-  font-size:24px;
-  font-weight:800;
-  color:var(--vermelho);
-}
-
-.redes{
+.contato{
   display:flex;
   align-items:center;
-  gap:22px;
+  gap:8px;
+  color:#ffffff;
+  font-size:12px;
+  font-weight:700;
+  white-space:nowrap;
+  transition:opacity .2s;
 }
 
-.rede{
+.contato:hover{
+  opacity:.75;
+}
+
+.contato svg{
+  width:17px;
+  height:17px;
+  flex-shrink:0;
+}
+
+/* PESQUISA NO CABEÇALHO */
+
+.pesquisa{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin:0;
+}
+
+.pesquisa input{
+  width:180px;
+  height:29px;
+  padding:6px 10px;
+  border:1px solid rgba(255,255,255,.9);
+  border-radius:4px;
+  outline:none;
+  background:transparent;
+  color:#ffffff;
+  font-size:12px;
+}
+
+.pesquisa input::placeholder{
+  color:#ffffff;
+}
+
+.pesquisa input:focus{
+  background:rgba(255,255,255,.12);
+}
+
+.botao-pesquisa{
   display:flex;
   align-items:center;
   justify-content:center;
-  width:32px;
-  height:36px;
-  color:var(--azul);
-  transition:color .2s;
+  padding:0;
+  border:0;
+  background:transparent;
+  color:#ffffff;
 }
 
-.rede:hover{
-  color:var(--vermelho);
+.botao-pesquisa svg{
+  width:19px;
+  height:19px;
 }
 
-.rede svg{
-  width:20px;
-  height:20px;
+.limpar-busca{
+  display:none;
+  border:0;
+  background:transparent;
+  color:white;
+  font-size:20px;
 }
 
-.divisoria{
-  width:1px;
-  height:25px;
-  background:var(--borda);
-}
-
-/* BANNER */
+/* BANNER ORIGINAL EM LARGURA TOTAL */
 
 .hero{
-  width:min(var(--largura),94%);
-  margin:0 auto;
+  width:100%;
+  margin:0;
+  padding:0;
 }
 
 .banner{
@@ -143,116 +169,12 @@ header{
   display:none;
 }
 
-/* FAIXA INSTITUCIONAL */
-
-.faixa-catalogo{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:35px;
-  padding:22px 32px;
-  background:var(--azul);
-  border-bottom:3px solid var(--vermelho);
-}
-
-.identificacao-catalogo{
-  display:flex;
-  align-items:center;
-  gap:17px;
-}
-
-.detalhe-vermelho{
-  width:4px;
-  height:38px;
-  background:var(--vermelho);
-}
-
-.identificacao-texto{
-  display:flex;
-  flex-direction:column;
-  gap:7px;
-}
-
-.identificacao-texto strong{
-  color:#ffffff;
-  font-size:17px;
-  font-weight:700;
-  letter-spacing:1.2px;
-}
-
-.identificacao-texto span{
-  color:#b8cbdf;
-  font-size:10px;
-  letter-spacing:1.3px;
-}
-
-/* PESQUISA */
-
-.pesquisa{
-  display:flex;
-  align-items:center;
-  width:100%;
-  max-width:430px;
-  min-height:46px;
-  padding:5px;
-  background:#ffffff;
-  border-radius:5px;
-}
-
-.pesquisa input{
-  flex:1;
-  width:100%;
-  min-width:0;
-  padding:10px 13px;
-  border:0;
-  outline:none;
-  background:transparent;
-  color:var(--azul);
-  font-size:12px;
-  font-weight:500;
-}
-
-.pesquisa input::placeholder{
-  color:#84909c;
-}
-
-.botao-pesquisa{
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  width:40px;
-  height:36px;
-  flex-shrink:0;
-  border:0;
-  border-radius:3px;
-  background:var(--vermelho);
-  color:white;
-}
-
-.botao-pesquisa:hover{
-  background:#b80016;
-}
-
-.botao-pesquisa svg{
-  width:19px;
-  height:19px;
-}
-
-.limpar-busca{
-  display:none;
-  border:0;
-  background:transparent;
-  color:var(--cinza);
-  font-size:22px;
-  padding:0 10px;
-}
-
 /* CONTEÚDO PRINCIPAL */
 
 main{
   width:min(var(--largura),94%);
   margin:auto;
-  padding:42px 0 80px;
+  padding:55px 0 80px;
 }
 
 .cabecalho-produtos{
@@ -260,28 +182,30 @@ main{
   align-items:center;
   justify-content:space-between;
   gap:20px;
-  margin-bottom:25px;
+  margin-bottom:30px;
 }
 
 .titulo-secao{
   display:flex;
   flex-direction:column;
-  gap:9px;
+  gap:12px;
 }
 
 .referencia{
-  font-size:10px;
-  font-weight:600;
+  color:var(--vermelho);
+  font-size:11px;
+  font-weight:700;
   letter-spacing:2px;
-  color:var(--cinza);
 }
 
 h1{
   margin:0;
-  font-size:clamp(23px,3vw,34px);
+  font-size:clamp(27px,3vw,38px);
   font-weight:700;
-  letter-spacing:-.8px;
+  letter-spacing:-.6px;
 }
+
+/* BOTÃO DE CATEGORIAS */
 
 .botao-filtro{
   display:flex;
@@ -289,13 +213,12 @@ h1{
   justify-content:center;
   gap:12px;
   padding:15px 20px;
-  border:1px solid #cbd8e3;
-  border-radius:5px;
+  border:1px solid var(--azul);
+  border-radius:4px;
   background:#ffffff;
   color:var(--azul);
-  font-size:11px;
+  font-size:12px;
   font-weight:700;
-  letter-spacing:.4px;
   white-space:nowrap;
   transition:all .2s;
 }
@@ -307,20 +230,19 @@ h1{
 
 .botao-filtro:hover,
 .botao-filtro.ativo{
-  color:white;
-  border-color:var(--azul);
   background:var(--azul);
+  color:#ffffff;
 }
 
-/* CATEGORIAS */
+/* PAINEL DE CATEGORIAS */
 
 .painel-filtros{
   display:none;
   padding:22px;
-  margin-bottom:24px;
+  margin-bottom:25px;
   border:1px solid var(--borda);
-  border-radius:6px;
-  background:#ffffff;
+  border-radius:5px;
+  background:#f8fafb;
 }
 
 .painel-filtros.aberto{
@@ -330,7 +252,6 @@ h1{
 .painel-filtros h2{
   margin:0 0 18px;
   font-size:12px;
-  font-weight:700;
   letter-spacing:1px;
 }
 
@@ -344,9 +265,9 @@ h1{
   padding:12px 16px;
   border:1px solid var(--borda);
   border-radius:4px;
-  background:#f8fafb;
+  background:#ffffff;
   color:var(--azul);
-  font-size:11px;
+  font-size:12px;
   font-weight:600;
   transition:all .2s;
 }
@@ -358,10 +279,10 @@ h1{
 .opcao-categoria.selecionada{
   background:var(--azul);
   border-color:var(--azul);
-  color:white;
+  color:#ffffff;
 }
 
-/* IDENTIFICAÇÃO DA CATEGORIA */
+/* IDENTIFICAÇÃO DOS PRODUTOS */
 
 .colecao{
   display:flex;
@@ -378,25 +299,24 @@ h1{
   display:flex;
   align-items:center;
   gap:10px;
-  font-size:11px;
+  font-size:12px;
   font-weight:700;
-  letter-spacing:1px;
+  letter-spacing:.8px;
 }
 
 .filtro-atual::before{
   content:"";
-  width:18px;
-  height:2px;
+  width:20px;
+  height:3px;
   background:var(--vermelho);
 }
 
 .contador{
   color:var(--cinza);
-  font-size:11px;
-  font-weight:500;
+  font-size:12px;
 }
 
-/* CARDS */
+/* GRADE DE PRODUTOS */
 
 .grade{
   display:grid;
@@ -417,9 +337,11 @@ h1{
 
 a.card:hover{
   transform:translateY(-3px);
-  border-color:#a9bfce;
+  border-color:#b9c9d5;
   box-shadow:0 8px 22px rgba(9,45,89,.08);
 }
+
+/* IMAGENS DOS CARDS */
 
 .card-imagem{
   width:100%;
@@ -441,7 +363,7 @@ a.card:hover .card-imagem img{
   transform:scale(1.02);
 }
 
-/* PRESERVAR BASE DOS PRODUTOS */
+/* PRESERVAR A BASE DOS PRODUTOS */
 
 .card-imagem img.base-preservada{
   object-fit:cover;
@@ -449,7 +371,7 @@ a.card:hover .card-imagem img{
   transform-origin:center bottom;
 }
 
-/* IMAGENS PENDENTES */
+/* IMAGENS EM PREPARAÇÃO */
 
 .sem-imagem{
   display:flex;
@@ -459,12 +381,11 @@ a.card:hover .card-imagem img{
   gap:14px;
   width:100%;
   height:100%;
-  color:#94a8b5;
   background:#edf3f6;
-  text-align:center;
-  font-size:10px;
+  color:#94a8b5;
+  font-size:11px;
   font-weight:600;
-  letter-spacing:.7px;
+  text-align:center;
 }
 
 .sem-imagem svg{
@@ -485,16 +406,16 @@ a.card:hover .card-imagem img{
 .card-categoria{
   margin-bottom:12px;
   color:#658096;
-  font-size:9px;
+  font-size:10px;
   font-weight:600;
-  letter-spacing:1.2px;
+  letter-spacing:1px;
   line-height:1.5;
 }
 
 .card h3{
   margin:0 0 12px;
   color:var(--azul);
-  font-size:17px;
+  font-size:18px;
   font-weight:700;
   line-height:1.45;
 }
@@ -502,7 +423,7 @@ a.card:hover .card-imagem img{
 .card p{
   margin:0 0 24px;
   color:var(--cinza);
-  font-size:11px;
+  font-size:12px;
   line-height:1.7;
 }
 
@@ -513,7 +434,7 @@ a.card:hover .card-imagem img{
   gap:15px;
   margin-top:auto;
   padding-top:17px;
-  border-top:1px solid #e7ecf0;
+  border-top:1px solid var(--borda);
   color:var(--azul);
   font-size:11px;
   font-weight:700;
@@ -525,7 +446,7 @@ a.card:hover .card-imagem img{
   justify-content:center;
   width:31px;
   height:31px;
-  border:1px solid #dce4ea;
+  border:1px solid var(--borda);
   border-radius:4px;
   color:var(--azul);
   transition:all .2s;
@@ -537,12 +458,12 @@ a.card:hover .card-imagem img{
 }
 
 a.card:hover .seta-card{
-  color:white;
   background:var(--vermelho);
   border-color:var(--vermelho);
+  color:#ffffff;
 }
 
-/* SEM RESULTADOS */
+/* PESQUISA SEM RESULTADOS */
 
 .sem-resultados{
   display:none;
@@ -575,14 +496,15 @@ a.card:hover .seta-card{
 /* RODAPÉ */
 
 footer{
-  background:var(--azul-escuro);
+  background:#092d59;
   border-top:3px solid var(--vermelho);
+  color:#ffffff;
 }
 
 .rodape{
   width:min(var(--largura),94%);
   margin:auto;
-  padding:32px 0;
+  padding:35px 0;
   display:flex;
   align-items:center;
   justify-content:space-between;
@@ -596,41 +518,44 @@ footer{
 }
 
 .rodape-marca strong{
-  color:white;
-  font-size:19px;
+  font-size:21px;
   font-weight:800;
   letter-spacing:1px;
 }
 
 .rodape-marca span{
-  color:#aebfd0;
-  font-size:10px;
-}
-
-.rodape-link{
-  color:#d5e0eb;
+  color:#c1d0df;
   font-size:11px;
 }
 
+.rodape-link{
+  color:#ffffff;
+  font-size:12px;
+}
+
 .rodape-link:hover{
-  color:white;
+  text-decoration:underline;
 }
 
 /* TABLET */
 
-@media(max-width:1000px){
+@media(max-width:1100px){
+
+  .contatos{
+    gap:16px;
+  }
+
+  .contato{
+    font-size:11px;
+  }
+
+  .linkedin-texto{
+    display:none;
+  }
 
   .grade{
     grid-template-columns:repeat(2,minmax(0,1fr));
     gap:22px;
-  }
-
-  .faixa-catalogo{
-    padding:20px 24px;
-  }
-
-  .identificacao-texto strong{
-    font-size:14px;
   }
 
 }
@@ -639,60 +564,39 @@ footer{
 
 @media(max-width:650px){
 
-  .cabecalho{
+  .barra-superior{
     width:94%;
-    min-height:65px;
-    gap:10px;
+    min-height:45px;
+    gap:12px;
   }
 
-  .logo{
-    width:140px;
-    max-height:48px;
+  .contatos{
+    gap:15px;
+    flex-wrap:nowrap;
   }
 
-  .redes{
-    gap:9px;
+  .contato span{
+    display:none;
   }
 
-  .rede{
-    width:24px;
-    height:30px;
-  }
-
-  .rede svg{
+  .contato svg{
     width:17px;
     height:17px;
   }
 
-  .divisoria{
-    display:none;
-  }
-
-  .hero{
-    width:100%;
-  }
-
-  .faixa-catalogo{
-    flex-direction:column;
-    align-items:stretch;
-    gap:18px;
-    padding:19px 5%;
-  }
-
-  .identificacao-texto strong{
-    font-size:14px;
-  }
-
-  .identificacao-texto span{
-    font-size:9px;
-  }
-
-  .detalhe-vermelho{
-    height:32px;
-  }
-
   .pesquisa{
-    max-width:none;
+    gap:7px;
+    min-width:0;
+  }
+
+  .pesquisa input{
+    width:125px;
+    font-size:11px;
+  }
+
+  .botao-pesquisa svg{
+    width:16px;
+    height:16px;
   }
 
   main{
@@ -702,22 +606,22 @@ footer{
 
   .cabecalho-produtos{
     gap:12px;
-    margin-bottom:20px;
-  }
-
-  h1{
-    font-size:21px;
+    margin-bottom:22px;
   }
 
   .referencia{
-    font-size:8px;
+    font-size:9px;
     letter-spacing:1px;
+  }
+
+  h1{
+    font-size:24px;
   }
 
   .botao-filtro{
     padding:12px 10px;
     gap:6px;
-    font-size:9px;
+    font-size:10px;
   }
 
   .botao-filtro svg{
@@ -735,12 +639,12 @@ footer{
   }
 
   .filtro-atual{
-    font-size:9px;
-    letter-spacing:.5px;
+    font-size:10px;
+    letter-spacing:.4px;
   }
 
   .contador{
-    font-size:10px;
+    font-size:11px;
     white-space:nowrap;
   }
 
@@ -760,7 +664,7 @@ footer{
   }
 
   .card h3{
-    font-size:16px;
+    font-size:17px;
   }
 
   .rodape{
@@ -774,16 +678,16 @@ footer{
 
 @media(max-width:360px){
 
-  .logo{
-    width:115px;
+  .contatos{
+    gap:10px;
   }
 
-  .redes{
-    gap:6px;
+  .pesquisa input{
+    width:105px;
   }
 
   h1{
-    font-size:18px;
+    font-size:21px;
   }
 
 }
@@ -793,64 +697,23 @@ footer{
 
 <body>
 
-<!-- CABEÇALHO SEM SLOGAN DUPLICADO -->
+<!-- BARRA VERMELHA INSTITUCIONAL -->
 
 <header>
 
-  <div class="cabecalho">
+  <div class="barra-superior">
 
-    <a
-      class="identidade"
-      href="https://www.gondopar.com.br/"
-      target="_blank"
-      rel="noopener noreferrer">
-
-      <img
-        id="logo"
-        class="logo"
-        src="imagens/logo-gondopar.png"
-        alt="Gondopar">
-
-      <span id="logoTexto" class="logo-texto">
-        GONDOPAR
-      </span>
-
-    </a>
-
-    <nav class="redes" aria-label="Canais oficiais">
-
-      <!-- SITE -->
-
-      <a
-        class="rede"
-        href="https://www.gondopar.com.br/"
-        target="_blank"
-        rel="noopener noreferrer"
-        title="Site institucional"
-        aria-label="Site institucional">
-
-        <svg viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="1.6">
-
-          <circle cx="12" cy="12" r="9"/>
-          <ellipse cx="12" cy="12" rx="4" ry="9"/>
-          <path d="M3 12H21"/>
-
-        </svg>
-
-      </a>
+    <nav class="contatos" aria-label="Canais oficiais Gondopar">
 
       <!-- LINKEDIN -->
 
       <a
-        class="rede"
+        class="contato"
         href="https://br.linkedin.com/company/gondopar-g%C3%B4ndolas-e-mobili%C3%A1rios-especiais"
         target="_blank"
         rel="noopener noreferrer"
-        title="LinkedIn"
-        aria-label="LinkedIn">
+        aria-label="LinkedIn"
+        title="LinkedIn">
 
         <svg viewBox="0 0 24 24" fill="currentColor">
 
@@ -858,22 +721,24 @@ footer{
 
         </svg>
 
+        <span class="linkedin-texto">Gondopar no LinkedIn</span>
+
       </a>
 
       <!-- INSTAGRAM -->
 
       <a
-        class="rede"
+        class="contato"
         href="https://www.instagram.com/gondopar/"
         target="_blank"
         rel="noopener noreferrer"
-        title="Instagram"
-        aria-label="Instagram">
+        aria-label="Instagram"
+        title="Instagram">
 
         <svg viewBox="0 0 24 24"
           fill="none"
           stroke="currentColor"
-          stroke-width="1.7">
+          stroke-width="2">
 
           <rect x="3" y="3" width="18" height="18" rx="5"/>
           <circle cx="12" cy="12" r="4"/>
@@ -882,24 +747,24 @@ footer{
 
         </svg>
 
-      </a>
+        <span>Gondopar</span>
 
-      <span class="divisoria"></span>
+      </a>
 
       <!-- WHATSAPP -->
 
       <a
-        class="rede"
+        class="contato"
         href="https://wa.me/554184899144"
         target="_blank"
         rel="noopener noreferrer"
-        title="WhatsApp comercial"
-        aria-label="WhatsApp comercial">
+        aria-label="WhatsApp comercial"
+        title="WhatsApp comercial">
 
         <svg viewBox="0 0 24 24"
           fill="none"
           stroke="currentColor"
-          stroke-width="1.6"
+          stroke-width="1.8"
           stroke-linecap="round"
           stroke-linejoin="round">
 
@@ -908,15 +773,83 @@ footer{
 
         </svg>
 
+        <span>(41) 8489-9144</span>
+
+      </a>
+
+      <!-- SITE INSTITUCIONAL -->
+
+      <a
+        class="contato"
+        href="https://www.gondopar.com.br/"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Site institucional"
+        title="Site institucional">
+
+        <svg viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8">
+
+          <circle cx="12" cy="12" r="9"/>
+          <ellipse cx="12" cy="12" rx="4" ry="9"/>
+          <path d="M3 12H21"/>
+
+        </svg>
+
+        <span>Site institucional</span>
+
       </a>
 
     </nav>
+
+    <!-- PESQUISA -->
+
+    <form class="pesquisa" id="formPesquisa">
+
+      <button
+        type="submit"
+        class="botao-pesquisa"
+        aria-label="Pesquisar">
+
+        <svg viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round">
+
+          <circle cx="10.5" cy="10.5" r="6.5"/>
+          <path d="M16 16L21 21"/>
+
+        </svg>
+
+      </button>
+
+      <input
+        type="search"
+        id="campoPesquisa"
+        placeholder="Pesquisar..."
+        aria-label="Pesquisar produtos"
+        autocomplete="off">
+
+      <button
+        type="button"
+        class="limpar-busca"
+        id="limparBusca"
+        aria-label="Limpar pesquisa">
+
+        ×
+
+      </button>
+
+    </form>
 
   </div>
 
 </header>
 
-<!-- BANNER E FAIXA INTEGRADA -->
+<!-- BANNER ORIGINAL -->
 
 <section class="hero">
 
@@ -945,66 +878,9 @@ footer{
 
   </div>
 
-  <div class="faixa-catalogo">
-
-    <div class="identificacao-catalogo">
-
-      <span class="detalhe-vermelho"></span>
-
-      <div class="identificacao-texto">
-
-        <strong>CATÁLOGO INTERATIVO</strong>
-
-        <span>LINHA FLEXPRO</span>
-
-      </div>
-
-    </div>
-
-    <form class="pesquisa" id="formPesquisa">
-
-      <input
-        type="search"
-        id="campoPesquisa"
-        placeholder="Buscar produtos..."
-        aria-label="Buscar produtos"
-        autocomplete="off">
-
-      <button
-        type="button"
-        class="limpar-busca"
-        id="limparBusca"
-        aria-label="Limpar pesquisa">
-
-        ×
-
-      </button>
-
-      <button
-        type="submit"
-        class="botao-pesquisa"
-        aria-label="Pesquisar">
-
-        <svg viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="1.8"
-          stroke-linecap="round">
-
-          <circle cx="10.5" cy="10.5" r="6.5"/>
-          <path d="M16 16L21 21"/>
-
-        </svg>
-
-      </button>
-
-    </form>
-
-  </div>
-
 </section>
 
-<!-- CATÁLOGO -->
+<!-- CATÁLOGO DE PRODUTOS -->
 
 <main id="catalogo">
 
@@ -1013,10 +889,10 @@ footer{
     <div class="titulo-secao">
 
       <span class="referencia">
-        GONDOPAR / FLEXPRO
+        CATÁLOGO INTERATIVO
       </span>
 
-      <h1>Explore nossos produtos</h1>
+      <h1>Linha FLEXPRO</h1>
 
     </div>
 
@@ -1108,7 +984,7 @@ footer{
 
       <strong>GONDOPAR</strong>
 
-      <span>Soluções e mobiliários especiais</span>
+      <span>Gôndolas e mobiliários especiais</span>
 
     </div>
 
@@ -1127,20 +1003,6 @@ footer{
 </footer>
 
 <script>
-
-/* LOGO */
-
-const logo = document.getElementById("logo");
-const logoTexto = document.getElementById("logoTexto");
-
-logo.onerror = function(){
-  logo.style.display = "none";
-  logoTexto.style.display = "block";
-};
-
-if(logo.complete && logo.naturalWidth === 0){
-  logo.onerror();
-}
 
 /* BANNER */
 
@@ -1204,7 +1066,7 @@ const categorias = [
 
 ];
 
-/* TODOS OS PRODUTOS */
+/* CADASTRO COMPLETO DOS PRODUTOS */
 
 const dadosProdutos = [
 
@@ -1411,7 +1273,7 @@ const dadosProdutos = [
   "cestos",
   "produtos/cesto-aramado.html"],
 
-  /* SUPORTES */
+  /* SUPORTES PARA MONITOR */
 
   ["Suportes para Monitor",
   null,
@@ -1560,7 +1422,7 @@ function criarImagem(nomeImagem){
   img.alt = nomeImagem;
   img.loading = "lazy";
 
-  /* PRESERVAR A BASE */
+  /* ENQUADRAMENTOS ESPECIAIS */
 
   const preservarBase = [
 
@@ -1748,7 +1610,7 @@ function criarCard(produto){
 
 }
 
-/* RENDERIZAÇÃO */
+/* RENDERIZAÇÃO DOS PRODUTOS */
 
 function renderizarProdutos(){
 
@@ -1897,6 +1759,9 @@ document.getElementById("formPesquisa")
 
   evento.preventDefault();
 
+  categoriaSelecionada = "todos";
+
+  criarFiltros();
   renderizarProdutos();
 
   document.getElementById("catalogo")
