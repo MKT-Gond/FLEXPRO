@@ -52,7 +52,7 @@ button{
   cursor:pointer;
 }
 
-/* BANNER ALINHADO AO CATÁLOGO */
+/* BANNER COM ALTURA AUMENTADA */
 
 .hero{
   width:min(var(--largura),92%);
@@ -64,7 +64,9 @@ button{
 .banner{
   position:relative;
   width:100%;
-  height:clamp(200px,30vw,420px);
+  height:auto;
+  aspect-ratio:2/1;
+  max-height:650px;
   margin:0;
   padding:0;
   border-radius:8px;
@@ -74,11 +76,13 @@ button{
 
 .banner video,
 .banner-imagem{
+  position:absolute;
+  inset:0;
   display:block;
   width:100%;
   height:100%;
   object-fit:cover;
-  object-position:center 58%;
+  object-position:center center;
 }
 
 .banner-imagem{
@@ -532,6 +536,7 @@ footer{
   .banner{
     height:auto;
     aspect-ratio:2/1;
+    max-height:none;
     border-radius:6px;
   }
 
@@ -875,7 +880,7 @@ const categorias = [
 
 ];
 
-/* CADASTRO COMPLETO DOS PRODUTOS */
+/* CADASTRO COMPLETO DOS 44 PRODUTOS */
 
 const dadosProdutos = [
 
