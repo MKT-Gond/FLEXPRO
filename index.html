@@ -4,250 +4,351 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Catálogo FLEXPRO | Gondopar</title>
+<title>FLEXPRO | Gondopar</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
+
 :root{
   --azul:#092d59;
-  --azul-medio:#267fa4;
-  --cinza:#67869b;
-  --borda:#dcebf1;
-  --largura:1300px;
+  --vermelho:#d80019;
+  --cinza:#747b82;
+  --borda:#e1e5e8;
+  --fundo:#f8f9fa;
+  --largura:1440px;
 }
 
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
+*{
+  box-sizing:border-box;
+}
+
+html{
+  scroll-behavior:smooth;
+}
 
 body{
   margin:0;
   min-height:100vh;
-  display:flex;
-  flex-direction:column;
-  font-family:Arial,Helvetica,sans-serif;
+  background:var(--fundo);
   color:var(--azul);
-  background:linear-gradient(120deg,#f7fcfe,#e7f7fb,#d9f2f9);
+  font-family:'Montserrat',Arial,sans-serif;
 }
 
-/* CABEÇALHO */
+a{
+  color:inherit;
+  text-decoration:none;
+}
+
+button,input{
+  font-family:inherit;
+}
+
+button{
+  cursor:pointer;
+}
+
+/* CABEÇALHO PREMIUM */
 
 header{
-  background:rgba(255,255,255,.85);
+  background:#ffffff;
   border-bottom:1px solid var(--borda);
 }
 
 .cabecalho{
-  width:min(var(--largura),94%);
+  width:min(var(--largura),92%);
+  min-height:100px;
   margin:auto;
-  padding:20px 0;
   display:flex;
   align-items:center;
   justify-content:space-between;
-  gap:20px;
+  gap:25px;
+}
+
+.identidade{
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  gap:8px;
 }
 
 .logo{
   display:block;
-  width:185px;
+  width:205px;
   max-height:65px;
   object-fit:contain;
 }
 
 .logo-texto{
   display:none;
-  color:#d80019;
+  color:var(--vermelho);
   font-size:28px;
-  font-weight:900;
+  font-weight:800;
 }
 
-.marca{
+.slogan{
   color:var(--cinza);
-  font-size:12px;
-  text-align:right;
+  font-size:9px;
+  font-weight:500;
+  letter-spacing:1.3px;
 }
 
-/* BANNER */
+.redes{
+  display:flex;
+  align-items:center;
+  gap:24px;
+}
+
+.rede{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:#454b51;
+  transition:color .2s;
+}
+
+.rede:hover{
+  color:var(--vermelho);
+}
+
+.rede svg{
+  width:21px;
+  height:21px;
+}
+
+.divisoria{
+  width:1px;
+  height:24px;
+  background:var(--borda);
+}
+
+/* BANNER ORIGINAL */
 
 .banner{
-  width:min(var(--largura),94%);
-  aspect-ratio:2/1;
-  margin:30px auto 0;
+  width:min(var(--largura),92%);
+  margin:26px auto 0;
   overflow:hidden;
-  border-radius:14px;
-  background:#e8f5f9;
-  box-shadow:0 12px 32px rgba(9,45,89,.09);
+  background:#eaf4f7;
+  border-radius:5px;
 }
 
 .banner video,
 .banner-imagem{
   width:100%;
-  height:100%;
+  height:auto;
+  display:block;
   object-fit:contain;
-  object-position:center;
 }
 
-.banner video{display:block}
-.banner-imagem{display:none}
+.banner-imagem{
+  display:none;
+}
 
 /* CONTEÚDO */
 
 main{
-  width:min(var(--largura),94%);
-  margin:0 auto;
-  padding:30px 0 75px;
-  flex:1;
+  width:min(var(--largura),92%);
+  margin:auto;
+  padding:65px 0 90px;
+}
+
+.introducao{
+  max-width:900px;
+  margin-bottom:45px;
 }
 
 .referencia{
-  color:var(--azul-medio);
+  display:flex;
+  align-items:center;
+  gap:13px;
+  color:var(--cinza);
   font-size:11px;
-  font-weight:bold;
+  font-weight:600;
   letter-spacing:2px;
 }
 
+.referencia::before{
+  content:"";
+  width:30px;
+  height:2px;
+  background:var(--vermelho);
+}
+
 h1{
-  margin:12px 0;
-  font-size:clamp(30px,4vw,46px);
+  margin:22px 0 18px;
+  font-size:clamp(30px,4vw,48px);
+  font-weight:600;
+  letter-spacing:-1.8px;
+  line-height:1.2;
 }
 
 .descricao{
+  max-width:720px;
   margin:0;
   color:var(--cinza);
   font-size:14px;
-  line-height:1.7;
+  line-height:1.9;
+  font-weight:400;
 }
 
-/* FILTROS */
+/* PESQUISA E FILTROS */
 
 .barra-filtros{
   display:flex;
-  justify-content:space-between;
   align-items:center;
-  flex-wrap:wrap;
-  gap:15px;
-  margin:35px 0 23px;
+  justify-content:space-between;
+  gap:35px;
+  padding:18px 0;
+  border-top:1px solid var(--borda);
+  border-bottom:1px solid var(--borda);
 }
 
-.filtros-esquerda{
+.pesquisa{
   display:flex;
   align-items:center;
-  flex-wrap:wrap;
-  gap:12px;
+  gap:13px;
+  width:100%;
+  max-width:480px;
+}
+
+.pesquisa svg{
+  width:21px;
+  height:21px;
+  color:var(--azul);
+  flex-shrink:0;
+}
+
+.pesquisa input{
+  width:100%;
+  padding:12px 0;
+  border:0;
+  outline:none;
+  background:transparent;
+  color:var(--azul);
+  font-size:13px;
+}
+
+.pesquisa input::placeholder{
+  color:#92979c;
+}
+
+.limpar-busca{
+  display:none;
+  border:0;
+  background:transparent;
+  color:var(--cinza);
+  font-size:22px;
 }
 
 .botao-filtro{
   display:flex;
   align-items:center;
   gap:12px;
-  padding:14px 18px;
-  border:1px solid var(--azul);
-  border-radius:9px;
-  background:var(--azul);
-  color:white;
-  font-size:12px;
-  font-weight:bold;
-  cursor:pointer;
-}
-
-.botao-filtro:hover,
-.botao-filtro.ativo{
-  background:var(--azul-medio);
-}
-
-.filtro-atual{
-  padding:11px 14px;
-  border:1px solid #d4e7ee;
-  border-radius:8px;
-  background:white;
+  border:0;
+  background:transparent;
+  padding:12px 0;
+  color:var(--azul);
   font-size:11px;
-  font-weight:bold;
+  font-weight:600;
+  letter-spacing:1px;
+  white-space:nowrap;
 }
 
-.contador{
-  color:var(--cinza);
-  font-size:11px;
-  font-weight:bold;
+.botao-filtro svg{
+  width:19px;
+  height:19px;
+}
+
+.botao-filtro:hover{
+  color:var(--vermelho);
 }
 
 .painel-filtros{
   display:none;
-  margin-bottom:28px;
-  padding:20px;
-  border:1px solid var(--borda);
-  border-radius:12px;
-  background:white;
+  padding:25px 0;
+  border-bottom:1px solid var(--borda);
 }
 
-.painel-filtros.aberto{display:block}
-
-.painel-filtros h2{
-  font-size:12px;
-  margin:0 0 15px;
+.painel-filtros.aberto{
+  display:block;
 }
 
 .opcoes-categoria{
   display:flex;
   flex-wrap:wrap;
-  gap:9px;
+  gap:10px;
 }
 
 .opcao-categoria{
-  padding:12px 15px;
-  border:1px solid #d7e7ee;
-  border-radius:8px;
-  background:#f8fcfd;
+  padding:12px 16px;
+  border:1px solid var(--borda);
+  border-radius:3px;
+  background:transparent;
   color:var(--azul);
   font-size:11px;
-  font-weight:bold;
-  cursor:pointer;
+  font-weight:500;
+  transition:all .2s;
 }
 
 .opcao-categoria:hover{
-  border-color:var(--azul-medio);
+  border-color:var(--azul);
 }
 
 .opcao-categoria.selecionada{
   background:var(--azul);
-  color:white;
+  border-color:var(--azul);
+  color:#ffffff;
 }
 
-/* GRADE DE PRODUTOS */
+/* IDENTIFICAÇÃO DA COLEÇÃO */
+
+.colecao{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:15px;
+  margin:30px 0;
+}
+
+.filtro-atual{
+  color:var(--cinza);
+  font-size:11px;
+  font-weight:600;
+  letter-spacing:1.5px;
+}
+
+.contador{
+  color:var(--cinza);
+  font-size:11px;
+  font-weight:500;
+}
+
+/* GRADE PREMIUM */
 
 .grade{
   display:grid;
   grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:24px;
+  column-gap:28px;
+  row-gap:48px;
 }
 
 .card{
   display:flex;
   flex-direction:column;
   min-width:0;
-  overflow:hidden;
-  border:1px solid var(--borda);
-  border-radius:15px;
-  background:white;
-  color:inherit;
-  text-decoration:none;
-  box-shadow:0 10px 28px rgba(9,45,89,.07);
-  transition:transform .2s,box-shadow .2s;
+  background:transparent;
 }
 
-.card:hover{
-  transform:translateY(-4px);
-  box-shadow:0 17px 35px rgba(9,45,89,.13);
-}
-
-/* IMAGENS QUADRADAS */
+/* IMAGENS */
 
 .card-imagem{
   width:100%;
   aspect-ratio:1/1;
-  padding:0;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  background:#f7fbfd;
   overflow:hidden;
+  background:#edf2f4;
+  border-radius:4px;
 }
 
 .card-imagem img{
@@ -256,154 +357,356 @@ h1{
   height:100%;
   object-fit:cover;
   object-position:center;
+  transition:transform .5s ease;
+}
+
+.card:hover .card-imagem img{
+  transform:scale(1.025);
 }
 
 /* PRESERVAR A BASE DOS PRODUTOS */
 
-.card-imagem img.porta-encarte,
-.card-imagem img.totem-tablet,
-.card-imagem img.cesto-mdf{
+.card-imagem img.base-preservada{
   object-fit:cover;
   object-position:center bottom;
+  transform-origin:center bottom;
 }
 
-/* IMAGEM EM PREPARAÇÃO */
+/* IMAGENS PENDENTES */
 
 .sem-imagem{
   display:flex;
   flex-direction:column;
   align-items:center;
   justify-content:center;
-  gap:12px;
+  gap:15px;
   width:100%;
   height:100%;
-  border:1px dashed #c5dce7;
-  border-radius:10px;
-  background:#f1f9fc;
-  color:#91adba;
+  background:#edf2f4;
+  color:#98a8b2;
+  font-size:10px;
+  font-weight:500;
+  letter-spacing:1px;
   text-align:center;
-  font-size:11px;
-  font-weight:bold;
 }
 
 .sem-imagem svg{
-  width:43px;
-  height:43px;
-  stroke:#9ab5c3;
+  width:38px;
+  height:38px;
+  stroke:#98a8b2;
 }
 
-/* INFORMAÇÕES DOS CARDS */
+/* INFORMAÇÕES DO PRODUTO */
 
 .card-conteudo{
-  padding:18px 20px 21px;
   display:flex;
   flex-direction:column;
   flex:1;
+  padding:21px 0 19px;
+  border-bottom:1px solid var(--borda);
 }
 
 .card-categoria{
-  margin-bottom:9px;
-  color:var(--azul-medio);
-  font-size:10px;
-  font-weight:bold;
-  letter-spacing:1px;
+  margin-bottom:11px;
+  color:var(--cinza);
+  font-size:9px;
+  font-weight:600;
+  letter-spacing:1.4px;
+  line-height:1.6;
 }
 
 .card h3{
   margin:0 0 10px;
-  font-size:17px;
-  line-height:1.4;
+  color:var(--azul);
+  font-size:18px;
+  font-weight:600;
+  line-height:1.45;
 }
 
 .card p{
-  margin:0 0 19px;
+  margin:0 0 24px;
   color:var(--cinza);
-  font-size:12px;
-  line-height:1.6;
+  font-size:11px;
+  line-height:1.8;
 }
 
 .abrir{
-  align-self:flex-start;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:15px;
   margin-top:auto;
-  padding:12px 16px;
-  border-radius:8px;
-  background:var(--azul);
-  color:white;
-  font-size:10px;
-  font-weight:bold;
+  color:var(--azul);
+  font-size:11px;
+  font-weight:600;
+}
+
+.abrir svg{
+  width:21px;
+  height:21px;
+  color:var(--vermelho);
+  transition:transform .2s;
+}
+
+.card:hover .abrir svg{
+  transform:translate(3px,-3px);
 }
 
 .card:hover .abrir{
-  background:var(--azul-medio);
+  color:var(--vermelho);
+}
+
+/* BUSCA SEM RESULTADOS */
+
+.sem-resultados{
+  display:none;
+  padding:70px 20px;
+  text-align:center;
+  color:var(--cinza);
+}
+
+.sem-resultados h2{
+  color:var(--azul);
+  font-size:20px;
+  font-weight:600;
+}
+
+.sem-resultados p{
+  font-size:13px;
+  line-height:1.7;
+}
+
+.sem-resultados button{
+  margin-top:15px;
+  padding:13px 20px;
+  border:1px solid var(--azul);
+  border-radius:3px;
+  background:transparent;
+  color:var(--azul);
+  font-size:12px;
 }
 
 /* RODAPÉ */
 
 footer{
-  padding:26px 5%;
-  text-align:center;
   border-top:1px solid var(--borda);
+  background:#ffffff;
+}
+
+.rodape{
+  width:min(var(--largura),92%);
+  margin:auto;
+  padding:40px 0;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:25px;
+}
+
+.rodape-marca{
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+}
+
+.rodape-marca strong{
+  color:var(--vermelho);
+  font-size:19px;
+  font-weight:800;
+}
+
+.rodape-marca span{
+  color:var(--cinza);
+  font-size:10px;
+}
+
+.rodape-link{
   color:var(--cinza);
   font-size:11px;
 }
 
-/* RESPONSIVIDADE */
+.rodape-link:hover{
+  color:var(--vermelho);
+}
+
+/* TABLET */
 
 @media(max-width:1000px){
 
   .grade{
     grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:35px 22px;
+  }
+
+  main{
+    padding-top:45px;
   }
 
 }
+
+/* CELULAR */
 
 @media(max-width:650px){
 
   .cabecalho{
     width:92%;
-    padding:16px 0;
+    min-height:85px;
+    gap:12px;
   }
 
-  .logo{width:135px}
-  .marca{font-size:10px}
+  .logo{
+    width:145px;
+  }
+
+  .slogan{
+    font-size:7px;
+    letter-spacing:.5px;
+  }
+
+  .redes{
+    gap:14px;
+  }
+
+  .rede svg{
+    width:18px;
+    height:18px;
+  }
+
+  .divisoria{
+    display:none;
+  }
 
   .banner{
     width:92%;
-    margin-top:18px;
+    margin-top:15px;
   }
 
   main{
-    width:92%;
-    padding:25px 0 50px;
+    padding:35px 0 55px;
   }
 
-  h1{font-size:31px}
-  .descricao{font-size:12px}
+  .introducao{
+    margin-bottom:28px;
+  }
+
+  .referencia{
+    font-size:9px;
+    letter-spacing:1.3px;
+  }
+
+  .referencia::before{
+    width:20px;
+  }
+
+  h1{
+    font-size:30px;
+    letter-spacing:-1px;
+    margin:18px 0 12px;
+  }
+
+  .descricao{
+    font-size:12px;
+  }
+
+  .barra-filtros{
+    gap:15px;
+    padding:10px 0;
+  }
+
+  .pesquisa{
+    gap:8px;
+    min-width:0;
+  }
+
+  .pesquisa input{
+    font-size:11px;
+    min-width:0;
+  }
+
+  .botao-filtro{
+    font-size:9px;
+    gap:6px;
+    letter-spacing:0;
+  }
+
+  .botao-filtro svg{
+    width:16px;
+    height:16px;
+  }
+
+  .colecao{
+    margin:22px 0;
+  }
+
+  .filtro-atual{
+    font-size:9px;
+    letter-spacing:.8px;
+  }
+
+  .contador{
+    font-size:10px;
+    white-space:nowrap;
+  }
 
   .grade{
     grid-template-columns:1fr;
-    gap:20px;
+    gap:32px;
   }
 
   .card{
     width:100%;
-    max-width:420px;
+    max-width:480px;
     margin:auto;
   }
 
-  .card-conteudo{padding:17px}
+  .card h3{
+    font-size:17px;
+  }
+
+  .card-conteudo{
+    padding:17px 0;
+  }
+
+  .rodape{
+    flex-direction:column;
+    align-items:flex-start;
+    padding:28px 0;
+  }
 
 }
+
+@media(max-width:370px){
+
+  .logo{
+    width:115px;
+  }
+
+  .redes{
+    gap:10px;
+  }
+
+  .slogan{
+    font-size:6px;
+  }
+
+}
+
 </style>
 </head>
 
 <body>
 
+<!-- CABEÇALHO -->
+
 <header>
 
   <div class="cabecalho">
 
-    <div>
+    <a
+      class="identidade"
+      href="https://www.gondopar.com.br/"
+      target="_blank"
+      rel="noopener noreferrer">
 
       <img
         id="logo"
@@ -415,17 +718,110 @@ footer{
         GONDOPAR
       </span>
 
-    </div>
+      <span class="slogan">
+        SOLUÇÕES E MOBILIÁRIOS ESPECIAIS
+      </span>
 
-    <div class="marca">
-      Gôndolas e mobiliários especiais
-    </div>
+    </a>
+
+    <nav class="redes" aria-label="Canais oficiais">
+
+      <!-- SITE -->
+
+      <a
+        class="rede"
+        href="https://www.gondopar.com.br/"
+        target="_blank"
+        rel="noopener noreferrer"
+        title="Site institucional"
+        aria-label="Site institucional">
+
+        <svg viewBox="0 0 24 24"
+          fill="none" stroke="currentColor"
+          stroke-width="1.6">
+
+          <circle cx="12" cy="12" r="9"/>
+          <ellipse cx="12" cy="12" rx="4" ry="9"/>
+          <path d="M3 12H21"/>
+
+        </svg>
+
+      </a>
+
+      <!-- LINKEDIN -->
+
+      <a
+        class="rede"
+        href="https://br.linkedin.com/company/gondopar-g%C3%B4ndolas-e-mobili%C3%A1rios-especiais"
+        target="_blank"
+        rel="noopener noreferrer"
+        title="LinkedIn"
+        aria-label="LinkedIn">
+
+        <svg viewBox="0 0 24 24"
+          fill="currentColor">
+
+          <path d="M5 3.5a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM3.3 9h3.4v11.5H3.3zM9 9h3.3v1.6c.8-1.2 2-2 3.8-2 3.3 0 4.6 2 4.6 5.1v6.8h-3.5v-6.2c0-1.8-.6-2.7-2-2.7-1.6 0-2.7 1-2.7 3v5.9H9z"/>
+
+        </svg>
+
+      </a>
+
+      <!-- INSTAGRAM -->
+
+      <a
+        class="rede"
+        href="https://www.instagram.com/gondopar/"
+        target="_blank"
+        rel="noopener noreferrer"
+        title="Instagram"
+        aria-label="Instagram">
+
+        <svg viewBox="0 0 24 24"
+          fill="none" stroke="currentColor"
+          stroke-width="1.7">
+
+          <rect x="3" y="3" width="18" height="18" rx="5"/>
+          <circle cx="12" cy="12" r="4"/>
+          <circle cx="17.5" cy="6.5" r="1"
+            fill="currentColor" stroke="none"/>
+
+        </svg>
+
+      </a>
+
+      <span class="divisoria"></span>
+
+      <!-- WHATSAPP -->
+
+      <a
+        class="rede"
+        href="https://wa.me/554184899144"
+        target="_blank"
+        rel="noopener noreferrer"
+        title="WhatsApp comercial"
+        aria-label="WhatsApp comercial">
+
+        <svg viewBox="0 0 24 24"
+          fill="none" stroke="currentColor"
+          stroke-width="1.6"
+          stroke-linecap="round"
+          stroke-linejoin="round">
+
+          <path d="M20.5 11.7a8.5 8.5 0 0 1-12.7 7.4L3 20.5l1.4-4.8A8.5 8.5 0 1 1 20.5 11.7z"/>
+          <path d="M8 7.5c-.7.4-1 1.4-.4 2.7 1 2.4 3.2 4.5 5.6 5.3 1.2.4 2.2 0 2.5-.8l.3-.8-2.5-1.3-1 1c-1.5-.7-2.7-1.8-3.4-3.3l.8-1-1.1-2.2z"/>
+
+        </svg>
+
+      </a>
+
+    </nav>
 
   </div>
 
 </header>
 
-<!-- BANNER -->
+<!-- BANNER ORIGINAL -->
 
 <section class="banner" id="bannerPrincipal">
 
@@ -454,47 +850,97 @@ footer{
 
 <!-- CATÁLOGO -->
 
-<main>
+<main id="catalogo">
 
-  <div class="referencia">
-    CATÁLOGO INTERATIVO
-  </div>
+  <section class="introducao">
 
-  <h1>LINHA FLEXPRO</h1>
+    <div class="referencia">
+      CATÁLOGO DIGITAL / FLEXPRO
+    </div>
 
-  <p class="descricao">
-    Conheça nossas soluções em mobiliário para farmácias.
-    Explore os modelos e visualize os produtos disponíveis.
-  </p>
+    <h1>Soluções que transformam espaços.</h1>
+
+    <p class="descricao">
+      Explore nossa linha de mobiliários e descubra
+      novas possibilidades para sua farmácia.
+      Conheça os modelos, suas características
+      e visualizações interativas em 360°.
+    </p>
+
+  </section>
+
+  <!-- PESQUISA E FILTROS -->
 
   <div class="barra-filtros">
 
-    <div class="filtros-esquerda">
+    <div class="pesquisa">
+
+      <svg viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.6"
+        stroke-linecap="round">
+
+        <circle cx="10.5" cy="10.5" r="6.5"/>
+        <path d="M16 16L21 21"/>
+
+      </svg>
+
+      <input
+        type="search"
+        id="campoPesquisa"
+        placeholder="Pesquisar produto..."
+        aria-label="Pesquisar produto"
+        autocomplete="off">
 
       <button
         type="button"
-        class="botao-filtro"
-        id="botaoFiltro"
-        aria-expanded="false"
-        aria-controls="painelFiltros">
+        class="limpar-busca"
+        id="limparBusca"
+        aria-label="Limpar pesquisa">
 
-        ☷ FILTRAR POR CATEGORIA ▼
+        ×
 
       </button>
 
-      <span class="filtro-atual" id="filtroAtual">
-        TODOS OS PRODUTOS
-      </span>
-
     </div>
 
-    <span class="contador" id="contador"></span>
+    <button
+      type="button"
+      class="botao-filtro"
+      id="botaoFiltro"
+      aria-expanded="false"
+      aria-controls="painelFiltros">
+
+      <svg viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.6"
+        stroke-linecap="round">
+
+        <path d="M4 6H20M4 12H20M4 18H20"/>
+        <circle cx="9" cy="6" r="2" fill="#f8f9fa"/>
+        <circle cx="15" cy="12" r="2" fill="#f8f9fa"/>
+        <circle cx="8" cy="18" r="2" fill="#f8f9fa"/>
+
+      </svg>
+
+      CATEGORIAS
+
+      <svg viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.6">
+
+        <path d="M7 10L12 15L17 10"/>
+
+      </svg>
+
+    </button>
 
   </div>
 
   <section class="painel-filtros" id="painelFiltros">
-
-    <h2>SELECIONE UMA CATEGORIA</h2>
 
     <div
       class="opcoes-categoria"
@@ -503,27 +949,82 @@ footer{
 
   </section>
 
+  <div class="colecao">
+
+    <span class="filtro-atual" id="filtroAtual">
+      COLEÇÃO FLEXPRO
+    </span>
+
+    <span
+      class="contador"
+      id="contador"
+      aria-live="polite">
+    </span>
+
+  </div>
+
+  <!-- PRODUTOS -->
+
   <section class="grade" id="gradeProdutos">
+  </section>
+
+  <section class="sem-resultados" id="semResultados">
+
+    <h2>Nenhum produto encontrado</h2>
+
+    <p>
+      Tente pesquisar outro nome ou selecionar
+      uma categoria diferente.
+    </p>
+
+    <button type="button" id="resetarFiltros">
+      Ver todos os produtos
+    </button>
+
   </section>
 
 </main>
 
+<!-- RODAPÉ -->
+
 <footer>
-  GONDOPAR – soluções e mobiliários especiais
+
+  <div class="rodape">
+
+    <div class="rodape-marca">
+
+      <strong>GONDOPAR</strong>
+
+      <span>
+        Soluções e mobiliários especiais
+      </span>
+
+    </div>
+
+    <a
+      class="rodape-link"
+      href="https://www.gondopar.com.br/"
+      target="_blank"
+      rel="noopener noreferrer">
+
+      www.gondopar.com.br ↗
+
+    </a>
+
+  </div>
+
 </footer>
 
 <script>
 
-/* LOGO */
+/* LOGOTIPO */
 
 const logo = document.getElementById("logo");
 const logoTexto = document.getElementById("logoTexto");
 
 logo.onerror = function(){
-
   logo.style.display = "none";
   logoTexto.style.display = "block";
-
 };
 
 if(logo.complete && logo.naturalWidth === 0){
@@ -561,12 +1062,7 @@ videoBanner.addEventListener(
 );
 
 videoBanner.querySelectorAll("source").forEach(source => {
-
-  source.addEventListener(
-    "error",
-    mostrarBannerFallback
-  );
-
+  source.addEventListener("error",mostrarBannerFallback);
 });
 
 bannerFallback.onerror = function(){
@@ -597,7 +1093,7 @@ const categorias = [
 
 ];
 
-/* CADASTRO DOS PRODUTOS */
+/* CADASTRO COMPLETO DOS PRODUTOS */
 
 const dadosProdutos = [
 
@@ -818,7 +1314,7 @@ const dadosProdutos = [
     "produtos/base-metalica.html"
   ],
 
-  /* FECHAMENTOS UNIFICADOS */
+  /* FECHAMENTOS */
 
   [
     "Fechamentos",
@@ -878,7 +1374,7 @@ const dadosProdutos = [
     "produtos/cesto-aramado.html"
   ],
 
-  /* SUPORTES PARA MONITOR UNIFICADOS */
+  /* SUPORTES PARA MONITOR */
 
   [
     "Suportes para Monitor",
@@ -902,8 +1398,6 @@ const dadosProdutos = [
     "acessorios",
     "produtos/mobiliario-descarte.html"
   ],
-
-  /* DISPLAY DE BALCÃO - IMAGEM ATUALIZADA */
 
   [
     "Display de Balcão",
@@ -938,12 +1432,10 @@ const dadosProdutos = [
 /* ORGANIZAÇÃO DOS DADOS */
 
 const produtos = dadosProdutos.map(p => ({
-
   nome:p[0],
   imagem:p[1],
   categoria:p[2],
   pagina:p[3]
-
 }));
 
 const nomesCategorias =
@@ -969,6 +1461,27 @@ const filtroAtual =
 const contador =
   document.getElementById("contador");
 
+const campoPesquisa =
+  document.getElementById("campoPesquisa");
+
+const limparBusca =
+  document.getElementById("limparBusca");
+
+const semResultados =
+  document.getElementById("semResultados");
+
+/* PESQUISA SEM ACENTOS */
+
+function normalizar(texto){
+
+  return texto
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g,"")
+    .toLowerCase()
+    .trim();
+
+}
+
 /* PLACEHOLDER */
 
 function criarPlaceholder(){
@@ -983,25 +1496,14 @@ function criarPlaceholder(){
     <svg
       viewBox="0 0 48 48"
       fill="none"
-      stroke-width="2"
+      stroke-width="1.5"
       stroke-linecap="round"
       stroke-linejoin="round"
       aria-hidden="true">
 
-      <rect
-        x="5"
-        y="7"
-        width="38"
-        height="34"
-        rx="4"/>
-
-      <circle
-        cx="16"
-        cy="18"
-        r="3"/>
-
-      <path
-        d="M7 37L20 24L27 30L33 23L42 32"/>
+      <rect x="5" y="7" width="38" height="34" rx="3"/>
+      <circle cx="16" cy="18" r="3"/>
+      <path d="M7 37L20 24L27 30L33 23L42 32"/>
 
     </svg>
 
@@ -1038,37 +1540,19 @@ function criarImagem(nomeImagem){
   img.alt = nomeImagem;
   img.loading = "lazy";
 
-  /* PRESERVAR A BASE DO PORTA ENCARTE */
+  /* ENQUADRAMENTOS ESPECIAIS */
 
-  if(nomeImagem === "AMBIENTAÇÃO_PORTA ENCARTE"){
+  const preservarBase = [
 
-    img.classList.add("porta-encarte");
+    "AMBIENTAÇÃO_PORTA ENCARTE",
+    "AMBIENTAÇÃO_TOTEM TABLET",
+    "AMBIENTAÇÃO_CESTO MDF",
+    "AMBIENTAÇÃO_DESCARTE"
 
-    img.style.objectFit = "cover";
-    img.style.objectPosition = "center bottom";
+  ];
 
-  }
-
-  /* PRESERVAR A BASE DO TOTEM PARA TABLET */
-
-  if(nomeImagem === "AMBIENTAÇÃO_TOTEM TABLET"){
-
-    img.classList.add("totem-tablet");
-
-    img.style.objectFit = "cover";
-    img.style.objectPosition = "center bottom";
-
-  }
-
-  /* PRESERVAR A BASE DO CESTO MDF */
-
-  if(nomeImagem === "AMBIENTAÇÃO_CESTO MDF"){
-
-    img.classList.add("cesto-mdf");
-
-    img.style.objectFit = "cover";
-    img.style.objectPosition = "center bottom";
-
+  if(preservarBase.includes(nomeImagem)){
+    img.classList.add("base-preservada");
   }
 
   const extensoes = [
@@ -1123,12 +1607,15 @@ function criarImagem(nomeImagem){
 function criarCard(produto){
 
   const card =
-    document.createElement("a");
+    document.createElement(
+      produto.pagina ? "a" : "article"
+    );
 
   card.className = "card";
 
-  card.href = produto.pagina ||
-    "produtos/em-preparacao.html";
+  if(produto.pagina){
+    card.href = produto.pagina;
+  }
 
   card.appendChild(
     criarImagem(produto.imagem)
@@ -1152,8 +1639,7 @@ function criarCard(produto){
   const titulo =
     document.createElement("h3");
 
-  titulo.textContent =
-    produto.nome.toUpperCase();
+  titulo.textContent = produto.nome;
 
   const descricao =
     document.createElement("p");
@@ -1163,20 +1649,18 @@ function criarCard(produto){
 
   abrir.className = "abrir";
 
-  /* PRODUTOS COM MODELOS UNIFICADOS */
+  let textoBotao;
 
   if(
     produto.categoria === "suportes" ||
+    produto.categoria === "fechamentos" ||
     produto.pagina === "produtos/display-balcao.html"
   ){
 
     descricao.textContent =
       "Conheça os modelos disponíveis.";
 
-    abrir.textContent =
-      "CONHECER MODELOS →";
-
-  /* EXPOSITOR SEM ROTAÇÃO 360 */
+    textoBotao = "Conhecer modelos";
 
   }else if(
     produto.pagina ===
@@ -1186,20 +1670,48 @@ function criarCard(produto){
     descricao.textContent =
       "Conheça o produto e suas dimensões.";
 
-    abrir.textContent =
-      "CONHECER PRODUTO →";
+    textoBotao = "Conhecer produto";
 
-  /* DEMAIS PRODUTOS */
+  }else if(produto.pagina){
+
+    descricao.textContent =
+      "Visualização interativa do produto.";
+
+    textoBotao = "Explorar em 360°";
 
   }else{
 
-    descricao.textContent = produto.pagina
-      ? "Visualização interativa do produto."
-      : "Página do produto em preparação.";
+    descricao.textContent =
+      "Página do produto em preparação.";
 
-    abrir.textContent = produto.pagina
-      ? "EXPLORAR EM 360° →"
-      : "EM PREPARAÇÃO →";
+    textoBotao = "Em preparação";
+
+  }
+
+  const textoLink =
+    document.createElement("span");
+
+  textoLink.textContent = textoBotao;
+
+  abrir.appendChild(textoLink);
+
+  if(produto.pagina){
+
+    abrir.insertAdjacentHTML("beforeend",`
+
+      <svg viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.6"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true">
+
+        <path d="M6 18L18 6M7 6H18V17"/>
+
+      </svg>
+
+    `);
 
   }
 
@@ -1220,14 +1732,32 @@ function renderizarProdutos(){
 
   gradeProdutos.innerHTML = "";
 
+  const pesquisa =
+    normalizar(campoPesquisa.value);
+
+  const termos =
+    pesquisa.split(/\s+/).filter(Boolean);
+
   const produtosFiltrados =
-    categoriaSelecionada === "todos"
+    produtos.filter(produto => {
 
-    ? produtos
+      const categoriaCorreta =
+        categoriaSelecionada === "todos" ||
+        produto.categoria === categoriaSelecionada;
 
-    : produtos.filter(produto =>
-        produto.categoria === categoriaSelecionada
+      const textoProduto = normalizar(
+        produto.nome + " " +
+        nomesCategorias[produto.categoria]
       );
+
+      const pesquisaCorreta =
+        termos.every(termo =>
+          textoProduto.includes(termo)
+        );
+
+      return categoriaCorreta && pesquisaCorreta;
+
+    });
 
   produtosFiltrados.forEach(produto => {
 
@@ -1241,18 +1771,28 @@ function renderizarProdutos(){
     produtosFiltrados.length +
     (
       produtosFiltrados.length === 1
-      ? " PRODUTO"
-      : " PRODUTOS"
+      ? " produto"
+      : " produtos"
     );
 
   filtroAtual.textContent =
     categoriaSelecionada === "todos"
 
-    ? "TODOS OS PRODUTOS"
+    ? "COLEÇÃO FLEXPRO"
 
     : nomesCategorias[
         categoriaSelecionada
       ].toUpperCase();
+
+  semResultados.style.display =
+    produtosFiltrados.length === 0
+    ? "block"
+    : "none";
+
+  limparBusca.style.display =
+    campoPesquisa.value
+    ? "block"
+    : "none";
 
 }
 
@@ -1276,12 +1816,8 @@ function criarFiltros(){
       document.createElement("button");
 
     botao.type = "button";
-
-    botao.className =
-      "opcao-categoria";
-
-    botao.textContent =
-      nome.toUpperCase();
+    botao.className = "opcao-categoria";
+    botao.textContent = nome;
 
     botao.setAttribute(
       "aria-pressed",
@@ -1290,9 +1826,7 @@ function criarFiltros(){
 
     if(id === categoriaSelecionada){
 
-      botao.classList.add(
-        "selecionada"
-      );
+      botao.classList.add("selecionada");
 
     }
 
@@ -1301,16 +1835,9 @@ function criarFiltros(){
       categoriaSelecionada = id;
 
       criarFiltros();
-
       renderizarProdutos();
 
-      painelFiltros.classList.remove(
-        "aberto"
-      );
-
-      botaoFiltro.classList.remove(
-        "ativo"
-      );
+      painelFiltros.classList.remove("aberto");
 
       botaoFiltro.setAttribute(
         "aria-expanded",
@@ -1325,24 +1852,49 @@ function criarFiltros(){
 
 }
 
-/* ABRIR E FECHAR FILTROS */
+/* ABRIR E FECHAR CATEGORIAS */
 
 botaoFiltro.addEventListener("click",()=>{
 
   const aberto =
-    painelFiltros.classList.toggle(
-      "aberto"
-    );
-
-  botaoFiltro.classList.toggle(
-    "ativo",
-    aberto
-  );
+    painelFiltros.classList.toggle("aberto");
 
   botaoFiltro.setAttribute(
     "aria-expanded",
     String(aberto)
   );
+
+});
+
+/* PESQUISA EM TEMPO REAL */
+
+campoPesquisa.addEventListener(
+  "input",
+  renderizarProdutos
+);
+
+limparBusca.addEventListener("click",()=>{
+
+  campoPesquisa.value = "";
+
+  renderizarProdutos();
+
+  campoPesquisa.focus();
+
+});
+
+/* RESETAR PESQUISA E FILTROS */
+
+document.getElementById(
+  "resetarFiltros"
+).addEventListener("click",()=>{
+
+  campoPesquisa.value = "";
+
+  categoriaSelecionada = "todos";
+
+  criarFiltros();
+  renderizarProdutos();
 
 });
 
