@@ -52,7 +52,7 @@ button{
   cursor:pointer;
 }
 
-/* BANNER REDUZIDO SEM CABEÇALHO */
+/* BANNER ALINHADO AO CATÁLOGO */
 
 .hero{
   width:min(var(--largura),92%);
@@ -62,22 +62,23 @@ button{
 }
 
 .banner{
+  position:relative;
   width:100%;
-  max-height:420px;
+  height:clamp(200px,30vw,420px);
   margin:0;
   padding:0;
   border-radius:8px;
   overflow:hidden;
+  background:#dceef4;
 }
 
 .banner video,
 .banner-imagem{
   display:block;
   width:100%;
-  height:auto;
-  max-height:420px;
-  object-fit:contain;
-  object-position:center;
+  height:100%;
+  object-fit:cover;
+  object-position:center 58%;
 }
 
 .banner-imagem{
@@ -529,7 +530,19 @@ footer{
   }
 
   .banner{
+    height:auto;
+    aspect-ratio:2/1;
     border-radius:6px;
+  }
+
+  .banner video,
+  .banner-imagem{
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    object-position:center;
   }
 
   main{
@@ -622,7 +635,7 @@ footer{
 
 <body>
 
-<!-- BANNER ORIGINAL FLEXPRO REDUZIDO -->
+<!-- BANNER FLEXPRO -->
 
 <section class="hero">
 
@@ -1585,4 +1598,3 @@ renderizarProdutos();
 
 </body>
 </html>
-
