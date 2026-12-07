@@ -1,21 +1,31 @@
 
 /**************************************************
  GONDOPAR | FLEXPRO
- CONFIGURADOR INTEGRADO — VERSÃO 3.0
+ CONFIGURADOR INTEGRADO — VERSÃO 3.1
+ PERSISTÊNCIA E CONTROLE DE REENVIO
 **************************************************/
 
 (()=>{
 'use strict';
 
-/* CONFIGURAÇÕES DA INTEGRAÇÃO */
+/* CONFIGURAÇÕES */
 
-const api = 'https://script.google.com/macros/s/AKfycbxlQaevA5ljL9CSfjDHM6bP_y00oPi55U3UMqYx-t5D1zJ45zavvKkPZGkYilTlJlkNeg/exec';
+const api =
+  'https://script.google.com/macros/s/AKfycbxlQaevA5ljL9CSfjDHM6bP_y00oPi55U3UMqYx-t5D1zJ45zavvKkPZGkYilTlJlkNeg/exec';
 
-const siteKey = '0x4AAAAAAGksRMhkdiywwjiP';
-
-/* ARMAZENAMENTO DA SELEÇÃO */
+const siteKey =
+  '0x4AAAAAAGksRMhkdiywwjiP';
 
 const key = 'flexpro-selecao-v1';
+
+const keyTentativas =
+  'flexpro-tentativas-v31';
+
+const validadeTentativas =
+  30 * 24 * 60 * 60 * 1000;
+
+
+/* RECUPERAR SELEÇÃO */
 
 let itens = [];
 
@@ -31,7 +41,8 @@ try{
 
 }catch(e){}
 
-/* SEGURANÇA DOS CAMPOS */
+
+/* PROTEÇÃO DOS CAMPOS */
 
 const esc = v => String(v ?? '').replace(
   /[&<>"']/g,
@@ -44,18 +55,214 @@ const esc = v => String(v ?? '').replace(
   }[c])
 );
 
+
+/* CONTROLE PERSISTENTE DE REENVIO */
+
+function lerTentativas(){
+
+  const dados = JSON.parse(
+    localStorage.getItem(keyTentativas) || '[]'
+  );
+
+  if(!Array.isArray(dados)){
+    return [];
+  }
+
+  const agora = Date.now();
+
+  return dados.filter(t =>
+
+    t &&
+    typeof t.assinatura === 'string' &&
+    typeof t.id === 'string' &&
+    Number.isFinite(t.data) &&
+    agora - t.data < validadeTentativas
+
+  );
+
+}
+
+
+function gravarTentativas(tentativas){
+
+  localStorage.setItem(
+    keyTentativas,
+    JSON.stringify(tentativas)
+  );
+
+}
+
+
+async function gerarAssinatura(corpo){
+
+  const c = corpo.cliente;
+
+  let telefone = String(c.whatsapp || '')
+    .replace(/\D/g,'');
+
+  if(
+    telefone.length === 10 ||
+    telefone.length === 11
+  ){
+    telefone = '55' + telefone;
+  }
+
+  const normalizar = v =>
+    String(v ?? '').trim();
+
+  const normalizarNome = v =>
+    normalizar(v)
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g,'')
+      .replace(/\s+/g,' ')
+      .toUpperCase();
+
+  const dados = {
+
+    cliente:{
+
+      nome:normalizar(c.nome),
+      empresa:normalizar(c.empresa),
+      cidade:normalizar(c.cidade),
+      estado:normalizar(c.estado).toUpperCase(),
+      whatsapp:telefone,
+      email:normalizar(c.email).toLowerCase(),
+      tipo:normalizar(c.tipo),
+
+      area:c.area
+        ? String(Number(
+            String(c.area).replace(',','.')
+          ))
+        : '',
+
+      obs:normalizar(c.obs)
+
+    },
+
+    produtos:corpo.produtos.map(p=>({
+
+      nome:normalizarNome(p.nome),
+      largura:normalizar(p.largura),
+      altura:normalizar(p.altura),
+      profundidade:normalizar(p.profundidade),
+      cor:normalizar(p.cor),
+      comunicacao:normalizar(p.comunicacao),
+      detalhes:normalizar(p.detalhes),
+      quantidade:Number(p.quantidade || 1),
+      obs:normalizar(p.obs)
+
+    })),
+
+    privacidade:corpo.privacidade === true
+
+  };
+
+  const bytes = new TextEncoder().encode(
+    JSON.stringify(dados)
+  );
+
+  const hash = await crypto.subtle.digest(
+    'SHA-256',
+    bytes
+  );
+
+  return Array.from(
+    new Uint8Array(hash)
+  ).map(b =>
+    b.toString(16).padStart(2,'0')
+  ).join('');
+
+}
+
+
+async function obterTentativa(corpo){
+
+  const assinatura =
+    await gerarAssinatura(corpo);
+
+  const tentativas = lerTentativas();
+
+  let tentativa = tentativas.find(
+    t => t.assinatura === assinatura
+  );
+
+  if(!tentativa){
+
+    tentativa = {
+
+      assinatura,
+
+      id:crypto.randomUUID(),
+
+      data:Date.now()
+
+    };
+
+    tentativas.push(tentativa);
+
+  }else{
+
+    tentativa.data = Date.now();
+
+  }
+
+  gravarTentativas(tentativas);
+
+  return tentativa;
+
+}
+
+
+function concluirTentativa(id){
+
+  try{
+
+    gravarTentativas(
+
+      lerTentativas().filter(
+        t => t.id !== id
+      )
+
+    );
+
+  }catch(e){
+
+    console.warn(
+      'Não foi possível limpar o identificador local.'
+    );
+
+  }
+
+}
+
+
+/* LIMPEZA DE IDENTIFICADORES EXPIRADOS */
+
+try{
+
+  gravarTentativas(
+    lerTentativas()
+  );
+
+}catch(e){}
+
+
 /* BOTÃO FLUTUANTE */
 
-const floating = document.createElement('button');
+const floating =
+  document.createElement('button');
 
 floating.className = 'sel-float';
+
 floating.type = 'button';
 
 document.body.append(floating);
 
+
 /* JANELA DE CONFIGURAÇÃO */
 
-const modal = document.createElement('dialog');
+const modal =
+  document.createElement('dialog');
 
 modal.className = 'sel-dialog';
 
@@ -64,9 +271,11 @@ document.body.append(modal);
 let cliente = {};
 
 let widget = null;
+
 let ocupado = false;
-let tentativa = null;
+
 let carregamento;
+
 
 /* CLOUDFLARE TURNSTILE */
 
@@ -80,7 +289,8 @@ function carregarTurnstile(){
 
     carregamento = new Promise((resolve,reject)=>{
 
-      const script = document.createElement('script');
+      const script =
+        document.createElement('script');
 
       script.src =
         'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
@@ -125,7 +335,7 @@ function limparWidget(){
 }
 
 
-modal.addEventListener('cancel', e=>{
+modal.addEventListener('cancel',e=>{
 
   if(ocupado){
     e.preventDefault();
@@ -133,7 +343,10 @@ modal.addEventListener('cancel', e=>{
 
 });
 
-modal.addEventListener('close',limparWidget);
+modal.addEventListener(
+  'close',
+  limparWidget
+);
 
 
 /* SALVAR SELEÇÃO */
@@ -225,7 +438,9 @@ const campo = (
     <input
       name="${nome}"
       type="${type}"
-      ${type === 'number' ? 'min="1" step="1"' : ''}
+      ${type === 'number'
+        ? 'min="1" step="1"'
+        : ''}
       value="${esc(val)}"
       placeholder="A definir">
 
@@ -234,7 +449,7 @@ const campo = (
 `;
 
 
-/* CONFIGURAÇÃO INDIVIDUAL DO PRODUTO */
+/* CONFIGURAÇÃO INDIVIDUAL */
 
 function configurar(produto,i = -1){
 
@@ -294,7 +509,7 @@ function configurar(produto,i = -1){
 
         <select name="comunicacao">
 
-          ${['A definir','Sim','Não'].map(v => `
+          ${['A definir','Sim','Não'].map(v=>`
 
             <option
               ${v === (p.comunicacao || 'A definir')
@@ -361,9 +576,10 @@ function configurar(produto,i = -1){
   const form = modal.querySelector('form');
 
   form.elements.cor.maxLength = 200;
+
   form.elements.detalhes.maxLength = 1000;
 
-  form.onsubmit = e => {
+  form.onsubmit = e=>{
 
     e.preventDefault();
 
@@ -441,7 +657,7 @@ function lista(){
 
     itens.length
 
-    ? itens.map((p,i) => `
+    ? itens.map((p,i)=>`
 
       <div class="sel-line">
 
@@ -502,42 +718,42 @@ function lista(){
 
   );
 
-  /* EDITAR */
+  modal.querySelectorAll('[data-edit]')
+    .forEach(b=>{
 
-  modal.querySelectorAll('[data-edit]').forEach(b => {
+      b.onclick = ()=>configurar(
 
-    b.onclick = () => configurar(
+        itens[+b.dataset.edit],
 
-      itens[+b.dataset.edit],
+        +b.dataset.edit
 
-      +b.dataset.edit
+      );
 
-    );
+    });
 
-  });
+  modal.querySelectorAll('[data-remove]')
+    .forEach(b=>{
 
-  /* REMOVER */
+      b.onclick = ()=>{
 
-  modal.querySelectorAll('[data-remove]').forEach(b => {
+        itens.splice(
+          +b.dataset.remove,
+          1
+        );
 
-    b.onclick = () => {
+        salvar();
 
-      itens.splice(+b.dataset.remove,1);
+        lista();
 
-      salvar();
+      };
 
-      lista();
+    });
 
-    };
-
-  });
-
-  const next = modal.querySelector('#sel-next');
+  const next =
+    modal.querySelector('#sel-next');
 
   if(next){
-
     next.onclick = dados;
-
   }
 
 }
@@ -567,11 +783,11 @@ function dados(){
 
   ];
 
-  const opcoes = (lista,valor) =>
+  const opcoes = (lista,valor)=>
 
     '<option value="">Selecione</option>' +
 
-    lista.map(v => `
+    lista.map(v=>`
 
       <option ${v === valor ? 'selected' : ''}>
 
@@ -733,13 +949,17 @@ function dados(){
 
   `);
 
-  const form = modal.querySelector('form');
+  const form =
+    modal.querySelector('form');
 
-  const botao = form.querySelector('[type=submit]');
+  const botao =
+    form.querySelector('[type=submit]');
 
-  const status = form.querySelector('#sel-status');
+  const status =
+    form.querySelector('#sel-status');
 
-  const seguranca = form.querySelector('#sel-security');
+  const seguranca =
+    form.querySelector('#sel-security');
 
   let token = '';
 
@@ -753,7 +973,7 @@ function dados(){
 
   };
 
-  Object.keys(limites).forEach(k => {
+  Object.keys(limites).forEach(k=>{
 
     form.elements[k].required = true;
 
@@ -771,18 +991,19 @@ function dados(){
   form.elements.email.placeholder =
     'E-mail de contato';
 
-  form.querySelector('#sel-back').onclick = ()=>{
+  form.querySelector('#sel-back').onclick =
+    ()=>{
 
-    cliente = Object.fromEntries(
-      new FormData(form)
-    );
+      cliente = Object.fromEntries(
+        new FormData(form)
+      );
 
-    lista();
+      lista();
 
-  };
+    };
 
 
-  /* CARREGAR VERIFICAÇÃO DE SEGURANÇA */
+  /* VERIFICAÇÃO DE SEGURANÇA */
 
   carregarTurnstile().then(()=>{
 
@@ -890,23 +1111,6 @@ function dados(){
 
     };
 
-    const assinatura = JSON.stringify(corpo);
-
-    if(
-      !tentativa ||
-      tentativa.assinatura !== assinatura
-    ){
-
-      tentativa = {
-
-        assinatura,
-
-        id:crypto.randomUUID()
-
-      };
-
-    }
-
     ocupado = true;
 
     const campos = [...form.elements];
@@ -914,11 +1118,45 @@ function dados(){
     campos.forEach(c=>c.disabled = true);
 
     status.textContent =
-      'Enviando solicitação. Aguarde...';
+      'Preparando solicitação. Aguarde...';
 
     botao.textContent = 'Enviando...';
 
+    let tentativa;
+
     try{
+
+      /* RECUPERAR IDENTIFICADOR PERSISTENTE */
+
+      try{
+
+        tentativa = await obterTentativa(corpo);
+
+      }catch(erro){
+
+        throw new Error(
+
+          'Não foi possível preparar o envio seguro. ' +
+          'Verifique se o armazenamento do navegador está habilitado.'
+
+        );
+
+      }
+
+      if(!token){
+
+        throw new Error(
+
+          'A verificação de segurança expirou. Tente novamente.'
+
+        );
+
+      }
+
+      status.textContent =
+        'Enviando solicitação. Aguarde...';
+
+      /* COMUNICAÇÃO COM A API */
 
       const resposta = await fetch(
 
@@ -968,6 +1206,9 @@ function dados(){
 
       }
 
+
+      /* CONFIRMAÇÃO DO SERVIDOR */
+
       const copia = JSON.parse(
         JSON.stringify(itens)
       );
@@ -978,7 +1219,7 @@ function dados(){
 
       salvar();
 
-      tentativa = null;
+      concluirTentativa(tentativa.id);
 
       ocupado = false;
 
@@ -1011,6 +1252,20 @@ function dados(){
             continuidade ao atendimento.
 
           </p>
+
+          ${r.duplicado
+
+            ? `<p class="sel-note">
+
+                Sua solicitação já havia sido registrada.
+                Recuperamos o protocolo original sem
+                gerar um novo atendimento.
+
+              </p>`
+
+            : ''
+
+          }
 
           <p>
 
@@ -1054,7 +1309,10 @@ function dados(){
       modal.querySelector('#sel-fim').onclick =
         ()=>modal.close();
 
+
     }catch(erro){
+
+      /* PRESERVAR SELEÇÃO E IDENTIFICADOR */
 
       status.textContent =
 
@@ -1067,7 +1325,9 @@ function dados(){
 
         ) +
 
-        ' Sua seleção foi mantida.';
+        ' Sua seleção foi mantida. ' +
+
+        'Se precisar tentar novamente, utilize os mesmos dados.';
 
     }finally{
 
@@ -1115,6 +1375,8 @@ function relatorio(protocolo,cliente,itens){
     return;
 
   }
+
+  w.opener = null;
 
   w.document.write(`
 
@@ -1234,7 +1496,7 @@ Observações: ${esc(cliente.obs || 'Não informadas')}</p>
 
       <h3>03. Mobiliários selecionados</h3>
 
-      ${itens.map((p,i) => `
+      ${itens.map((p,i)=>`
 
         <section>
 
@@ -1311,7 +1573,7 @@ floating.onclick = lista;
 atualizar();
 
 
-/* INTEGRAÇÃO COM OS CARDS DO CATÁLOGO */
+/* INTEGRAÇÃO COM OS CARDS */
 
 function integrar(){
 
@@ -1319,21 +1581,24 @@ function integrar(){
 
     '#gradeProdutos .card'
 
-  ).forEach(card => {
+  ).forEach(card=>{
 
     if(card.dataset.selReady){
       return;
     }
 
-    const titulo = card.querySelector('h3');
+    const titulo =
+      card.querySelector('h3');
 
     if(!titulo){
       return;
     }
 
-    const nome = titulo.textContent.trim();
+    const nome =
+      titulo.textContent.trim();
 
-    const pagina = card.getAttribute('href');
+    const pagina =
+      card.getAttribute('href');
 
     if(!pagina){
       return;
@@ -1344,25 +1609,29 @@ function integrar(){
       card.querySelector('.card-categoria')
         ?.textContent.trim() || '';
 
-    const conteudo = card.querySelector('.card-conteudo');
+    const conteudo =
+      card.querySelector('.card-conteudo');
 
     if(!conteudo){
       return;
     }
 
-    const artigo = document.createElement('article');
+    const artigo =
+      document.createElement('article');
 
     artigo.className = card.className;
 
     artigo.dataset.selReady = '1';
 
-    const link = document.createElement('a');
+    const link =
+      document.createElement('a');
 
     link.href = pagina;
 
     link.className = 'sel-card-link';
 
-    const imagem = card.querySelector('.card-imagem');
+    const imagem =
+      card.querySelector('.card-imagem');
 
     if(imagem){
 
@@ -1372,11 +1641,13 @@ function integrar(){
 
     artigo.append(link);
 
-    const abrirLink = conteudo.querySelector('.abrir');
+    const abrirLink =
+      conteudo.querySelector('.abrir');
 
     if(abrirLink){
 
-      const a = document.createElement('a');
+      const a =
+        document.createElement('a');
 
       a.href = pagina;
 
@@ -1386,17 +1657,17 @@ function integrar(){
 
     }
 
-    /* BOTÃO DE CONFIGURAÇÃO */
-
-    const b = document.createElement('button');
+    const b =
+      document.createElement('button');
 
     b.type = 'button';
 
     b.className = 'sel-add';
 
-    b.textContent = 'Configurar e selecionar';
+    b.textContent =
+      'Configurar e selecionar';
 
-    b.onclick = () => configurar({
+    b.onclick = ()=>configurar({
 
       nome,
 
@@ -1417,9 +1688,10 @@ function integrar(){
 }
 
 
-/* MANTER FUNCIONAMENTO DOS FILTROS E PESQUISA */
+/* MANTER FILTROS E PESQUISA */
 
-const grade = document.getElementById('gradeProdutos');
+const grade =
+  document.getElementById('gradeProdutos');
 
 if(grade){
 
