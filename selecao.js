@@ -1,8 +1,8 @@
 
 /**************************************************
  GONDOPAR | FLEXPRO
- CONFIGURADOR INTEGRADO — VERSÃO 3.1
- PERSISTÊNCIA E CONTROLE DE REENVIO
+ CONFIGURADOR INTEGRADO — VERSÃO 3.2
+ CONTROLE DE REENVIO E TRATAMENTO DE RESPOSTAS
 **************************************************/
 
 (()=>{
@@ -10,19 +10,19 @@
 
 /* CONFIGURAÇÕES */
 
-const api =
-  'https://script.google.com/macros/s/AKfycbxlQaevA5ljL9CSfjDHM6bP_y00oPi55U3UMqYx-t5D1zJ45zavvKkPZGkYilTlJlkNeg/exec';
+const api = 'https://script.google.com/macros/s/AKfycbxlQaevA5ljL9CSfjDHM6bP_y00oPi55U3UMqYx-t5D1zJ45zavvKkPZGkYilTlJlkNeg/exec';
 
-const siteKey =
-  '0x4AAAAAAGksRMhkdiywwjiP';
+const siteKey = '0x4AAAAAAGksRMhkdiywwjiP';
 
 const key = 'flexpro-selecao-v1';
 
-const keyTentativas =
-  'flexpro-tentativas-v31';
+const keyTentativas = 'flexpro-tentativas-v31';
 
-const validadeTentativas =
-  30 * 24 * 60 * 60 * 1000;
+const tempoMaximo = 45000;
+
+const validadeTentativas = 30 * 24 * 60 * 60 * 1000;
+
+console.info('FLEXPRO — Configurador V3.2 carregado');
 
 
 /* RECUPERAR SELEÇÃO */
@@ -39,7 +39,11 @@ try{
     itens = v;
   }
 
-}catch(e){}
+}catch(e){
+
+  console.warn('Não foi possível recuperar a seleção.');
+
+}
 
 
 /* PROTEÇÃO DOS CAMPOS */
@@ -68,15 +72,13 @@ function lerTentativas(){
     return [];
   }
 
-  const agora = Date.now();
-
   return dados.filter(t =>
 
     t &&
     typeof t.assinatura === 'string' &&
     typeof t.id === 'string' &&
     Number.isFinite(t.data) &&
-    agora - t.data < validadeTentativas
+    Date.now() - t.data < validadeTentativas
 
   );
 
@@ -97,16 +99,6 @@ async function gerarAssinatura(corpo){
 
   const c = corpo.cliente;
 
-  let telefone = String(c.whatsapp || '')
-    .replace(/\D/g,'');
-
-  if(
-    telefone.length === 10 ||
-    telefone.length === 11
-  ){
-    telefone = '55' + telefone;
-  }
-
   const normalizar = v =>
     String(v ?? '').trim();
 
@@ -116,6 +108,16 @@ async function gerarAssinatura(corpo){
       .replace(/[\u0300-\u036f]/g,'')
       .replace(/\s+/g,' ')
       .toUpperCase();
+
+  let telefone = normalizar(c.whatsapp)
+    .replace(/\D/g,'');
+
+  if(
+    telefone.length === 10 ||
+    telefone.length === 11
+  ){
+    telefone = '55' + telefone;
+  }
 
   const dados = {
 
@@ -177,8 +179,7 @@ async function gerarAssinatura(corpo){
 
 async function obterTentativa(corpo){
 
-  const assinatura =
-    await gerarAssinatura(corpo);
+  const assinatura = await gerarAssinatura(corpo);
 
   const tentativas = lerTentativas();
 
@@ -191,9 +192,7 @@ async function obterTentativa(corpo){
     tentativa = {
 
       assinatura,
-
       id:crypto.randomUUID(),
-
       data:Date.now()
 
     };
@@ -228,7 +227,7 @@ function concluirTentativa(id){
   }catch(e){
 
     console.warn(
-      'Não foi possível limpar o identificador local.'
+      'Não foi possível limpar a tentativa local.'
     );
 
   }
@@ -236,24 +235,18 @@ function concluirTentativa(id){
 }
 
 
-/* LIMPEZA DE IDENTIFICADORES EXPIRADOS */
-
 try{
 
-  gravarTentativas(
-    lerTentativas()
-  );
+  gravarTentativas(lerTentativas());
 
 }catch(e){}
 
 
 /* BOTÃO FLUTUANTE */
 
-const floating =
-  document.createElement('button');
+const floating = document.createElement('button');
 
 floating.className = 'sel-float';
-
 floating.type = 'button';
 
 document.body.append(floating);
@@ -261,8 +254,7 @@ document.body.append(floating);
 
 /* JANELA DE CONFIGURAÇÃO */
 
-const modal =
-  document.createElement('dialog');
+const modal = document.createElement('dialog');
 
 modal.className = 'sel-dialog';
 
@@ -274,7 +266,7 @@ let widget = null;
 
 let ocupado = false;
 
-let carregamento;
+let carregamento = null;
 
 
 /* CLOUDFLARE TURNSTILE */
@@ -289,13 +281,29 @@ function carregarTurnstile(){
 
     carregamento = new Promise((resolve,reject)=>{
 
-      const script =
-        document.createElement('script');
+      const script = document.createElement('script');
 
       script.src =
         'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
 
-      script.onload = resolve;
+      script.onload = ()=>{
+
+        if(window.turnstile){
+
+          resolve();
+
+        }else{
+
+          carregamento = null;
+          script.remove();
+
+          reject(
+            new Error('Turnstile indisponível.')
+          );
+
+        }
+
+      };
 
       script.onerror = ()=>{
 
@@ -324,11 +332,48 @@ function carregarTurnstile(){
 
 function limparWidget(){
 
-  if(widget !== null && window.turnstile){
+  const atual = widget;
 
-    window.turnstile.remove(widget);
+  widget = null;
 
-    widget = null;
+  if(atual !== null && window.turnstile){
+
+    try{
+
+      window.turnstile.remove(atual);
+
+    }catch(e){
+
+      console.warn(
+        'Falha ao remover a verificação.'
+      );
+
+    }
+
+  }
+
+}
+
+
+function reiniciarWidget(){
+
+  if(widget === null || !window.turnstile){
+    return false;
+  }
+
+  try{
+
+    window.turnstile.reset(widget);
+
+    return true;
+
+  }catch(e){
+
+    console.warn(
+      'Falha ao reiniciar a verificação.'
+    );
+
+    return false;
 
   }
 
@@ -343,15 +388,21 @@ modal.addEventListener('cancel',e=>{
 
 });
 
-modal.addEventListener(
-  'close',
-  limparWidget
-);
+
+modal.addEventListener('close',()=>{
+
+  if(!modal.open){
+    limparWidget();
+  }
+
+});
 
 
 /* SALVAR SELEÇÃO */
 
 function salvar(){
+
+  let sucesso = true;
 
   try{
 
@@ -362,6 +413,12 @@ function salvar(){
 
   }catch(e){
 
+    sucesso = false;
+
+    console.warn(
+      'Não foi possível salvar a seleção local.'
+    );
+
     alert(
       'Não foi possível salvar a seleção neste navegador. ' +
       'Ela continuará disponível enquanto esta página estiver aberta.'
@@ -370,6 +427,8 @@ function salvar(){
   }
 
   atualizar();
+
+  return sucesso;
 
 }
 
@@ -561,7 +620,7 @@ function configurar(produto,i = -1){
 
       </label>
 
-      <button class="sel-main">
+      <button class="sel-main" type="submit">
 
         ${i < 0
           ? 'Adicionar à seleção'
@@ -672,6 +731,7 @@ function lista(){
         <div class="sel-actions">
 
           <button
+            type="button"
             class="sel-secondary"
             data-edit="${i}">
 
@@ -680,6 +740,7 @@ function lista(){
           </button>
 
           <button
+            type="button"
             class="sel-secondary"
             data-remove="${i}">
 
@@ -695,7 +756,10 @@ function lista(){
 
     + `
 
-      <button class="sel-main" id="sel-next">
+      <button
+        type="button"
+        class="sel-main"
+        id="sel-next">
 
         Continuar para dados do projeto
 
@@ -749,11 +813,97 @@ function lista(){
 
     });
 
-  const next =
-    modal.querySelector('#sel-next');
+  const next = modal.querySelector('#sel-next');
 
   if(next){
     next.onclick = dados;
+  }
+
+}
+
+
+/* COMUNICAÇÃO COM O SERVIDOR */
+
+async function enviarAPI(corpo){
+
+  const controller = new AbortController();
+
+  const timer = setTimeout(()=>{
+
+    controller.abort();
+
+  },tempoMaximo);
+
+  try{
+
+    const resposta = await fetch(api,{
+
+      method:'POST',
+
+      credentials:'omit',
+
+      redirect:'follow',
+
+      signal:controller.signal,
+
+      headers:{
+
+        'Content-Type':
+          'text/plain;charset=UTF-8'
+
+      },
+
+      body:JSON.stringify(corpo)
+
+    });
+
+    const texto = await resposta.text();
+
+    if(!resposta.ok){
+
+      throw new Error(
+        'O servidor retornou um erro de comunicação.'
+      );
+
+    }
+
+    let resultado;
+
+    try{
+
+      resultado = JSON.parse(texto);
+
+    }catch(e){
+
+      throw new Error(
+        'O servidor retornou uma resposta inválida.'
+      );
+
+    }
+
+    if(
+      !resultado ||
+      typeof resultado !== 'object'
+    ){
+
+      throw new Error(
+        'Não foi possível interpretar a resposta.'
+      );
+
+    }
+
+    console.info(
+      'FLEXPRO V3.2 — Resposta recebida:',
+      resultado.codigo ||
+      (resultado.sucesso ? 'SUCESSO' : 'FALHA')
+    );
+
+    return resultado;
+
+  }finally{
+
+    clearTimeout(timer);
+
   }
 
 }
@@ -799,7 +949,7 @@ function dados(){
 
   abrir('Dados do projeto',`
 
-    <form>
+    <form id="sel-dados">
 
       <h3>Identificação do cliente</h3>
 
@@ -949,19 +1099,84 @@ function dados(){
 
   `);
 
-  const form =
-    modal.querySelector('form');
+  const form = modal.querySelector('#sel-dados');
 
-  const botao =
-    form.querySelector('[type=submit]');
+  const botao = form.querySelector('[type=submit]');
 
-  const status =
-    form.querySelector('#sel-status');
+  const status = form.querySelector('#sel-status');
 
-  const seguranca =
-    form.querySelector('#sel-security');
+  const seguranca = form.querySelector('#sel-security');
+
+  const voltar = form.querySelector('#sel-back');
+
+  const fechar = modal.querySelector('.sel-head button');
 
   let token = '';
+
+  let mensagemEnvio = false;
+
+
+  /* MENSAGENS VISÍVEIS */
+
+  function mostrarStatus(texto,tipo = 'normal'){
+
+    status.textContent = texto;
+
+    status.style.display = 'block';
+
+    status.style.padding = '12px';
+
+    status.style.borderRadius = '5px';
+
+    status.style.fontWeight = '600';
+
+    status.style.lineHeight = '1.6';
+
+    if(tipo === 'erro'){
+
+      status.style.color = '#a6192e';
+
+      status.style.background = '#fff1f2';
+
+      status.style.border = '1px solid #efc3c8';
+
+    }else{
+
+      status.style.color = '#08264a';
+
+      status.style.background = '#f1f5f9';
+
+      status.style.border = '1px solid #dfe6ec';
+
+    }
+
+  }
+
+
+  function bloquearEnvio(bloquear){
+
+    ocupado = bloquear;
+
+    Array.from(form.elements).forEach(c=>{
+
+      c.disabled = bloquear;
+
+    });
+
+    fechar.disabled = bloquear;
+
+    voltar.disabled = bloquear;
+
+    botao.disabled = bloquear || !token;
+
+    botao.textContent = bloquear
+      ? 'Enviando...'
+      : 'Enviar solicitação';
+
+  }
+
+
+  /* CAMPOS OBRIGATÓRIOS */
 
   const limites = {
 
@@ -991,16 +1206,20 @@ function dados(){
   form.elements.email.placeholder =
     'E-mail de contato';
 
-  form.querySelector('#sel-back').onclick =
-    ()=>{
 
-      cliente = Object.fromEntries(
-        new FormData(form)
-      );
+  voltar.onclick = ()=>{
 
-      lista();
+    if(ocupado){
+      return;
+    }
 
-    };
+    cliente = Object.fromEntries(
+      new FormData(form)
+    );
+
+    lista();
+
+  };
 
 
   /* VERIFICAÇÃO DE SEGURANÇA */
@@ -1025,6 +1244,10 @@ function dados(){
 
         callback:t=>{
 
+          if(!form.isConnected){
+            return;
+          }
+
           token = t;
 
           botao.disabled = ocupado;
@@ -1037,6 +1260,14 @@ function dados(){
 
           botao.disabled = true;
 
+          if(!ocupado && !mensagemEnvio){
+
+            mostrarStatus(
+              'A verificação de segurança expirou. Aguarde uma nova verificação.'
+            );
+
+          }
+
         },
 
         'error-callback':()=>{
@@ -1045,8 +1276,14 @@ function dados(){
 
           botao.disabled = true;
 
-          status.textContent =
-            'Verificação indisponível. Reabra o formulário.';
+          if(!ocupado && !mensagemEnvio){
+
+            mostrarStatus(
+              'Verificação indisponível. Reabra o formulário.',
+              'erro'
+            );
+
+          }
 
         }
 
@@ -1056,8 +1293,13 @@ function dados(){
 
   }).catch(()=>{
 
-    status.textContent =
-      'Não foi possível carregar a verificação. Reabra o formulário.';
+    mostrarStatus(
+
+      'Não foi possível carregar a verificação. Reabra o formulário.',
+
+      'erro'
+
+    );
 
   });
 
@@ -1070,6 +1312,17 @@ function dados(){
 
     if(ocupado || !token){
       return;
+    }
+
+    if(!itens.length){
+
+      mostrarStatus(
+        'Selecione pelo menos um mobiliário.',
+        'erro'
+      );
+
+      return;
+
     }
 
     cliente = Object.fromEntries(
@@ -1086,8 +1339,10 @@ function dados(){
         .test(telefone)
     ){
 
-      status.textContent =
-        'Informe um WhatsApp válido com DDD.';
+      mostrarStatus(
+        'Informe um WhatsApp válido com DDD.',
+        'erro'
+      );
 
       return;
 
@@ -1105,39 +1360,40 @@ function dados(){
 
       privacidade:true,
 
-      cliente,
+      cliente:{...cliente},
 
       produtos
 
     };
 
-    ocupado = true;
+    mensagemEnvio = true;
 
-    const campos = [...form.elements];
+    bloquearEnvio(true);
 
-    campos.forEach(c=>c.disabled = true);
+    mostrarStatus(
+      'Preparando solicitação. Aguarde...'
+    );
 
-    status.textContent =
-      'Preparando solicitação. Aguarde...';
+    let tentativa = null;
 
-    botao.textContent = 'Enviando...';
+    let resultado = null;
 
-    let tentativa;
+    let mensagemErro = '';
 
     try{
 
-      /* RECUPERAR IDENTIFICADOR PERSISTENTE */
+      /* IDENTIFICADOR PERSISTENTE */
 
       try{
 
         tentativa = await obterTentativa(corpo);
 
-      }catch(erro){
+      }catch(e){
 
         throw new Error(
 
           'Não foi possível preparar o envio seguro. ' +
-          'Verifique se o armazenamento do navegador está habilitado.'
+          'Verifique o armazenamento do navegador.'
 
         );
 
@@ -1146,212 +1402,265 @@ function dados(){
       if(!token){
 
         throw new Error(
-
           'A verificação de segurança expirou. Tente novamente.'
-
         );
 
       }
 
-      status.textContent =
-        'Enviando solicitação. Aguarde...';
-
-      /* COMUNICAÇÃO COM A API */
-
-      const resposta = await fetch(
-
-        api,
-
-        {
-
-          method:'POST',
-
-          credentials:'omit',
-
-          redirect:'follow',
-
-          headers:{
-
-            'Content-Type':
-              'text/plain;charset=UTF-8'
-
-          },
-
-          body:JSON.stringify({
-
-            ...corpo,
-
-            acao:'enviar_solicitacao',
-
-            idSolicitacao:tentativa.id,
-
-            token
-
-          })
-
-        }
-
+      mostrarStatus(
+        'Enviando solicitação. Aguarde...'
       );
 
-      const r = await resposta.json();
+      console.info(
+        'FLEXPRO V3.2 — Iniciando envio.'
+      );
 
-      if(r.sucesso !== true || !r.protocolo){
 
-        throw new Error(
+      /* ENVIAR PARA O APPS SCRIPT */
 
-          r.mensagem ||
-          'Recebimento não confirmado.'
+      resultado = await enviarAPI({
 
-        );
+        ...corpo,
+
+        acao:'enviar_solicitacao',
+
+        idSolicitacao:tentativa.id,
+
+        token
+
+      });
+
+
+      /* TRATAR RETORNO DO SERVIDOR */
+
+      if(resultado.sucesso !== true){
+
+        mensagemErro = resultado.mensagem ||
+          'O recebimento não foi confirmado.';
+
+      }else if(
+
+        typeof resultado.protocolo !== 'string' ||
+
+        !/^FLEX-\d{4}-\d{4,}$/
+          .test(resultado.protocolo)
+
+      ){
+
+        mensagemErro =
+          'O servidor não retornou um protocolo válido.';
 
       }
-
-
-      /* CONFIRMAÇÃO DO SERVIDOR */
-
-      const copia = JSON.parse(
-        JSON.stringify(itens)
-      );
-
-      const dadosCliente = {...cliente};
-
-      itens = [];
-
-      salvar();
-
-      concluirTentativa(tentativa.id);
-
-      ocupado = false;
-
-      cliente = {};
-
-      abrir('Solicitação recebida',`
-
-        <div class="sel-confirm">
-
-          <div class="sel-success-icon">
-            ✓
-          </div>
-
-          <p class="sel-note">
-
-            Seu protocolo de atendimento
-
-          </p>
-
-          <strong>
-
-            ${esc(r.protocolo)}
-
-          </strong>
-
-          <p>
-
-            Recebemos sua solicitação.
-            Nossa equipe comercial dará
-            continuidade ao atendimento.
-
-          </p>
-
-          ${r.duplicado
-
-            ? `<p class="sel-note">
-
-                Sua solicitação já havia sido registrada.
-                Recuperamos o protocolo original sem
-                gerar um novo atendimento.
-
-              </p>`
-
-            : ''
-
-          }
-
-          <p>
-
-            ${r.notificacaoCliente
-
-              ? 'Uma cópia do levantamento foi encaminhada ao e-mail informado.'
-
-              : 'O envio da cópia por e-mail ainda não foi confirmado.'
-
-            }
-
-          </p>
-
-        </div>
-
-        <button class="sel-main" id="sel-pdf">
-
-          Imprimir / salvar levantamento em PDF
-
-        </button>
-
-        <button class="sel-secondary sel-full" id="sel-fim">
-
-          Voltar ao catálogo
-
-        </button>
-
-      `);
-
-      modal.querySelector('#sel-pdf').onclick =
-        ()=>relatorio(
-
-          r.protocolo,
-
-          dadosCliente,
-
-          copia
-
-        );
-
-      modal.querySelector('#sel-fim').onclick =
-        ()=>modal.close();
-
 
     }catch(erro){
 
-      /* PRESERVAR SELEÇÃO E IDENTIFICADOR */
+      if(erro.name === 'AbortError'){
 
-      status.textContent =
+        mensagemErro =
 
-        (
-          erro instanceof TypeError
+          'O servidor excedeu o tempo de espera. ' +
+          'O recebimento ainda não foi confirmado.';
 
-          ? 'Conexão interrompida. O recebimento não foi confirmado.'
+      }else if(erro instanceof TypeError){
 
-          : erro.message
+        mensagemErro =
 
-        ) +
+          'Não foi possível concluir a comunicação com o servidor.';
+
+      }else{
+
+        mensagemErro = erro.message ||
+          'Não foi possível concluir o envio.';
+
+      }
+
+      console.warn(
+        'FLEXPRO V3.2 — Envio não confirmado.'
+      );
+
+    }
+
+
+    /* FINALIZAR ESTADO DE CARREGAMENTO */
+
+    token = '';
+
+    bloquearEnvio(false);
+
+
+    /* TRATAR FALHAS */
+
+    if(mensagemErro){
+
+      const mensagemFinal =
+
+        mensagemErro +
 
         ' Sua seleção foi mantida. ' +
 
         'Se precisar tentar novamente, utilize os mesmos dados.';
 
-    }finally{
+      mostrarStatus(
+        mensagemFinal,
+        'erro'
+      );
 
-      ocupado = false;
+      console.info(
+        'FLEXPRO V3.2 — Formulário liberado.'
+      );
 
-      token = '';
+      /* REINICIAR CAPTCHA SEPARADAMENTE */
 
-      if(form.isConnected){
+      setTimeout(()=>{
 
-        campos.forEach(c=>c.disabled = false);
+        if(
+          form.isConnected &&
+          modal.open &&
+          !ocupado
+        ){
 
-        botao.disabled = true;
+          const reiniciado = reiniciarWidget();
 
-        botao.textContent = 'Enviar solicitação';
+          if(!reiniciado){
 
-        if(widget !== null && window.turnstile){
+            mostrarStatus(
 
-          window.turnstile.reset(widget);
+              mensagemFinal +
+
+              ' Reabra o formulário para renovar a verificação.',
+
+              'erro'
+
+            );
+
+          }
 
         }
 
-      }
+      },150);
+
+      status.scrollIntoView({
+
+        behavior:'smooth',
+
+        block:'nearest'
+
+      });
+
+      return;
 
     }
+
+
+    /* CONFIRMAÇÃO DO SERVIDOR */
+
+    const copia = JSON.parse(
+      JSON.stringify(itens)
+    );
+
+    const dadosCliente = {...corpo.cliente};
+
+    itens = [];
+
+    const selecaoLimpa = salvar();
+
+    if(selecaoLimpa){
+
+      concluirTentativa(tentativa.id);
+
+    }
+
+    cliente = {};
+
+    abrir('Solicitação recebida',`
+
+      <div class="sel-confirm">
+
+        <div class="sel-success-icon">
+          ✓
+        </div>
+
+        <p class="sel-note">
+
+          Seu protocolo de atendimento
+
+        </p>
+
+        <strong>
+
+          ${esc(resultado.protocolo)}
+
+        </strong>
+
+        <p>
+
+          Recebemos sua solicitação.
+          Nossa equipe comercial dará
+          continuidade ao atendimento.
+
+        </p>
+
+        ${resultado.duplicado
+
+          ? `<p class="sel-note">
+
+              Sua solicitação já havia sido registrada.
+              Recuperamos o protocolo original sem
+              gerar um novo atendimento.
+
+            </p>`
+
+          : ''
+
+        }
+
+        <p>
+
+          ${resultado.notificacaoCliente
+
+            ? 'Uma cópia do levantamento foi encaminhada ao e-mail informado.'
+
+            : 'O envio da cópia por e-mail ainda não foi confirmado.'
+
+          }
+
+        </p>
+
+      </div>
+
+      <button
+        type="button"
+        class="sel-main"
+        id="sel-pdf">
+
+        Imprimir / salvar levantamento em PDF
+
+      </button>
+
+      <button
+        type="button"
+        class="sel-secondary sel-full"
+        id="sel-fim">
+
+        Voltar ao catálogo
+
+      </button>
+
+    `);
+
+    modal.querySelector('#sel-pdf').onclick =
+      ()=>relatorio(
+
+        resultado.protocolo,
+
+        dadosCliente,
+
+        copia
+
+      );
+
+    modal.querySelector('#sel-fim').onclick =
+      ()=>modal.close();
 
   };
 
@@ -1587,18 +1896,15 @@ function integrar(){
       return;
     }
 
-    const titulo =
-      card.querySelector('h3');
+    const titulo = card.querySelector('h3');
 
     if(!titulo){
       return;
     }
 
-    const nome =
-      titulo.textContent.trim();
+    const nome = titulo.textContent.trim();
 
-    const pagina =
-      card.getAttribute('href');
+    const pagina = card.getAttribute('href');
 
     if(!pagina){
       return;
@@ -1616,15 +1922,13 @@ function integrar(){
       return;
     }
 
-    const artigo =
-      document.createElement('article');
+    const artigo = document.createElement('article');
 
     artigo.className = card.className;
 
     artigo.dataset.selReady = '1';
 
-    const link =
-      document.createElement('a');
+    const link = document.createElement('a');
 
     link.href = pagina;
 
@@ -1646,8 +1950,7 @@ function integrar(){
 
     if(abrirLink){
 
-      const a =
-        document.createElement('a');
+      const a = document.createElement('a');
 
       a.href = pagina;
 
@@ -1657,15 +1960,13 @@ function integrar(){
 
     }
 
-    const b =
-      document.createElement('button');
+    const b = document.createElement('button');
 
     b.type = 'button';
 
     b.className = 'sel-add';
 
-    b.textContent =
-      'Configurar e selecionar';
+    b.textContent = 'Configurar e selecionar';
 
     b.onclick = ()=>configurar({
 
