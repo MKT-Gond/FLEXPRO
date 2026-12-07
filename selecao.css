@@ -1,5 +1,10 @@
 
-/* FLEXPRO - SISTEMA DE SELEÇÃO */
+/**************************************************
+ GONDOPAR | FLEXPRO
+ SISTEMA DE SELEÇÃO — VERSÃO 3.0
+**************************************************/
+
+/* BOTÕES */
 
 .sel-add,
 .sel-main,
@@ -33,7 +38,13 @@
   box-shadow:0 5px 25px #08264a33;
 }
 
+
 /* JANELAS DE CONFIGURAÇÃO */
+
+.sel-dialog,
+.sel-dialog *{
+  box-sizing:border-box;
+}
 
 .sel-dialog{
   border:1px solid #dfe6ec;
@@ -56,6 +67,7 @@
   justify-content:space-between;
   align-items:center;
   gap:12px;
+  margin-bottom:16px;
 }
 
 .sel-head button,
@@ -66,6 +78,19 @@
   border-radius:5px;
   padding:10px;
   cursor:pointer;
+  font:600 12px Montserrat,Arial;
+  transition:background .2s;
+}
+
+.sel-head button:hover,
+.sel-secondary:hover{
+  background:#edf3f7;
+}
+
+.sel-head button{
+  font-size:20px;
+  line-height:1;
+  min-width:36px;
 }
 
 .sel-dialog label{
@@ -99,11 +124,23 @@
   outline:1px solid #17486e;
 }
 
+.sel-dialog input::placeholder,
+.sel-dialog textarea::placeholder{
+  color:#8a99a8;
+}
+
 .sel-grid{
   display:grid;
   grid-template-columns:repeat(3,minmax(0,1fr));
   gap:10px;
 }
+
+.sel-grid-2{
+  display:grid;
+  grid-template-columns:minmax(0,2fr) minmax(0,1fr);
+  gap:12px;
+}
+
 
 /* PRODUTOS SELECIONADOS */
 
@@ -123,6 +160,12 @@
 .sel-main{
   width:100%;
   margin-top:12px;
+}
+
+.sel-full{
+  width:100%;
+  margin-top:10px;
+  padding:13px;
 }
 
 .sel-note{
@@ -145,7 +188,107 @@
 
 .sel-dialog h3{
   font-size:15px;
+  margin-top:22px;
+  margin-bottom:10px;
 }
+
+
+/* PRIVACIDADE */
+
+.sel-privacy-box{
+  background:#f6f8fa;
+  border:1px solid #dfe6ec;
+  border-radius:6px;
+  padding:12px;
+  margin-top:20px;
+}
+
+.sel-dialog .sel-privacy{
+  display:flex;
+  flex-direction:row;
+  align-items:flex-start;
+  gap:10px;
+  font-weight:400;
+  font-size:11px;
+  line-height:1.7;
+  margin:0;
+}
+
+.sel-dialog .sel-privacy input{
+  width:18px;
+  height:18px;
+  flex:none;
+  margin:3px 0 0;
+  accent-color:#08264a;
+  cursor:pointer;
+}
+
+
+/* VERIFICAÇÃO DE SEGURANÇA */
+
+#sel-security{
+  width:100%;
+  max-width:100%;
+  margin:14px 0;
+}
+
+#sel-status{
+  color:#08264a;
+  font-size:12px;
+  line-height:1.6;
+  margin:10px 0;
+  overflow-wrap:anywhere;
+}
+
+#sel-status:empty{
+  display:none;
+}
+
+.sel-dialog button:disabled{
+  opacity:.5;
+  cursor:not-allowed;
+}
+
+.sel-dialog button:disabled:hover{
+  background:#08264a;
+}
+
+
+/* CONFIRMAÇÃO DA SOLICITAÇÃO */
+
+.sel-confirm{
+  text-align:center;
+  padding:20px 0;
+  line-height:1.7;
+}
+
+.sel-confirm strong{
+  display:block;
+  font-size:24px;
+  color:#08264a;
+  letter-spacing:1px;
+  margin:10px 0 20px;
+}
+
+.sel-confirm p{
+  line-height:1.8;
+}
+
+.sel-success-icon{
+  width:64px;
+  height:64px;
+  margin:0 auto 20px;
+  border:2px solid #278458;
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:#278458;
+  font-size:32px;
+  font-weight:600;
+  background:#f1f8f4;
+}
+
 
 /* RESPONSIVIDADE */
 
@@ -153,6 +296,12 @@
 
   .sel-grid{
     grid-template-columns:1fr;
+    gap:0;
+  }
+
+  .sel-grid-2{
+    grid-template-columns:minmax(0,2fr) minmax(0,1fr);
+    gap:8px;
   }
 
   .sel-float{
@@ -162,6 +311,25 @@
 
   .sel-dialog{
     padding:16px;
+    max-height:92vh;
+  }
+
+  .sel-dialog h2{
+    font-size:19px;
+  }
+
+  .sel-dialog input,
+  .sel-dialog select,
+  .sel-dialog textarea{
+    font-size:16px;
+  }
+
+  .sel-confirm strong{
+    font-size:21px;
+  }
+
+  .sel-actions{
+    gap:6px;
   }
 
 }
