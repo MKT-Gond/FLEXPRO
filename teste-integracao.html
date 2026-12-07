@@ -1,11 +1,19 @@
 
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
+
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Gondopar | Teste de Integração FLEXPRO</title>
+<title>Gondopar | Teste de Segurança FLEXPRO</title>
+
+<script
+    src="https://challenges.cloudflare.com/turnstile/v0/api.js"
+    async
+    defer>
+</script>
 
 <style>
 
@@ -15,14 +23,14 @@
 
 body {
     margin: 0;
-    padding: 30px;
-    background: #f6f8fa;
-    font-family: Arial, sans-serif;
-    color: #08264a;
+    padding: 25px;
     min-height: 100vh;
     display: flex;
     align-items: center;
     justify-content: center;
+    font-family: Arial, sans-serif;
+    background: #f6f8fa;
+    color: #08264a;
 }
 
 .painel {
@@ -52,10 +60,15 @@ p {
     line-height: 1.6;
 }
 
+.verificacao {
+    margin: 25px 0;
+    display: flex;
+    justify-content: center;
+}
+
 button {
     width: 100%;
     padding: 16px;
-    margin-top: 12px;
     border: none;
     border-radius: 8px;
     background: #08264a;
@@ -63,15 +76,12 @@ button {
     font-size: 14px;
     font-weight: bold;
     cursor: pointer;
-}
-
-button:hover {
-    background: #143d68;
+    margin-top: 10px;
 }
 
 button:disabled {
-    opacity: 0.5;
-    cursor: wait;
+    opacity: .45;
+    cursor: not-allowed;
 }
 
 .resultado {
@@ -101,7 +111,20 @@ button:disabled {
     color: #8995a3;
 }
 
+@media (max-width: 450px) {
+
+    body {
+        padding: 12px;
+    }
+
+    .painel {
+        padding: 18px;
+    }
+
+}
+
 </style>
+
 </head>
 
 <body>
@@ -110,27 +133,59 @@ button:disabled {
 
     <div class="marca">GONDOPAR</div>
 
-    <h1>Integração FLEXPRO</h1>
+    <h1>Segurança FLEXPRO</h1>
 
     <p>
-        Ambiente de teste da comunicação entre
-        o catálogo digital e a central de solicitações.
+        Teste de proteção contra solicitações
+        automatizadas e spam.
     </p>
 
-    <button onclick="testarConexao('GET')">
-        1. TESTAR CONEXÃO COM O SERVIDOR
+    <div class="verificacao">
+
+        <div
+            class="cf-turnstile"
+            data-sitekey="0x4AAAAAAGksRMhkdiywwjiP"
+            data-action="solicitacao_flexpro"
+            data-theme="light"
+            data-size="flexible"
+            data-callback="verificacaoConcluida"
+            data-expired-callback="verificacaoExpirada"
+            data-error-callback="verificacaoErro">
+        </div>
+
+    </div>
+
+    <button
+        id="botao"
+        onclick="testarProtecao()"
+        disabled>
+
+        TESTAR PROTEÇÃO
+
     </button>
 
-    <button onclick="testarConexao('POST')">
-        2. TESTAR ENVIO DE INFORMAÇÕES
+    <button
+        id="botaoInvalido"
+        onclick="testarProtecao(true)">
+
+        TESTAR BLOQUEIO DE TOKEN INVÁLIDO
+
     </button>
 
-    <div id="resultado" class="resultado">
-        Aguardando teste...
+    <div
+        id="resultado"
+        class="resultado"
+        role="status">
+
+        Aguardando verificação de segurança...
+
     </div>
 
     <div class="rodape">
-        GONDOPAR | FLEXPRO — Ambiente de desenvolvimento
+
+        GONDOPAR | FLEXPRO
+        — Ambiente de desenvolvimento
+
     </div>
 
 </div>
@@ -140,102 +195,186 @@ button:disabled {
 const API_URL =
     "https://script.google.com/macros/s/AKfycbxlQaevA5ljL9CSfjDHM6bP_y00oPi55U3UMqYx-t5D1zJ45zavvKkPZGkYilTlJlkNeg/exec";
 
-async function testarConexao(metodo) {
+let tokenTurnstile = "";
+let enviando = false;
 
-    const resultado = document.getElementById("resultado");
-    const botoes = document.querySelectorAll("button");
 
-    botoes.forEach(botao => botao.disabled = true);
+function atualizarBotao() {
+
+    document.getElementById("botao").disabled =
+        enviando || !tokenTurnstile;
+
+    document.getElementById("botaoInvalido").disabled =
+        enviando;
+
+}
+
+
+function verificacaoConcluida(token) {
+
+    tokenTurnstile = token;
+
+    atualizarBotao();
+
+    if (!enviando) {
+
+        const resultado =
+            document.getElementById("resultado");
+
+        resultado.className = "resultado";
+
+        resultado.textContent =
+            "Verificação concluída. Clique em testar proteção.";
+
+    }
+
+}
+
+
+function verificacaoExpirada() {
+
+    tokenTurnstile = "";
+
+    atualizarBotao();
+
+}
+
+
+function verificacaoErro() {
+
+    tokenTurnstile = "";
+
+    atualizarBotao();
+
+    if (!enviando) {
+
+        const resultado =
+            document.getElementById("resultado");
+
+        resultado.className = "resultado erro";
+
+        resultado.textContent =
+            "Não foi possível carregar a verificação.";
+
+    }
+
+}
+
+
+async function testarProtecao(invalido = false) {
+
+    if (enviando) return;
+
+    if (!invalido && !tokenTurnstile) return;
+
+    enviando = true;
+
+    atualizarBotao();
+
+    const resultado =
+        document.getElementById("resultado");
 
     resultado.className = "resultado";
-    resultado.textContent = "Comunicando com o servidor...";
+
+    resultado.textContent =
+        "Validando proteção no servidor...";
 
     const controller = new AbortController();
 
-    const timeout = setTimeout(() => {
-        controller.abort();
-    }, 30000);
+    const timeout = setTimeout(
+        () => controller.abort(),
+        30000
+    );
 
     try {
 
-        const opcoes = {
-            method: metodo,
-            redirect: "follow",
+        const resposta = await fetch(API_URL, {
+
+            method: "POST",
+
+            headers: {
+                "Content-Type":
+                    "text/plain;charset=UTF-8"
+            },
+
             credentials: "omit",
-            signal: controller.signal
-        };
 
-        if (metodo === "POST") {
+            redirect: "follow",
 
-            opcoes.headers = {
-                "Content-Type": "text/plain;charset=UTF-8"
-            };
+            signal: controller.signal,
 
-            opcoes.body = JSON.stringify({
-                teste: true,
-                origem: "FLEXPRO",
-                mensagem: "Teste de integração"
-            });
+            body: JSON.stringify({
 
-        }
+                acao: "teste_turnstile",
 
-        const resposta = await fetch(API_URL, opcoes);
+                token: invalido
+                    ? "token-invalido"
+                    : tokenTurnstile
+
+            })
+
+        });
 
         if (!resposta.ok) {
-            throw new Error("HTTP " + resposta.status);
+
+            throw new Error(
+                "HTTP " + resposta.status
+            );
+
         }
 
         const dados = await resposta.json();
 
-        if (
-            metodo === "GET" &&
-            dados.sucesso === true &&
-            dados.conexao === "ONLINE"
-        ) {
+        const aprovado = invalido
+            ? dados.sucesso === false &&
+              dados.mensagem ===
+                "Verificação de segurança inválida."
+            : dados.sucesso === true &&
+              dados.mensagem ===
+                "Proteção validada com sucesso.";
 
-            resultado.className = "resultado sucesso";
+        resultado.className = aprovado
+            ? "resultado sucesso"
+            : "resultado erro";
 
-            resultado.textContent =
-                "CONEXÃO ESTABELECIDA\n\n" +
-                JSON.stringify(dados, null, 2);
+        resultado.textContent = aprovado
 
-        } else if (
-            metodo === "POST" &&
-            dados.sucesso === false &&
-            dados.mensagem ===
-                "Recebimento externo ainda não habilitado."
-        ) {
+            ? (
+                invalido
+                    ? "TOKEN INVÁLIDO BLOQUEADO\n\n"
+                    : "PROTEÇÃO VALIDADA COM SUCESSO\n\n"
+              ) + dados.mensagem
 
-            resultado.className = "resultado sucesso";
-
-            resultado.textContent =
-                "COMUNICAÇÃO POST CONFIRMADA\n\n" +
-                "O servidor recebeu o teste e respondeu.\n" +
-                "O recebimento real continua desativado.\n\n" +
-                JSON.stringify(dados, null, 2);
-
-        } else {
-
-            resultado.textContent =
-                "RESPOSTA INESPERADA\n\n" +
-                JSON.stringify(dados, null, 2);
-
-        }
+            : "TESTE NÃO APROVADO\n\n" +
+              (dados.mensagem || "Resposta inesperada.");
 
     } catch (erro) {
 
         resultado.className = "resultado erro";
 
         resultado.textContent =
-            "NÃO FOI POSSÍVEL CONFIRMAR A COMUNICAÇÃO\n\n" +
-            erro.message +
-            "\n\nVerifique a implantação e as permissões.";
+            "Falha na comunicação.\n\n" +
+            erro.message;
 
     } finally {
 
         clearTimeout(timeout);
 
-        botoes.forEach(botao => botao.disabled = false);
+        if (!invalido) {
+
+            tokenTurnstile = "";
+
+            if (window.turnstile) {
+
+                window.turnstile.reset();
+
+            }
+
+        }
+
+        enviando = false;
+
+        atualizarBotao();
 
     }
 
