@@ -1,0 +1,247 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Gondopar | Teste de Integração FLEXPRO</title>
+
+<style>
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 30px;
+    background: #f6f8fa;
+    font-family: Arial, sans-serif;
+    color: #08264a;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.painel {
+    width: 100%;
+    max-width: 650px;
+    padding: 35px;
+    background: white;
+    border: 1px solid #e3e8ee;
+    border-radius: 16px;
+    box-shadow: 0 10px 40px #08264a0d;
+}
+
+.marca {
+    color: #d80019;
+    font-size: 26px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+h1 {
+    font-size: 25px;
+    margin-top: 25px;
+}
+
+p {
+    color: #687789;
+    line-height: 1.6;
+}
+
+button {
+    width: 100%;
+    padding: 16px;
+    margin-top: 12px;
+    border: none;
+    border-radius: 8px;
+    background: #08264a;
+    color: white;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #143d68;
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: wait;
+}
+
+.resultado {
+    margin-top: 25px;
+    padding: 20px;
+    background: #f6f8fa;
+    border: 1px solid #e3e8ee;
+    border-radius: 8px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.sucesso {
+    color: #16803c;
+}
+
+.erro {
+    color: #d80019;
+}
+
+.rodape {
+    margin-top: 25px;
+    font-size: 11px;
+    text-align: center;
+    color: #8995a3;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="painel">
+
+    <div class="marca">GONDOPAR</div>
+
+    <h1>Integração FLEXPRO</h1>
+
+    <p>
+        Ambiente de teste da comunicação entre
+        o catálogo digital e a central de solicitações.
+    </p>
+
+    <button onclick="testarConexao('GET')">
+        1. TESTAR CONEXÃO COM O SERVIDOR
+    </button>
+
+    <button onclick="testarConexao('POST')">
+        2. TESTAR ENVIO DE INFORMAÇÕES
+    </button>
+
+    <div id="resultado" class="resultado">
+        Aguardando teste...
+    </div>
+
+    <div class="rodape">
+        GONDOPAR | FLEXPRO — Ambiente de desenvolvimento
+    </div>
+
+</div>
+
+<script>
+
+const API_URL =
+    "https://script.google.com/macros/s/AKfycbxlQaevA5ljL9CSfjDHM6bP_y00oPi55U3UMqYx-t5D1zJ45zavvKkPZGkYilTlJlkNeg/exec";
+
+async function testarConexao(metodo) {
+
+    const resultado = document.getElementById("resultado");
+    const botoes = document.querySelectorAll("button");
+
+    botoes.forEach(botao => botao.disabled = true);
+
+    resultado.className = "resultado";
+    resultado.textContent = "Comunicando com o servidor...";
+
+    const controller = new AbortController();
+
+    const timeout = setTimeout(() => {
+        controller.abort();
+    }, 30000);
+
+    try {
+
+        const opcoes = {
+            method: metodo,
+            redirect: "follow",
+            credentials: "omit",
+            signal: controller.signal
+        };
+
+        if (metodo === "POST") {
+
+            opcoes.headers = {
+                "Content-Type": "text/plain;charset=UTF-8"
+            };
+
+            opcoes.body = JSON.stringify({
+                teste: true,
+                origem: "FLEXPRO",
+                mensagem: "Teste de integração"
+            });
+
+        }
+
+        const resposta = await fetch(API_URL, opcoes);
+
+        if (!resposta.ok) {
+            throw new Error("HTTP " + resposta.status);
+        }
+
+        const dados = await resposta.json();
+
+        if (
+            metodo === "GET" &&
+            dados.sucesso === true &&
+            dados.conexao === "ONLINE"
+        ) {
+
+            resultado.className = "resultado sucesso";
+
+            resultado.textContent =
+                "CONEXÃO ESTABELECIDA\n\n" +
+                JSON.stringify(dados, null, 2);
+
+        } else if (
+            metodo === "POST" &&
+            dados.sucesso === false &&
+            dados.mensagem ===
+                "Recebimento externo ainda não habilitado."
+        ) {
+
+            resultado.className = "resultado sucesso";
+
+            resultado.textContent =
+                "COMUNICAÇÃO POST CONFIRMADA\n\n" +
+                "O servidor recebeu o teste e respondeu.\n" +
+                "O recebimento real continua desativado.\n\n" +
+                JSON.stringify(dados, null, 2);
+
+        } else {
+
+            resultado.textContent =
+                "RESPOSTA INESPERADA\n\n" +
+                JSON.stringify(dados, null, 2);
+
+        }
+
+    } catch (erro) {
+
+        resultado.className = "resultado erro";
+
+        resultado.textContent =
+            "NÃO FOI POSSÍVEL CONFIRMAR A COMUNICAÇÃO\n\n" +
+            erro.message +
+            "\n\nVerifique a implantação e as permissões.";
+
+    } finally {
+
+        clearTimeout(timeout);
+
+        botoes.forEach(botao => botao.disabled = false);
+
+    }
+
+}
+
+</script>
+
+</body>
+</html>
