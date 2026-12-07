@@ -1,8 +1,7 @@
-
 /**************************************************
  GONDOPAR | FLEXPRO
- CONFIGURADOR INTEGRADO — VERSÃO 3.2
- CONTROLE DE REENVIO E TRATAMENTO DE RESPOSTAS
+ CONFIGURADOR INTEGRADO — VERSÃO 3.3
+ EXPERIÊNCIA DO CLIENTE
 **************************************************/
 
 (()=>{
@@ -15,14 +14,11 @@ const api = 'https://script.google.com/macros/s/AKfycbxlQaevA5ljL9CSfjDHM6bP_y00
 const siteKey = '0x4AAAAAAGksRMhkdiywwjiP';
 
 const key = 'flexpro-selecao-v1';
-
 const keyTentativas = 'flexpro-tentativas-v31';
-
 const tempoMaximo = 45000;
-
 const validadeTentativas = 30 * 24 * 60 * 60 * 1000;
 
-console.info('FLEXPRO — Configurador V3.2 carregado');
+console.info('FLEXPRO — Configurador V3.3 carregado');
 
 
 /* RECUPERAR SELEÇÃO */
@@ -30,7 +26,6 @@ console.info('FLEXPRO — Configurador V3.2 carregado');
 let itens = [];
 
 try{
-
   const v = JSON.parse(
     localStorage.getItem(key) || '[]'
   );
@@ -40,9 +35,7 @@ try{
   }
 
 }catch(e){
-
   console.warn('Não foi possível recuperar a seleção.');
-
 }
 
 
@@ -73,13 +66,11 @@ function lerTentativas(){
   }
 
   return dados.filter(t =>
-
     t &&
     typeof t.assinatura === 'string' &&
     typeof t.id === 'string' &&
     Number.isFinite(t.data) &&
     Date.now() - t.data < validadeTentativas
-
   );
 
 }
@@ -122,7 +113,6 @@ async function gerarAssinatura(corpo){
   const dados = {
 
     cliente:{
-
       nome:normalizar(c.nome),
       empresa:normalizar(c.empresa),
       cidade:normalizar(c.cidade),
@@ -138,11 +128,9 @@ async function gerarAssinatura(corpo){
         : '',
 
       obs:normalizar(c.obs)
-
     },
 
     produtos:corpo.produtos.map(p=>({
-
       nome:normalizarNome(p.nome),
       largura:normalizar(p.largura),
       altura:normalizar(p.altura),
@@ -152,7 +140,6 @@ async function gerarAssinatura(corpo){
       detalhes:normalizar(p.detalhes),
       quantidade:Number(p.quantidade || 1),
       obs:normalizar(p.obs)
-
     })),
 
     privacidade:corpo.privacidade === true
@@ -190,11 +177,9 @@ async function obterTentativa(corpo){
   if(!tentativa){
 
     tentativa = {
-
       assinatura,
       id:crypto.randomUUID(),
       data:Date.now()
-
     };
 
     tentativas.push(tentativa);
@@ -217,11 +202,9 @@ function concluirTentativa(id){
   try{
 
     gravarTentativas(
-
       lerTentativas().filter(
         t => t.id !== id
       )
-
     );
 
   }catch(e){
@@ -236,9 +219,7 @@ function concluirTentativa(id){
 
 
 try{
-
   gravarTentativas(lerTentativas());
-
 }catch(e){}
 
 
@@ -261,11 +242,8 @@ modal.className = 'sel-dialog';
 document.body.append(modal);
 
 let cliente = {};
-
 let widget = null;
-
 let ocupado = false;
-
 let carregamento = null;
 
 
@@ -308,7 +286,6 @@ function carregarTurnstile(){
       script.onerror = ()=>{
 
         script.remove();
-
         carregamento = null;
 
         reject(
@@ -433,12 +410,79 @@ function salvar(){
 }
 
 
-/* CONTADOR */
+/**************************************************
+ BOTÃO FLUTUANTE DINÂMICO
+**************************************************/
 
 function atualizar(){
 
-  floating.textContent =
-    'Minha seleção · ' + itens.length;
+  const quantidade = itens.length;
+
+  floating.classList.toggle(
+    'sel-has-items',
+    quantidade > 0
+  );
+
+  floating.innerHTML = `
+
+    <span class="sel-float-icon" aria-hidden="true">
+
+      <svg
+        width="25"
+        height="25"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.6"
+        stroke-linecap="round"
+        stroke-linejoin="round">
+
+        <rect
+          x="5"
+          y="4"
+          width="14"
+          height="18"
+          rx="2"/>
+
+        <rect
+          x="9"
+          y="2"
+          width="6"
+          height="4"
+          rx="1"
+          fill="#08264a"/>
+
+        <path d="M9 11h6"/>
+        <path d="M9 15h6"/>
+        <path d="M9 19h4"/>
+
+      </svg>
+
+    </span>
+
+    <span class="sel-float-copy">
+
+      <strong>
+        ${quantidade
+          ? 'Revisar e enviar solicitação'
+          : 'Meu projeto'}
+      </strong>
+
+      <small>
+        ${quantidade
+          ? quantidade + (
+              quantidade === 1
+                ? ' mobiliário selecionado'
+                : ' mobiliários selecionados'
+            )
+          : 'Selecione os mobiliários de interesse'}
+      </small>
+
+    </span>
+
+    <span aria-hidden="true">→</span>
+
+  `;
 
 }
 
@@ -478,6 +522,8 @@ function abrir(titulo,html){
     modal.showModal();
   }
 
+  modal.scrollTop = 0;
+
 }
 
 
@@ -508,7 +554,9 @@ const campo = (
 `;
 
 
-/* CONFIGURAÇÃO INDIVIDUAL */
+/**************************************************
+ CONFIGURAÇÃO INDIVIDUAL
+**************************************************/
 
 function configurar(produto,i = -1){
 
@@ -518,12 +566,19 @@ function configurar(produto,i = -1){
 
     <form id="sel-config">
 
-      <p class="sel-note">
+      <div class="sel-project-note">
 
-        Preencha apenas as informações que souber.
-        Medidas e acabamentos sujeitos à validação técnica.
+        <strong>Personalize seu mobiliário</strong>
 
-      </p>
+        <p class="sel-note">
+
+          Preencha apenas as informações que souber.
+          Você poderá definir os demais detalhes
+          posteriormente com nossa equipe.
+
+        </p>
+
+      </div>
 
       <h3>Dimensões do módulo</h3>
 
@@ -620,10 +675,17 @@ function configurar(produto,i = -1){
 
       </label>
 
+      <p class="sel-note">
+
+        Medidas, acabamentos e configurações
+        sujeitos à validação técnica da Gondopar.
+
+      </p>
+
       <button class="sel-main" type="submit">
 
         ${i < 0
-          ? 'Adicionar à seleção'
+          ? '+ Adicionar ao meu projeto'
           : 'Salvar configuração'}
 
       </button>
@@ -635,7 +697,6 @@ function configurar(produto,i = -1){
   const form = modal.querySelector('form');
 
   form.elements.cor.maxLength = 200;
-
   form.elements.detalhes.maxLength = 1000;
 
   form.onsubmit = e=>{
@@ -645,9 +706,7 @@ function configurar(produto,i = -1){
     const item = {
 
       nome:produto.nome,
-
       pagina:produto.pagina,
-
       categoria:produto.categoria || '',
 
       ...Object.fromEntries(
@@ -706,17 +765,42 @@ const resumo = p =>
   `Observações: ${p.obs || '—'}`;
 
 
-/* MINHA SELEÇÃO */
+/**************************************************
+ MEU PROJETO
+**************************************************/
 
 function lista(){
 
   abrir(
 
-    'Minha seleção',
+    'Meu projeto',
 
     itens.length
 
-    ? itens.map((p,i)=>`
+    ? `
+
+      <div class="sel-project-note">
+
+        <strong>
+          ${itens.length}
+          ${itens.length === 1
+            ? 'mobiliário selecionado'
+            : 'mobiliários selecionados'}
+        </strong>
+
+        <p class="sel-note">
+
+          Confira os mobiliários do seu projeto.
+          Você pode continuar escolhendo produtos
+          ou avançar para solicitar atendimento.
+
+        </p>
+
+      </div>
+
+    `
+
+    + itens.map((p,i)=>`
 
       <div class="sel-line">
 
@@ -761,22 +845,58 @@ function lista(){
         class="sel-main"
         id="sel-next">
 
-        Continuar para dados do projeto
+        Continuar para solicitar atendimento →
 
       </button>
+
+      <button
+        type="button"
+        class="sel-secondary sel-full"
+        id="sel-continuar">
+
+        + Continuar escolhendo mobiliários
+
+      </button>
+
+      <p class="sel-note" style="text-align:center">
+
+        Sem compromisso de compra.
+
+      </p>
 
     `
 
     : `
 
-      <p>Nenhum mobiliário selecionado.</p>
+      <div class="sel-project-note">
 
-      <p class="sel-note">
+        <strong>Comece a montar seu projeto</strong>
 
-        Explore o catálogo e adicione os produtos
-        de interesse para iniciar sua solicitação.
+        <p class="sel-note">
 
-      </p>
+          Explore o catálogo FLEXPRO e clique em
+          "Adicionar ao meu projeto" nos mobiliários
+          de seu interesse.
+
+        </p>
+
+        <p class="sel-note">
+
+          Depois de escolher os produtos, volte aqui
+          para enviar sua solicitação à Gondopar.
+
+        </p>
+
+      </div>
+
+      <button
+        type="button"
+        class="sel-main"
+        id="sel-continuar">
+
+        Explorar mobiliários →
+
+      </button>
 
     `
 
@@ -786,11 +906,8 @@ function lista(){
     .forEach(b=>{
 
       b.onclick = ()=>configurar(
-
         itens[+b.dataset.edit],
-
         +b.dataset.edit
-
       );
 
     });
@@ -819,6 +936,37 @@ function lista(){
     next.onclick = dados;
   }
 
+  const continuar =
+    modal.querySelector('#sel-continuar');
+
+  if(continuar){
+
+    continuar.onclick = ()=>{
+
+      const estavaVazio = !itens.length;
+
+      modal.close();
+
+      if(estavaVazio){
+
+        const grade =
+          document.getElementById('gradeProdutos');
+
+        if(grade){
+
+          grade.scrollIntoView({
+            behavior:'smooth',
+            block:'start'
+          });
+
+        }
+
+      }
+
+    };
+
+  }
+
 }
 
 
@@ -839,11 +987,8 @@ async function enviarAPI(corpo){
     const resposta = await fetch(api,{
 
       method:'POST',
-
       credentials:'omit',
-
       redirect:'follow',
-
       signal:controller.signal,
 
       headers:{
@@ -893,7 +1038,7 @@ async function enviarAPI(corpo){
     }
 
     console.info(
-      'FLEXPRO V3.2 — Resposta recebida:',
+      'FLEXPRO V3.3 — Resposta recebida:',
       resultado.codigo ||
       (resultado.sucesso ? 'SUCESSO' : 'FALHA')
     );
@@ -909,7 +1054,9 @@ async function enviarAPI(corpo){
 }
 
 
-/* IDENTIFICAÇÃO DO CLIENTE */
+/**************************************************
+ IDENTIFICAÇÃO DO CLIENTE
+**************************************************/
 
 function dados(){
 
@@ -947,9 +1094,32 @@ function dados(){
 
     `).join('');
 
-  abrir('Dados do projeto',`
+  abrir('Solicitar atendimento',`
 
     <form id="sel-dados">
+
+      <div class="sel-project-note">
+
+        <strong>Estamos quase lá!</strong>
+
+        <p class="sel-note">
+
+          Informe seus dados para que nossa equipe
+          comercial possa entrar em contato e dar
+          continuidade ao seu projeto.
+
+        </p>
+
+        <p class="sel-note">
+
+          Sua seleção contém ${itens.length}
+          ${itens.length === 1
+            ? 'mobiliário'
+            : 'mobiliários'}.
+
+        </p>
+
+      </div>
 
       <h3>Identificação do cliente</h3>
 
@@ -1078,7 +1248,7 @@ function dados(){
         type="submit"
         disabled>
 
-        Enviar solicitação
+        Enviar solicitação à Gondopar →
 
       </button>
 
@@ -1089,7 +1259,7 @@ function dados(){
           class="sel-secondary"
           id="sel-back">
 
-          Voltar
+          Voltar ao meu projeto
 
         </button>
 
@@ -1171,7 +1341,7 @@ function dados(){
 
     botao.textContent = bloquear
       ? 'Enviando...'
-      : 'Enviar solicitação';
+      : 'Enviar solicitação à Gondopar →';
 
   }
 
@@ -1412,7 +1582,7 @@ function dados(){
       );
 
       console.info(
-        'FLEXPRO V3.2 — Iniciando envio.'
+        'FLEXPRO V3.3 — Iniciando envio.'
       );
 
 
@@ -1475,7 +1645,7 @@ function dados(){
       }
 
       console.warn(
-        'FLEXPRO V3.2 — Envio não confirmado.'
+        'FLEXPRO V3.3 — Envio não confirmado.'
       );
 
     }
@@ -1506,8 +1676,9 @@ function dados(){
       );
 
       console.info(
-        'FLEXPRO V3.2 — Formulário liberado.'
+        'FLEXPRO V3.3 — Formulário liberado.'
       );
+
 
       /* REINICIAR CAPTCHA SEPARADAMENTE */
 
@@ -1577,8 +1748,12 @@ function dados(){
       <div class="sel-confirm">
 
         <div class="sel-success-icon">
+
           ✓
+
         </div>
+
+        <h3>Seu projeto começa aqui!</h3>
 
         <p class="sel-note">
 
@@ -1594,9 +1769,10 @@ function dados(){
 
         <p>
 
-          Recebemos sua solicitação.
-          Nossa equipe comercial dará
-          continuidade ao atendimento.
+          Recebemos sua solicitação com sucesso.
+
+          Nossa equipe comercial entrará em contato
+          para dar continuidade ao seu projeto.
 
         </p>
 
@@ -1649,6 +1825,7 @@ function dados(){
     `);
 
     modal.querySelector('#sel-pdf').onclick =
+
       ()=>relatorio(
 
         resultado.protocolo,
@@ -1660,6 +1837,7 @@ function dados(){
       );
 
     modal.querySelector('#sel-fim').onclick =
+
       ()=>modal.close();
 
   };
@@ -1667,7 +1845,9 @@ function dados(){
 }
 
 
-/* LEVANTAMENTO PRELIMINAR */
+/**************************************************
+ LEVANTAMENTO PRELIMINAR
+**************************************************/
 
 function relatorio(protocolo,cliente,itens){
 
@@ -1676,9 +1856,7 @@ function relatorio(protocolo,cliente,itens){
   if(!w){
 
     alert(
-
       'Permita a abertura de uma nova janela para gerar o documento.'
-
     );
 
     return;
@@ -1875,14 +2053,16 @@ Observações: ${esc(cliente.obs || 'Não informadas')}</p>
 }
 
 
-/* ABRIR MINHA SELEÇÃO */
+/* ABRIR MEU PROJETO */
 
 floating.onclick = lista;
 
 atualizar();
 
 
-/* INTEGRAÇÃO COM OS CARDS */
+/**************************************************
+ INTEGRAÇÃO COM OS CARDS
+**************************************************/
 
 function integrar(){
 
@@ -1893,13 +2073,17 @@ function integrar(){
   ).forEach(card=>{
 
     if(card.dataset.selReady){
+
       return;
+
     }
 
     const titulo = card.querySelector('h3');
 
     if(!titulo){
+
       return;
+
     }
 
     const nome = titulo.textContent.trim();
@@ -1907,7 +2091,9 @@ function integrar(){
     const pagina = card.getAttribute('href');
 
     if(!pagina){
+
       return;
+
     }
 
     const categoria =
@@ -1916,10 +2102,13 @@ function integrar(){
         ?.textContent.trim() || '';
 
     const conteudo =
+
       card.querySelector('.card-conteudo');
 
     if(!conteudo){
+
       return;
+
     }
 
     const artigo = document.createElement('article');
@@ -1935,6 +2124,7 @@ function integrar(){
     link.className = 'sel-card-link';
 
     const imagem =
+
       card.querySelector('.card-imagem');
 
     if(imagem){
@@ -1946,6 +2136,7 @@ function integrar(){
     artigo.append(link);
 
     const abrirLink =
+
       conteudo.querySelector('.abrir');
 
     if(abrirLink){
@@ -1966,7 +2157,7 @@ function integrar(){
 
     b.className = 'sel-add';
 
-    b.textContent = 'Configurar e selecionar';
+    b.textContent = '+ Adicionar ao meu projeto';
 
     b.onclick = ()=>configurar({
 
@@ -1992,6 +2183,7 @@ function integrar(){
 /* MANTER FILTROS E PESQUISA */
 
 const grade =
+
   document.getElementById('gradeProdutos');
 
 if(grade){
