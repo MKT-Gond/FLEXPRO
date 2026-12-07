@@ -1,6 +1,17 @@
 
+/**************************************************
+ GONDOPAR | FLEXPRO
+ CONFIGURADOR INTEGRADO — VERSÃO 3.0
+**************************************************/
+
 (()=>{
 'use strict';
+
+/* CONFIGURAÇÕES DA INTEGRAÇÃO */
+
+const api = 'https://script.google.com/macros/s/AKfycbxlQaevA5ljL9CSfjDHM6bP_y00oPi55U3UMqYx-t5D1zJ45zavvKkPZGkYilTlJlkNeg/exec';
+
+const siteKey = '0x4AAAAAAGksRMhkdiywwjiP';
 
 /* ARMAZENAMENTO DA SELEÇÃO */
 
@@ -52,6 +63,79 @@ document.body.append(modal);
 
 let cliente = {};
 
+let widget = null;
+let ocupado = false;
+let tentativa = null;
+let carregamento;
+
+/* CLOUDFLARE TURNSTILE */
+
+function carregarTurnstile(){
+
+  if(window.turnstile){
+    return Promise.resolve();
+  }
+
+  if(!carregamento){
+
+    carregamento = new Promise((resolve,reject)=>{
+
+      const script = document.createElement('script');
+
+      script.src =
+        'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+
+      script.onload = resolve;
+
+      script.onerror = ()=>{
+
+        script.remove();
+
+        carregamento = null;
+
+        reject(
+          new Error(
+            'Não foi possível carregar a segurança.'
+          )
+        );
+
+      };
+
+      document.head.append(script);
+
+    });
+
+  }
+
+  return carregamento;
+
+}
+
+
+function limparWidget(){
+
+  if(widget !== null && window.turnstile){
+
+    window.turnstile.remove(widget);
+
+    widget = null;
+
+  }
+
+}
+
+
+modal.addEventListener('cancel', e=>{
+
+  if(ocupado){
+    e.preventDefault();
+  }
+
+});
+
+modal.addEventListener('close',limparWidget);
+
+
 /* SALVAR SELEÇÃO */
 
 function salvar(){
@@ -76,6 +160,7 @@ function salvar(){
 
 }
 
+
 /* CONTADOR */
 
 function atualizar(){
@@ -85,9 +170,12 @@ function atualizar(){
 
 }
 
+
 /* ABRIR JANELA */
 
 function abrir(titulo,html){
+
+  limparWidget();
 
   modal.innerHTML = `
 
@@ -106,13 +194,20 @@ function abrir(titulo,html){
   `;
 
   modal.querySelector('.sel-head button').onclick =
-    () => modal.close();
+    ()=>{
+
+      if(!ocupado){
+        modal.close();
+      }
+
+    };
 
   if(!modal.open){
     modal.showModal();
   }
 
 }
+
 
 /* CRIAÇÃO DOS CAMPOS */
 
@@ -137,6 +232,7 @@ const campo = (
   </label>
 
 `;
+
 
 /* CONFIGURAÇÃO INDIVIDUAL DO PRODUTO */
 
@@ -231,8 +327,9 @@ function configurar(produto,i = -1){
           type="number"
           name="quantidade"
           min="1"
+          max="10000"
           step="1"
-          value="${esc(p.quantidade || '')}"
+          value="${esc(p.quantidade || '1')}"
           placeholder="A definir">
 
       </label>
@@ -243,6 +340,7 @@ function configurar(produto,i = -1){
 
         <textarea
           name="obs"
+          maxlength="1000"
           placeholder="Informações adicionais sobre o mobiliário..."
         >${esc(p.obs)}</textarea>
 
@@ -260,7 +358,12 @@ function configurar(produto,i = -1){
 
   `);
 
-  modal.querySelector('form').onsubmit = e => {
+  const form = modal.querySelector('form');
+
+  form.elements.cor.maxLength = 200;
+  form.elements.detalhes.maxLength = 1000;
+
+  form.onsubmit = e => {
 
     e.preventDefault();
 
@@ -270,6 +373,8 @@ function configurar(produto,i = -1){
 
       pagina:produto.pagina,
 
+      categoria:produto.categoria || '',
+
       ...Object.fromEntries(
         new FormData(e.target)
       )
@@ -277,6 +382,16 @@ function configurar(produto,i = -1){
     };
 
     if(i < 0){
+
+      if(itens.length >= 100){
+
+        alert(
+          'Limite de 100 configurações por solicitação.'
+        );
+
+        return;
+
+      }
 
       itens.push(item);
 
@@ -294,11 +409,12 @@ function configurar(produto,i = -1){
 
 }
 
+
 /* RESUMO INDIVIDUAL */
 
 const resumo = p =>
 
-  `Quantidade: ${p.quantidade || 'A definir'}\n` +
+  `Quantidade: ${p.quantidade || '1'}\n` +
 
   `Largura: ${p.largura || 'A definir'} mm\n` +
 
@@ -313,6 +429,7 @@ const resumo = p =>
   `Detalhes: ${p.detalhes || '—'}\n` +
 
   `Observações: ${p.obs || '—'}`;
+
 
 /* MINHA SELEÇÃO */
 
@@ -425,9 +542,44 @@ function lista(){
 
 }
 
+
 /* IDENTIFICAÇÃO DO CLIENTE */
 
 function dados(){
+
+  const estados = [
+
+    'AC','AL','AP','AM','BA','CE','DF',
+    'ES','GO','MA','MT','MS','MG','PA',
+    'PB','PR','PE','PI','RJ','RN','RS',
+    'RO','RR','SC','SP','SE','TO'
+
+  ];
+
+  const tipos = [
+
+    'Abertura de nova loja',
+    'Reforma',
+    'Ampliação',
+    'Renovação de mobiliário',
+    'Complementação de mobiliário',
+    'Outros'
+
+  ];
+
+  const opcoes = (lista,valor) =>
+
+    '<option value="">Selecione</option>' +
+
+    lista.map(v => `
+
+      <option ${v === valor ? 'selected' : ''}>
+
+        ${esc(v)}
+
+      </option>
+
+    `).join('');
 
   abrir('Dados do projeto',`
 
@@ -437,32 +589,48 @@ function dados(){
 
       ${campo(
         'nome',
-        'Nome do cliente',
+        'Nome do cliente *',
         cliente.nome
       )}
 
       ${campo(
         'empresa',
-        'Empresa / farmácia',
+        'Empresa / farmácia *',
         cliente.empresa
       )}
 
-      ${campo(
-        'cidade',
-        'Cidade / UF',
-        cliente.cidade
-      )}
+      <div class="sel-grid-2">
+
+        ${campo(
+          'cidade',
+          'Cidade *',
+          cliente.cidade
+        )}
+
+        <label>
+
+          Estado *
+
+          <select name="estado" required>
+
+            ${opcoes(estados,cliente.estado)}
+
+          </select>
+
+        </label>
+
+      </div>
 
       ${campo(
         'whatsapp',
-        'WhatsApp',
+        'WhatsApp *',
         cliente.whatsapp,
         'tel'
       )}
 
       ${campo(
         'email',
-        'E-mail',
+        'E-mail *',
         cliente.email,
         'email'
       )}
@@ -471,25 +639,11 @@ function dados(){
 
       <label>
 
-        Tipo de projeto
+        Tipo de projeto *
 
-        <select name="tipo">
+        <select name="tipo" required>
 
-          ${[
-            'A definir',
-            'Nova loja',
-            'Reforma',
-            'Ampliação'
-          ].map(v => `
-
-            <option
-              ${v === cliente.tipo ? 'selected' : ''}>
-
-              ${v}
-
-            </option>
-
-          `).join('')}
+          ${opcoes(tipos,cliente.tipo)}
 
         </select>
 
@@ -508,22 +662,57 @@ function dados(){
 
         <textarea
           name="obs"
+          maxlength="2000"
           placeholder="Informações sobre a farmácia, identidade visual, preferências e necessidades do projeto..."
         >${esc(cliente.obs)}</textarea>
 
       </label>
 
+      <div class="sel-privacy-box">
+
+        <label class="sel-privacy">
+
+          <input
+            type="checkbox"
+            name="privacidade"
+            required>
+
+          <span>
+
+            Estou ciente de que meus dados e minha
+            seleção serão enviados à Gondopar para
+            elaboração do levantamento e contato
+            comercial, utilizando serviços Google
+            e proteção Cloudflare.
+
+          </span>
+
+        </label>
+
+      </div>
+
       <p class="sel-note">
 
-        Os dados serão usados para gerar o resumo
-        localmente. Nenhuma solicitação será enviada
-        automaticamente.
+        * Campos obrigatórios.
+        Este levantamento não constitui orçamento
+        ou pedido de compra.
 
       </p>
 
-      <button class="sel-main">
+      <div id="sel-security"></div>
 
-        Gerar levantamento preliminar
+      <p
+        id="sel-status"
+        role="status"
+        aria-live="polite">
+      </p>
+
+      <button
+        class="sel-main"
+        type="submit"
+        disabled>
+
+        Enviar solicitação
 
       </button>
 
@@ -544,50 +733,383 @@ function dados(){
 
   `);
 
-  modal.querySelector('[name=nome]').required = true;
+  const form = modal.querySelector('form');
 
-  modal.querySelector('[name=whatsapp]').required = true;
+  const botao = form.querySelector('[type=submit]');
 
-  modal.querySelector('#sel-back').onclick = () => {
+  const status = form.querySelector('#sel-status');
+
+  const seguranca = form.querySelector('#sel-security');
+
+  let token = '';
+
+  const limites = {
+
+    nome:150,
+    empresa:200,
+    cidade:150,
+    whatsapp:30,
+    email:200
+
+  };
+
+  Object.keys(limites).forEach(k => {
+
+    form.elements[k].required = true;
+
+    form.elements[k].maxLength = limites[k];
+
+  });
+
+  form.elements.area.step = 'any';
+
+  form.elements.area.min = '0.01';
+
+  form.elements.whatsapp.placeholder =
+    '(00) 00000-0000';
+
+  form.elements.email.placeholder =
+    'E-mail de contato';
+
+  form.querySelector('#sel-back').onclick = ()=>{
 
     cliente = Object.fromEntries(
-
-      new FormData(
-        modal.querySelector('form')
-      )
-
+      new FormData(form)
     );
 
     lista();
 
   };
 
-  modal.querySelector('form').onsubmit = e => {
 
-    e.preventDefault();
+  /* CARREGAR VERIFICAÇÃO DE SEGURANÇA */
 
-    cliente = Object.fromEntries(
+  carregarTurnstile().then(()=>{
 
-      new FormData(e.target)
+    if(!seguranca.isConnected || !modal.open){
+      return;
+    }
+
+    widget = window.turnstile.render(
+
+      seguranca,
+
+      {
+
+        sitekey:siteKey,
+
+        action:'solicitacao_flexpro',
+
+        size:'flexible',
+
+        callback:t=>{
+
+          token = t;
+
+          botao.disabled = ocupado;
+
+        },
+
+        'expired-callback':()=>{
+
+          token = '';
+
+          botao.disabled = true;
+
+        },
+
+        'error-callback':()=>{
+
+          token = '';
+
+          botao.disabled = true;
+
+          status.textContent =
+            'Verificação indisponível. Reabra o formulário.';
+
+        }
+
+      }
 
     );
 
-    relatorio();
+  }).catch(()=>{
+
+    status.textContent =
+      'Não foi possível carregar a verificação. Reabra o formulário.';
+
+  });
+
+
+  /* ENVIO DA SOLICITAÇÃO */
+
+  form.onsubmit = async e=>{
+
+    e.preventDefault();
+
+    if(ocupado || !token){
+      return;
+    }
+
+    cliente = Object.fromEntries(
+      new FormData(form)
+    );
+
+    delete cliente.privacidade;
+
+    const telefone = cliente.whatsapp
+      .replace(/\D/g,'');
+
+    if(
+      !/^(?:55)?[1-9][0-9]{9,10}$/
+        .test(telefone)
+    ){
+
+      status.textContent =
+        'Informe um WhatsApp válido com DDD.';
+
+      return;
+
+    }
+
+    const produtos = itens.map(p=>({
+
+      ...p,
+
+      quantidade:p.quantidade || 1
+
+    }));
+
+    const corpo = {
+
+      privacidade:true,
+
+      cliente,
+
+      produtos
+
+    };
+
+    const assinatura = JSON.stringify(corpo);
+
+    if(
+      !tentativa ||
+      tentativa.assinatura !== assinatura
+    ){
+
+      tentativa = {
+
+        assinatura,
+
+        id:crypto.randomUUID()
+
+      };
+
+    }
+
+    ocupado = true;
+
+    const campos = [...form.elements];
+
+    campos.forEach(c=>c.disabled = true);
+
+    status.textContent =
+      'Enviando solicitação. Aguarde...';
+
+    botao.textContent = 'Enviando...';
+
+    try{
+
+      const resposta = await fetch(
+
+        api,
+
+        {
+
+          method:'POST',
+
+          credentials:'omit',
+
+          redirect:'follow',
+
+          headers:{
+
+            'Content-Type':
+              'text/plain;charset=UTF-8'
+
+          },
+
+          body:JSON.stringify({
+
+            ...corpo,
+
+            acao:'enviar_solicitacao',
+
+            idSolicitacao:tentativa.id,
+
+            token
+
+          })
+
+        }
+
+      );
+
+      const r = await resposta.json();
+
+      if(r.sucesso !== true || !r.protocolo){
+
+        throw new Error(
+
+          r.mensagem ||
+          'Recebimento não confirmado.'
+
+        );
+
+      }
+
+      const copia = JSON.parse(
+        JSON.stringify(itens)
+      );
+
+      const dadosCliente = {...cliente};
+
+      itens = [];
+
+      salvar();
+
+      tentativa = null;
+
+      ocupado = false;
+
+      cliente = {};
+
+      abrir('Solicitação recebida',`
+
+        <div class="sel-confirm">
+
+          <div class="sel-success-icon">
+            ✓
+          </div>
+
+          <p class="sel-note">
+
+            Seu protocolo de atendimento
+
+          </p>
+
+          <strong>
+
+            ${esc(r.protocolo)}
+
+          </strong>
+
+          <p>
+
+            Recebemos sua solicitação.
+            Nossa equipe comercial dará
+            continuidade ao atendimento.
+
+          </p>
+
+          <p>
+
+            ${r.notificacaoCliente
+
+              ? 'Uma cópia do levantamento foi encaminhada ao e-mail informado.'
+
+              : 'O envio da cópia por e-mail ainda não foi confirmado.'
+
+            }
+
+          </p>
+
+        </div>
+
+        <button class="sel-main" id="sel-pdf">
+
+          Imprimir / salvar levantamento em PDF
+
+        </button>
+
+        <button class="sel-secondary sel-full" id="sel-fim">
+
+          Voltar ao catálogo
+
+        </button>
+
+      `);
+
+      modal.querySelector('#sel-pdf').onclick =
+        ()=>relatorio(
+
+          r.protocolo,
+
+          dadosCliente,
+
+          copia
+
+        );
+
+      modal.querySelector('#sel-fim').onclick =
+        ()=>modal.close();
+
+    }catch(erro){
+
+      status.textContent =
+
+        (
+          erro instanceof TypeError
+
+          ? 'Conexão interrompida. O recebimento não foi confirmado.'
+
+          : erro.message
+
+        ) +
+
+        ' Sua seleção foi mantida.';
+
+    }finally{
+
+      ocupado = false;
+
+      token = '';
+
+      if(form.isConnected){
+
+        campos.forEach(c=>c.disabled = false);
+
+        botao.disabled = true;
+
+        botao.textContent = 'Enviar solicitação';
+
+        if(widget !== null && window.turnstile){
+
+          window.turnstile.reset(widget);
+
+        }
+
+      }
+
+    }
 
   };
 
 }
 
+
 /* LEVANTAMENTO PRELIMINAR */
 
-function relatorio(){
+function relatorio(protocolo,cliente,itens){
 
   const w = window.open('','_blank');
 
   if(!w){
 
     alert(
+
       'Permita a abertura de uma nova janela para gerar o documento.'
+
     );
 
     return;
@@ -693,15 +1215,14 @@ function relatorio(){
 
       <h2>Levantamento preliminar de mobiliário</h2>
 
-      <p>
-        Data: ${new Date().toLocaleDateString('pt-BR')}
-      </p>
+      <p>Protocolo: ${esc(protocolo)}
+Data: ${new Date().toLocaleDateString('pt-BR')}</p>
 
       <h3>01. Identificação do cliente</h3>
 
       <p>Cliente: ${esc(cliente.nome)}
 Empresa: ${esc(cliente.empresa || 'Não informada')}
-Cidade / UF: ${esc(cliente.cidade || 'Não informada')}
+Cidade / UF: ${esc(cliente.cidade + ' / ' + cliente.estado)}
 WhatsApp: ${esc(cliente.whatsapp)}
 E-mail: ${esc(cliente.email || 'Não informado')}</p>
 
@@ -733,7 +1254,24 @@ Observações: ${esc(cliente.obs || 'Não informadas')}</p>
       <p>
 
         <strong>
+
           Total de configurações: ${itens.length}
+
+        </strong>
+
+      </p>
+
+      <p>
+
+        <strong>
+
+          Quantidade total de módulos:
+
+          ${itens.reduce(
+            (total,p)=>total + Number(p.quantidade || 1),
+            0
+          )}
+
         </strong>
 
       </p>
@@ -746,6 +1284,8 @@ Observações: ${esc(cliente.obs || 'Não informadas')}</p>
         técnica da Gondopar.
 
       </p>
+
+      <p>GONDOPAR | www.gondopar.com.br</p>
 
       <button onclick="window.print()">
 
@@ -763,18 +1303,22 @@ Observações: ${esc(cliente.obs || 'Não informadas')}</p>
 
 }
 
+
 /* ABRIR MINHA SELEÇÃO */
 
 floating.onclick = lista;
 
 atualizar();
 
+
 /* INTEGRAÇÃO COM OS CARDS DO CATÁLOGO */
 
 function integrar(){
 
   document.querySelectorAll(
+
     '#gradeProdutos .card'
+
   ).forEach(card => {
 
     if(card.dataset.selReady){
@@ -787,11 +1331,22 @@ function integrar(){
       return;
     }
 
-    const nome = titulo.textContent;
+    const nome = titulo.textContent.trim();
 
     const pagina = card.getAttribute('href');
 
     if(!pagina){
+      return;
+    }
+
+    const categoria =
+
+      card.querySelector('.card-categoria')
+        ?.textContent.trim() || '';
+
+    const conteudo = card.querySelector('.card-conteudo');
+
+    if(!conteudo){
       return;
     }
 
@@ -816,8 +1371,6 @@ function integrar(){
     }
 
     artigo.append(link);
-
-    const conteudo = card.querySelector('.card-conteudo');
 
     const abrirLink = conteudo.querySelector('.abrir');
 
@@ -847,6 +1400,8 @@ function integrar(){
 
       nome,
 
+      categoria,
+
       pagina
 
     });
@@ -861,6 +1416,7 @@ function integrar(){
 
 }
 
+
 /* MANTER FUNCIONAMENTO DOS FILTROS E PESQUISA */
 
 const grade = document.getElementById('gradeProdutos');
@@ -872,7 +1428,9 @@ if(grade){
     grade,
 
     {
+
       childList:true
+
     }
 
   );
