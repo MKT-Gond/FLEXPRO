@@ -1,0 +1,167 @@
+
+/* FLEXPRO - SISTEMA DE SELEÇÃO */
+
+.sel-add,
+.sel-main,
+.sel-float{
+  background:#08264a;
+  color:white;
+  border:0;
+  border-radius:5px;
+  padding:13px;
+  font:600 12px Montserrat,Arial;
+  cursor:pointer;
+  transition:background .2s;
+}
+
+.sel-add:hover,
+.sel-main:hover,
+.sel-float:hover{
+  background:#17486e;
+}
+
+.sel-add{
+  width:100%;
+  margin-top:14px;
+}
+
+.sel-float{
+  position:fixed;
+  bottom:24px;
+  right:24px;
+  z-index:90;
+  box-shadow:0 5px 25px #08264a33;
+}
+
+/* JANELAS DE CONFIGURAÇÃO */
+
+.sel-dialog{
+  border:1px solid #dfe6ec;
+  border-radius:10px;
+  padding:24px;
+  width:min(580px,94vw);
+  max-height:90vh;
+  overflow:auto;
+  color:#08264a;
+  font:13px Montserrat,Arial;
+  background:white;
+}
+
+.sel-dialog::backdrop{
+  background:#08264a88;
+}
+
+.sel-head{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+}
+
+.sel-head button,
+.sel-secondary{
+  background:white;
+  color:#08264a;
+  border:1px solid #dfe6ec;
+  border-radius:5px;
+  padding:10px;
+  cursor:pointer;
+}
+
+.sel-dialog label{
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+  margin:12px 0;
+  font-weight:600;
+}
+
+.sel-dialog input,
+.sel-dialog select,
+.sel-dialog textarea{
+  width:100%;
+  padding:10px;
+  border:1px solid #dfe6ec;
+  border-radius:5px;
+  font:inherit;
+  color:inherit;
+  background:white;
+}
+
+.sel-dialog textarea{
+  min-height:80px;
+  resize:vertical;
+}
+
+.sel-dialog input:focus,
+.sel-dialog select:focus,
+.sel-dialog textarea:focus{
+  outline:1px solid #17486e;
+}
+
+.sel-grid{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:10px;
+}
+
+/* PRODUTOS SELECIONADOS */
+
+.sel-line{
+  padding:14px 0;
+  border-bottom:1px solid #dfe6ec;
+  line-height:1.7;
+}
+
+.sel-actions{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  margin-top:12px;
+}
+
+.sel-main{
+  width:100%;
+  margin-top:12px;
+}
+
+.sel-note{
+  color:#718397;
+  font-size:11px;
+  line-height:1.6;
+}
+
+.sel-card-link{
+  display:block;
+}
+
+.sel-card-link .card-imagem{
+  width:100%;
+}
+
+.sel-dialog h2{
+  font-size:22px;
+}
+
+.sel-dialog h3{
+  font-size:15px;
+}
+
+/* RESPONSIVIDADE */
+
+@media(max-width:500px){
+
+  .sel-grid{
+    grid-template-columns:1fr;
+  }
+
+  .sel-float{
+    bottom:12px;
+    right:12px;
+  }
+
+  .sel-dialog{
+    padding:16px;
+  }
+
+}
