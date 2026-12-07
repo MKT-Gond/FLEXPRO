@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -10,10 +9,10 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-<!-- SISTEMA DE SELEÇÃO -->
+<!-- SISTEMA DE SELEÇÃO V3.3 -->
 
-<link rel="stylesheet" href="selecao.css">
-<script src="selecao.js" defer></script>
+<link rel="stylesheet" href="selecao.css?v=3.3">
+<script src="selecao.js?v=3.3" defer></script>
 
 <style>
 
@@ -57,6 +56,7 @@ button{
   cursor:pointer;
 }
 
+
 /* BANNER */
 
 .hero{
@@ -93,6 +93,7 @@ button{
 .banner-imagem{
   display:none;
 }
+
 
 /* ÁREA DO CATÁLOGO */
 
@@ -147,6 +148,7 @@ h1{
   font-size:13px;
   line-height:1.8;
 }
+
 
 /* CAMPO DE PESQUISA */
 
@@ -216,6 +218,7 @@ h1{
   font-size:22px;
 }
 
+
 /* CATEGORIAS HORIZONTAIS */
 
 .area-categorias{
@@ -255,6 +258,7 @@ h1{
   color:white;
 }
 
+
 /* IDENTIFICAÇÃO DA COLEÇÃO */
 
 .colecao{
@@ -277,6 +281,7 @@ h1{
   font-size:11px;
   font-weight:500;
 }
+
 
 /* GRADE DE PRODUTOS */
 
@@ -306,6 +311,7 @@ article.card[data-sel-ready]:hover{
   box-shadow:0 12px 30px rgba(8,38,74,.08);
 }
 
+
 /* IMAGENS DOS PRODUTOS */
 
 .card-imagem{
@@ -329,6 +335,7 @@ article.card[data-sel-ready]:hover .card-imagem img{
   transform:scale(1.02);
 }
 
+
 /* PRESERVAR A BASE DOS PRODUTOS */
 
 .card-imagem img.base-preservada{
@@ -336,6 +343,7 @@ article.card[data-sel-ready]:hover .card-imagem img{
   object-position:center bottom;
   transform-origin:center bottom;
 }
+
 
 /* IMAGEM EM PREPARAÇÃO */
 
@@ -360,6 +368,7 @@ article.card[data-sel-ready]:hover .card-imagem img{
   height:42px;
   stroke:#94a8b5;
 }
+
 
 /* CONTEÚDO DOS CARDS */
 
@@ -434,7 +443,8 @@ article.card[data-sel-ready] a:hover .seta-card{
   color:white;
 }
 
-/* INTEGRAÇÃO COM MINHA SELEÇÃO */
+
+/* INTEGRAÇÃO COM MEU PROJETO */
 
 .card-conteudo > a{
   display:block;
@@ -461,6 +471,7 @@ article.card[data-sel-ready] a:hover .seta-card{
 body:has(.sel-dialog[open]){
   overflow:hidden;
 }
+
 
 /* PESQUISA SEM RESULTADOS */
 
@@ -493,6 +504,7 @@ body:has(.sel-dialog[open]){
   font-weight:600;
 }
 
+
 /* RODAPÉ */
 
 footer{
@@ -503,7 +515,7 @@ footer{
 .rodape{
   width:min(var(--largura),92%);
   margin:auto;
-  padding:40px 0 85px;
+  padding:40px 0 100px;
   display:flex;
   align-items:center;
   justify-content:space-between;
@@ -537,6 +549,7 @@ footer{
   color:white;
 }
 
+
 /* TABLET */
 
 @media(max-width:1100px){
@@ -559,6 +572,7 @@ footer{
   }
 
 }
+
 
 /* CELULAR */
 
@@ -666,7 +680,7 @@ footer{
     flex-direction:column;
     align-items:flex-start;
     gap:20px;
-    padding:30px 0 100px;
+    padding:30px 0 110px;
   }
 
   .sel-float{
@@ -681,6 +695,7 @@ footer{
 </head>
 
 <body>
+
 
 <!-- BANNER FLEXPRO -->
 
@@ -713,28 +728,236 @@ footer{
 
 </section>
 
+
 <!-- CATÁLOGO -->
 
 <main id="catalogo">
+
+
+  <!-- ORIENTAÇÃO DA JORNADA COMERCIAL -->
+
+  <section
+    class="sel-guide"
+    aria-labelledby="tituloJornada">
+
+    <h2 id="tituloJornada">
+
+      Monte seu projeto com a Gondopar
+
+    </h2>
+
+    <p>
+
+      Selecione os mobiliários de seu interesse
+      e receba um atendimento personalizado
+      da nossa equipe comercial.
+
+    </p>
+
+    <div class="sel-guide-grid">
+
+
+      <!-- ETAPA 01 -->
+
+      <div class="sel-guide-step">
+
+        <span class="sel-guide-icon">
+
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.6"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true">
+
+            <rect
+              x="3"
+              y="3"
+              width="7"
+              height="7"
+              rx="1"/>
+
+            <rect
+              x="14"
+              y="3"
+              width="7"
+              height="7"
+              rx="1"/>
+
+            <rect
+              x="3"
+              y="14"
+              width="7"
+              height="7"
+              rx="1"/>
+
+            <rect
+              x="14"
+              y="14"
+              width="7"
+              height="7"
+              rx="1"/>
+
+          </svg>
+
+        </span>
+
+        <strong>
+
+          1. Escolha
+
+        </strong>
+
+        <span>
+
+          Explore nosso catálogo e conheça
+          os mobiliários para seu projeto.
+
+        </span>
+
+      </div>
+
+
+      <!-- ETAPA 02 -->
+
+      <div class="sel-guide-step">
+
+        <span class="sel-guide-icon">
+
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.6"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true">
+
+            <path d="M3 6h5"/>
+            <path d="M12 6h9"/>
+
+            <circle
+              cx="10"
+              cy="6"
+              r="2"/>
+
+            <path d="M3 12h11"/>
+            <path d="M18 12h3"/>
+
+            <circle
+              cx="16"
+              cy="12"
+              r="2"/>
+
+            <path d="M3 18h3"/>
+            <path d="M10 18h11"/>
+
+            <circle
+              cx="8"
+              cy="18"
+              r="2"/>
+
+          </svg>
+
+        </span>
+
+        <strong>
+
+          2. Personalize
+
+        </strong>
+
+        <span>
+
+          Clique em Adicionar ao meu projeto
+          e configure os mobiliários de interesse.
+
+        </span>
+
+      </div>
+
+
+      <!-- ETAPA 03 -->
+
+      <div class="sel-guide-step">
+
+        <span class="sel-guide-icon">
+
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.6"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true">
+
+            <path d="M22 2L7 17"/>
+
+            <path
+              d="M22 2L15 22L7 17L2 9L22 2Z"/>
+
+          </svg>
+
+        </span>
+
+        <strong>
+
+          3. Solicite
+
+        </strong>
+
+        <span>
+
+          Clique em Revisar e enviar solicitação,
+          informe seus dados e envie à Gondopar.
+
+        </span>
+
+      </div>
+
+    </div>
+
+    <p class="sel-guide-note">
+
+      Sem compromisso de compra.
+      Nossa equipe entrará em contato para
+      dar continuidade ao seu projeto.
+
+    </p>
+
+  </section>
+
+
+  <!-- CABEÇALHO DO CATÁLOGO -->
 
   <div class="cabecalho-catalogo">
 
     <div class="titulo-secao">
 
       <span class="referencia">
+
         COLEÇÃO FLEXPRO
+
       </span>
 
       <h1>Explore nossos produtos</h1>
 
       <p class="descricao-catalogo">
+
         Conheça nossas soluções em mobiliário para
         farmácias, explore os produtos em uma
         experiência interativa e configure sua seleção
         para um projeto personalizado.
+
       </p>
 
     </div>
+
+
+    <!-- PESQUISA -->
 
     <form class="pesquisa" id="formPesquisa">
 
@@ -760,13 +983,18 @@ footer{
         class="botao-pesquisa"
         aria-label="Pesquisar">
 
-        <svg viewBox="0 0 24 24"
+        <svg
+          viewBox="0 0 24 24"
           fill="none"
           stroke="currentColor"
           stroke-width="1.8"
           stroke-linecap="round">
 
-          <circle cx="10.5" cy="10.5" r="6.5"/>
+          <circle
+            cx="10.5"
+            cy="10.5"
+            r="6.5"/>
+
           <path d="M16 16L21 21"/>
 
         </svg>
@@ -776,6 +1004,7 @@ footer{
     </form>
 
   </div>
+
 
   <!-- CATEGORIAS -->
 
@@ -788,10 +1017,17 @@ footer{
 
   </section>
 
+
+  <!-- IDENTIFICAÇÃO DA COLEÇÃO -->
+
   <div class="colecao">
 
-    <span class="filtro-atual" id="filtroAtual">
+    <span
+      class="filtro-atual"
+      id="filtroAtual">
+
       TODOS OS PRODUTOS
+
     </span>
 
     <span
@@ -802,25 +1038,42 @@ footer{
 
   </div>
 
-  <section class="grade" id="gradeProdutos">
+
+  <!-- GRADE DE PRODUTOS -->
+
+  <section
+    class="grade"
+    id="gradeProdutos">
   </section>
 
-  <section class="sem-resultados" id="semResultados">
+
+  <!-- PESQUISA SEM RESULTADOS -->
+
+  <section
+    class="sem-resultados"
+    id="semResultados">
 
     <h2>Nenhum produto encontrado</h2>
 
     <p>
+
       Tente pesquisar outro nome ou selecionar
       uma categoria diferente.
+
     </p>
 
-    <button type="button" id="resetarFiltros">
+    <button
+      type="button"
+      id="resetarFiltros">
+
       Ver todos os produtos
+
     </button>
 
   </section>
 
 </main>
+
 
 <!-- RODAPÉ -->
 
@@ -850,7 +1103,14 @@ footer{
 
 </footer>
 
+
 <script>
+
+/**************************************************
+ GONDOPAR | FLEXPRO
+ CATÁLOGO INTERATIVO — VERSÃO 3.3
+**************************************************/
+
 
 /* BANNER */
 
@@ -905,6 +1165,7 @@ bannerFallback.onerror = function(){
 
 videoBanner.play().catch(()=>{});
 
+
 /* CATEGORIAS */
 
 const categorias = [
@@ -923,9 +1184,13 @@ const categorias = [
 
 ];
 
-/* CADASTRO COMPLETO DOS 44 PRODUTOS */
+
+/**************************************************
+ CADASTRO COMPLETO DOS 44 PRODUTOS
+**************************************************/
 
 const dadosProdutos = [
+
 
   /* GÔNDOLAS DE PAREDE */
 
@@ -953,6 +1218,7 @@ const dadosProdutos = [
   "AMBIENTAÇÃO_PAREDE G2",
   "parede",
   "produtos/gondola-parede-testeira-concept.html"],
+
 
   /* GÔNDOLAS DE CENTRO E PONTAS */
 
@@ -996,6 +1262,7 @@ const dadosProdutos = [
   "centro",
   "produtos/ponta-cega.html"],
 
+
   /* BALCÕES E EXPOSITORES */
 
   ["Balcão CPU",
@@ -1033,6 +1300,7 @@ const dadosProdutos = [
   "balcoes",
   "produtos/balcao-expositor-concept.html"],
 
+
   /* CHECKOUTS */
 
   ["Checkout",
@@ -1049,6 +1317,7 @@ const dadosProdutos = [
   "AMBIENTAÇÃO_CHECKOUT RETO",
   "checkouts",
   "produtos/checkout-reto.html"],
+
 
   /* DERMOCOSMÉTICOS */
 
@@ -1067,6 +1336,7 @@ const dadosProdutos = [
   "dermo",
   "produtos/dermo-com-vidro.html"],
 
+
   /* MIP E ARMÁRIOS */
 
   ["MIP",
@@ -1079,6 +1349,7 @@ const dadosProdutos = [
   "mip",
   "produtos/armario-psicotropico.html"],
 
+
   /* OUTROS MOBILIÁRIOS */
 
   ["Base Metálica",
@@ -1086,12 +1357,14 @@ const dadosProdutos = [
   "outros",
   "produtos/base-metalica.html"],
 
+
   /* FECHAMENTOS */
 
   ["Fechamentos",
   null,
   "fechamentos",
   "produtos/fechamentos.html"],
+
 
   /* CESTOS */
 
@@ -1130,12 +1403,14 @@ const dadosProdutos = [
   "cestos",
   "produtos/cesto-aramado.html"],
 
+
   /* SUPORTES PARA MONITOR */
 
   ["Suportes para Monitor",
   null,
   "suportes",
   "produtos/suportes-monitor.html"],
+
 
   /* ACESSÓRIOS E COMPLEMENTOS */
 
@@ -1170,6 +1445,7 @@ const dadosProdutos = [
   null]
 
 ];
+
 
 /* ORGANIZAÇÃO DOS DADOS */
 
@@ -1206,6 +1482,7 @@ const limparBusca =
 const semResultados =
   document.getElementById("semResultados");
 
+
 /* PESQUISA SEM ACENTOS */
 
 function normalizar(texto){
@@ -1217,6 +1494,7 @@ function normalizar(texto){
     .trim();
 
 }
+
 
 /* PLACEHOLDER */
 
@@ -1236,9 +1514,20 @@ function criarPlaceholder(){
       stroke-linejoin="round"
       aria-hidden="true">
 
-      <rect x="5" y="7" width="38" height="34" rx="3"/>
-      <circle cx="16" cy="18" r="3"/>
-      <path d="M7 37L20 24L27 30L33 23L42 32"/>
+      <rect
+        x="5"
+        y="7"
+        width="38"
+        height="34"
+        rx="3"/>
+
+      <circle
+        cx="16"
+        cy="18"
+        r="3"/>
+
+      <path
+        d="M7 37L20 24L27 30L33 23L42 32"/>
 
     </svg>
 
@@ -1249,6 +1538,7 @@ function criarPlaceholder(){
   return placeholder;
 
 }
+
 
 /* CARREGAMENTO DAS IMAGENS */
 
@@ -1272,6 +1562,7 @@ function criarImagem(nomeImagem){
 
   img.alt = nomeImagem;
   img.loading = "lazy";
+
 
   /* PRESERVAR ENQUADRAMENTOS ESPECIAIS */
 
@@ -1336,6 +1627,7 @@ function criarImagem(nomeImagem){
   return container;
 
 }
+
 
 /* CRIAÇÃO DOS CARDS */
 
@@ -1464,6 +1756,7 @@ function criarCard(produto){
 
 }
 
+
 /* RENDERIZAÇÃO DOS PRODUTOS */
 
 function renderizarProdutos(){
@@ -1530,6 +1823,7 @@ function renderizarProdutos(){
 
 }
 
+
 /* CATEGORIAS HORIZONTAIS */
 
 function criarFiltros(){
@@ -1593,6 +1887,7 @@ function criarFiltros(){
 
 }
 
+
 /* PESQUISA EM TEMPO REAL */
 
 campoPesquisa.addEventListener(
@@ -1609,6 +1904,7 @@ document.getElementById("formPesquisa")
 
 });
 
+
 /* LIMPAR PESQUISA */
 
 limparBusca.addEventListener("click",()=>{
@@ -1620,6 +1916,7 @@ limparBusca.addEventListener("click",()=>{
   campoPesquisa.focus();
 
 });
+
 
 /* RESETAR FILTROS */
 
@@ -1635,6 +1932,7 @@ document.getElementById("resetarFiltros")
   renderizarProdutos();
 
 });
+
 
 /* INICIALIZAÇÃO */
 
