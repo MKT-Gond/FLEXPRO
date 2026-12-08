@@ -14,24 +14,6 @@
 <link rel="stylesheet" href="selecao.css?v=3.3">
 <script src="selecao.js?v=3.3" defer></script>
 
-/* Mantém a bolha de segmentos visível em janelas mais baixas. */
-.banner {
-    --altura-banner: min(52.16vw, 760px);
-    height: var(--altura-banner);
-}
-
-.banner-segmentos {
-    bottom: max(
-        clamp(16px, 1.5vw, 24px),
-        calc(var(--altura-banner) - 100svh + 16px)
-    );
-}
-
-@media (max-width: 768px) {
-    .banner {
-        --altura-banner: clamp(270px, 52.16vw, 760px);
-    }
-}
   
 <style>
 
