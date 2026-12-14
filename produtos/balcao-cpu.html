@@ -5,6 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Balcão CPU | Gondopar FLEXPRO</title>
+
 <style>
 :root{
   --azul:#092d59;
@@ -12,7 +13,9 @@
   --cinza:#698197;
   --borda:#dbe9f0;
 }
+
 *{box-sizing:border-box}
+
 body{
   margin:0;
   min-height:100vh;
@@ -20,11 +23,16 @@ body{
   color:var(--azul);
   background:linear-gradient(125deg,#f8fcff,#eaf8fc 50%,#e0f3f9);
 }
+
 a{color:inherit}
+
+/* CABEÇALHO */
+
 .cabecalho{
   background:rgba(255,255,255,.94);
   border-bottom:1px solid var(--borda);
 }
+
 .cabecalho-interno{
   max-width:1500px;
   margin:auto;
@@ -34,25 +42,44 @@ a{color:inherit}
   justify-content:space-between;
   gap:20px;
 }
-.marca{display:flex;align-items:center;gap:25px}
+
+.marca{
+  display:flex;
+  align-items:center;
+  gap:25px;
+}
+
 .logo{
   display:block;
   width:210px;
   max-height:70px;
   object-fit:contain;
 }
-.divisoria{width:1px;height:48px;background:#d0e0e9}
-.marca-texto{display:flex;flex-direction:column;gap:6px}
+
+.divisoria{
+  width:1px;
+  height:48px;
+  background:#d0e0e9;
+}
+
+.marca-texto{
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+}
+
 .marca-texto strong{
   font-size:22px;
   font-weight:800;
   letter-spacing:4px;
 }
+
 .marca-texto span{
   font-size:11px;
   color:var(--cinza);
   letter-spacing:1.5px;
 }
+
 .voltar{
   padding:14px 22px;
   border:1px solid var(--borda);
@@ -63,29 +90,72 @@ a{color:inherit}
   font-weight:700;
   white-space:nowrap;
 }
-.voltar:hover{background:#f2f9fd}
+
+.voltar:hover{
+  background:#f2f9fd;
+}
+
+/* CONTEÚDO */
+
 .conteudo{
   max-width:1300px;
   margin:auto;
   padding:42px 25px 75px;
 }
+
 .categoria{
   color:var(--azul-claro);
   font-size:12px;
   font-weight:700;
   letter-spacing:2px;
 }
+
 h1{
   margin:15px 0;
   font-size:clamp(30px,4vw,48px);
   letter-spacing:-1px;
 }
+
 .descricao{
-  margin:0 0 32px;
+  margin:0 0 16px;
   color:var(--cinza);
   font-size:15px;
   line-height:1.7;
 }
+
+/* AVISO DE OPCIONAIS */
+
+.aviso-opcionais{
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:8px;
+  margin:0 0 30px;
+  font-size:12px;
+  line-height:1.7;
+  color:var(--cinza);
+}
+
+.aviso-opcionais strong{
+  color:var(--azul);
+}
+
+.aviso-opcionais a{
+  color:var(--azul-claro);
+  font-weight:700;
+  text-decoration:none;
+}
+
+.aviso-opcionais a:hover{
+  text-decoration:underline;
+}
+
+html{
+  scroll-behavior:smooth;
+}
+
+/* VISUALIZADOR 360 */
+
 .painel{
   overflow:hidden;
   border:1px solid var(--borda);
@@ -93,6 +163,7 @@ h1{
   background:white;
   box-shadow:0 15px 35px rgba(9,45,89,.07);
 }
+
 .painel-cabecalho{
   min-height:60px;
   padding:18px 24px;
@@ -103,6 +174,7 @@ h1{
   border-bottom:1px solid var(--borda);
   background:#f9fcfe;
 }
+
 .painel-titulo{
   display:flex;
   align-items:center;
@@ -111,6 +183,7 @@ h1{
   font-weight:700;
   letter-spacing:1px;
 }
+
 .indicador{
   width:9px;
   height:9px;
@@ -118,12 +191,18 @@ h1{
   border-radius:50%;
   background:#24b6d2;
 }
+
 .painel-tipo{
   color:var(--cinza);
   font-size:12px;
   white-space:nowrap;
 }
-.visualizador-area{padding:15px;background:white}
+
+.visualizador-area{
+  padding:15px;
+  background:white;
+}
+
 .visualizador{
   display:block;
   width:100%;
@@ -132,12 +211,14 @@ h1{
   border:0;
   background:#f5f7f9;
 }
+
 .instrucao{
   padding:0 20px 22px;
   color:var(--cinza);
   text-align:center;
   font-size:12px;
 }
+
 .abrir-externo{
   display:block;
   width:fit-content;
@@ -147,7 +228,148 @@ h1{
   font-weight:700;
   text-decoration:none;
 }
-.abrir-externo:hover{text-decoration:underline}
+
+.abrir-externo:hover{
+  text-decoration:underline;
+}
+
+/* ACESSÓRIOS OPCIONAIS */
+
+.opcionais{
+  margin-top:30px;
+  padding:30px;
+  border:1px solid var(--borda);
+  border-radius:17px;
+  background:rgba(255,255,255,.94);
+  scroll-margin-top:25px;
+}
+
+.opcionais h2{
+  margin:0 0 12px;
+  font-size:19px;
+  letter-spacing:.5px;
+}
+
+.opcionais-descricao{
+  margin:0 0 25px;
+  color:var(--cinza);
+  font-size:14px;
+  line-height:1.7;
+}
+
+.grade-opcionais{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:18px;
+}
+
+.opcional{
+  display:flex;
+  flex-direction:column;
+  overflow:hidden;
+  min-width:0;
+  border:1px solid var(--borda);
+  border-radius:12px;
+  background:white;
+  transition:box-shadow .2s,border-color .2s;
+}
+
+.opcional:hover{
+  border-color:#a9c8d8;
+  box-shadow:0 8px 22px rgba(9,45,89,.06);
+}
+
+.opcional-imagem{
+  position:relative;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  width:100%;
+  aspect-ratio:4/3;
+  padding:15px;
+  overflow:hidden;
+  background:#f9fcfe;
+  border-bottom:1px solid var(--borda);
+}
+
+.opcional-imagem img{
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:contain;
+}
+
+.opcional-imagem .imagem-indisponivel{
+  display:none;
+  color:var(--cinza);
+  font-size:12px;
+  text-align:center;
+}
+
+.opcional-imagem.sem-imagem img{
+  display:none;
+}
+
+.opcional-imagem.sem-imagem .imagem-indisponivel{
+  display:block;
+}
+
+.opcional-conteudo{
+  flex:1;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  padding:20px 15px;
+  text-align:center;
+}
+
+.opcional-conteudo h3{
+  margin:0 0 8px;
+  font-size:15px;
+  font-weight:700;
+}
+
+.opcional-conteudo p{
+  margin:0;
+  color:var(--cinza);
+  font-size:12px;
+  line-height:1.6;
+}
+
+.botao-modelos{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  margin-top:15px;
+  padding:12px 20px;
+  border:1px solid var(--azul);
+  border-radius:7px;
+  background:var(--azul);
+  color:white;
+  font-size:11px;
+  font-weight:700;
+  text-decoration:none;
+  transition:background .2s;
+}
+
+.botao-modelos:hover{
+  background:var(--azul-claro);
+  border-color:var(--azul-claro);
+}
+
+.nota-opcionais{
+  margin:24px 0 0;
+  padding:17px 0 0;
+  border-top:1px solid var(--borda);
+  color:var(--cinza);
+  font-size:12px;
+  line-height:1.8;
+}
+
+/* DIMENSÕES */
+
 .informacoes{
   margin-top:30px;
   padding:30px;
@@ -155,22 +377,26 @@ h1{
   border-radius:17px;
   background:rgba(255,255,255,.94);
 }
+
 .informacoes h2{
   margin:0 0 24px;
   font-size:19px;
   letter-spacing:.5px;
 }
+
 .medidas{
   display:grid;
   grid-template-columns:repeat(3,minmax(0,1fr));
   gap:15px;
 }
+
 .medida{
   padding:22px;
   border:1px solid var(--borda);
   border-radius:12px;
   background:#f9fcfe;
 }
+
 .medida span{
   display:block;
   margin-bottom:12px;
@@ -179,16 +405,21 @@ h1{
   text-transform:uppercase;
   letter-spacing:1px;
 }
+
 .medida strong{
   display:block;
   font-size:22px;
   line-height:1.6;
 }
+
 .unidade{
   margin:18px 0 0;
   color:var(--cinza);
   font-size:12px;
 }
+
+/* RODAPÉ */
+
 footer{
   padding:28px;
   border-top:1px solid var(--borda);
@@ -196,51 +427,145 @@ footer{
   text-align:center;
   font-size:12px;
 }
+
+/* RESPONSIVIDADE */
+
 @media(max-width:700px){
-  .cabecalho-interno{padding:18px 15px}
-  .marca{gap:12px}
-  .logo{width:120px}
-  .divisoria{height:35px}
-  .marca-texto strong{font-size:14px;letter-spacing:2px}
-  .marca-texto span{font-size:9px;letter-spacing:0}
-  .voltar{padding:11px;font-size:10px}
-  .conteudo{padding:30px 15px 55px}
-  .painel-cabecalho{padding:15px 12px}
-  .painel-titulo,.painel-tipo{font-size:10px}
-  .visualizador-area{padding:6px}
-  .visualizador{height:430px;min-height:0}
-  .medidas{grid-template-columns:1fr}
-  .informacoes{padding:20px}
+
+  .cabecalho-interno{
+    padding:18px 15px;
+  }
+
+  .marca{
+    gap:12px;
+  }
+
+  .logo{
+    width:120px;
+  }
+
+  .divisoria{
+    height:35px;
+  }
+
+  .marca-texto strong{
+    font-size:14px;
+    letter-spacing:2px;
+  }
+
+  .marca-texto span{
+    font-size:9px;
+    letter-spacing:0;
+  }
+
+  .voltar{
+    padding:11px;
+    font-size:10px;
+  }
+
+  .conteudo{
+    padding:30px 15px 55px;
+  }
+
+  .painel-cabecalho{
+    padding:15px 12px;
+  }
+
+  .painel-titulo,
+  .painel-tipo{
+    font-size:10px;
+  }
+
+  .visualizador-area{
+    padding:6px;
+  }
+
+  .visualizador{
+    height:430px;
+    min-height:0;
+  }
+
+  .grade-opcionais{
+    grid-template-columns:1fr;
+    gap:15px;
+  }
+
+  .opcionais{
+    padding:20px;
+  }
+
+  .opcional-imagem{
+    aspect-ratio:4/3;
+  }
+
+  .opcional-conteudo{
+    padding:18px;
+  }
+
+  .medidas{
+    grid-template-columns:1fr;
+  }
+
+  .informacoes{
+    padding:20px;
+  }
+
 }
+
 @media(max-width:420px){
-  .logo{width:95px}
-  .marca{gap:8px}
-  .marca-texto strong{font-size:12px;letter-spacing:1px}
-  .marca-texto span{font-size:8px}
+
+  .logo{
+    width:95px;
+  }
+
+  .marca{
+    gap:8px;
+  }
+
+  .marca-texto strong{
+    font-size:12px;
+    letter-spacing:1px;
+  }
+
+  .marca-texto span{
+    font-size:8px;
+  }
+
 }
+
 </style>
 </head>
+
 <body>
 
 <header class="cabecalho">
+
   <div class="cabecalho-interno">
+
     <div class="marca">
+
       <a href="../index.html">
         <img
           class="logo"
           src="../imagens/logo-gondopar.png"
           alt="Gondopar">
       </a>
+
       <div class="divisoria"></div>
+
       <div class="marca-texto">
         <strong>FLEXPRO</strong>
         <span>LINHA DE GÔNDOLAS</span>
       </div>
+
     </div>
+
     <a class="voltar" href="../index.html">
       ← CATÁLOGO
     </a>
+
   </div>
+
 </header>
 
 <main class="conteudo">
@@ -256,19 +581,38 @@ footer{
     as dimensões disponíveis do produto.
   </p>
 
+  <div class="aviso-opcionais">
+
+    <span>
+      <strong>Opcionais:</strong>
+      base, casulos e suportes para monitor.
+    </span>
+
+    <a href="#opcionais">
+      Conheça os acessórios ↓
+    </a>
+
+  </div>
+
+  <!-- VISUALIZADOR 360 -->
+
   <section class="painel">
 
     <div class="painel-cabecalho">
+
       <div class="painel-titulo">
         <span class="indicador"></span>
         VISUALIZADOR DO PRODUTO
       </div>
+
       <div class="painel-tipo">
         KEYSHOTXR · 360°
       </div>
+
     </div>
 
     <div class="visualizador-area">
+
       <iframe
         id="visualizador"
         class="visualizador"
@@ -276,6 +620,7 @@ footer{
         loading="eager"
         allowfullscreen>
       </iframe>
+
     </div>
 
     <p class="instrucao">
@@ -288,10 +633,137 @@ footer{
       class="abrir-externo"
       target="_blank"
       rel="noopener noreferrer">
+
       Abrir visualização 360° em nova guia
+
     </a>
 
   </section>
+
+  <!-- ACESSÓRIOS OPCIONAIS -->
+
+  <section class="opcionais" id="opcionais">
+
+    <h2>ACESSÓRIOS OPCIONAIS</h2>
+
+    <p class="opcionais-descricao">
+      Personalize seu Balcão CPU conforme
+      as necessidades do projeto.
+      Conheça os acessórios disponíveis.
+    </p>
+
+    <div class="grade-opcionais">
+
+      <!-- BASE -->
+
+      <article class="opcional">
+
+        <div class="opcional-imagem">
+
+          <img
+            src="../imagens/opcional-base-cpu.png"
+            alt="Base opcional para Balcão CPU"
+            loading="lazy"
+            onerror="this.parentElement.classList.add('sem-imagem')">
+
+          <span class="imagem-indisponivel">
+            Imagem em preparação
+          </span>
+
+        </div>
+
+        <div class="opcional-conteudo">
+
+          <h3>Base</h3>
+
+          <p>Acessório opcional</p>
+
+        </div>
+
+      </article>
+
+      <!-- CASULOS -->
+
+      <article class="opcional">
+
+        <div class="opcional-imagem">
+
+          <img
+            src="../imagens/opcional-casulos-cpu.png"
+            alt="Casulos opcionais para Balcão CPU"
+            loading="lazy"
+            onerror="this.parentElement.classList.add('sem-imagem')">
+
+          <span class="imagem-indisponivel">
+            Imagem em preparação
+          </span>
+
+        </div>
+
+        <div class="opcional-conteudo">
+
+          <h3>Casulos</h3>
+
+          <p>Acessório opcional</p>
+
+        </div>
+
+      </article>
+
+      <!-- SUPORTES PARA MONITOR -->
+
+      <article class="opcional">
+
+        <div class="opcional-imagem">
+
+          <img
+            src="../imagens/opcional-suporte-monitor.png"
+            alt="Suporte opcional para monitor"
+            loading="lazy"
+            onerror="this.parentElement.classList.add('sem-imagem')">
+
+          <span class="imagem-indisponivel">
+            Imagem em preparação
+          </span>
+
+        </div>
+
+        <div class="opcional-conteudo">
+
+          <h3>Suportes para Monitor</h3>
+
+          <p>Diferentes modelos disponíveis</p>
+
+          <a
+            class="botao-modelos"
+            href="suportes-monitor.html">
+
+            VER MODELOS →
+
+          </a>
+
+        </div>
+
+      </article>
+
+    </div>
+
+    <p class="nota-opcionais">
+
+      A base, os casulos e os suportes para
+      monitor são acessórios opcionais e não
+      acompanham a configuração padrão do
+      Balcão CPU.
+
+      <br>
+
+      Imagens meramente ilustrativas.
+
+    </p>
+
+  </section>
+
+  <!-- DIMENSÕES DISPONÍVEIS -->
 
   <section class="informacoes">
 
@@ -330,8 +802,9 @@ footer{
 </footer>
 
 <script>
+
 /*
-  O código espera esta estrutura:
+  Estrutura original do KeyShotXR:
 
   KeyShotXR/
     BALCAO CPU FLEX .19.html
@@ -345,20 +818,34 @@ const url360 = new URL(
 );
 
 const paginaAtual = new URL(window.location.href);
-const visualizador = document.getElementById("visualizador");
-const link360 = document.getElementById("abrir-360");
+
+const visualizador =
+  document.getElementById("visualizador");
+
+const link360 =
+  document.getElementById("abrir-360");
 
 if (
   url360.origin === paginaAtual.origin &&
   url360.pathname === paginaAtual.pathname
 ) {
+
   visualizador.removeAttribute("src");
+
   link360.hidden = true;
-  console.error("O visualizador aponta para a própria página.");
+
+  console.error(
+    "O visualizador aponta para a própria página."
+  );
+
 } else {
+
   visualizador.src = url360.href;
+
   link360.href = url360.href;
+
 }
+
 </script>
 
 </body>
