@@ -16,6 +16,8 @@
 
 *{box-sizing:border-box}
 
+html{scroll-behavior:smooth}
+
 body{
   margin:0;
   min-height:100vh;
@@ -117,44 +119,33 @@ h1{
 }
 
 .descricao{
-  margin:0 0 16px;
+  margin:0 0 18px;
   color:var(--cinza);
   font-size:15px;
   line-height:1.7;
 }
 
-/* AVISO DE OPCIONAIS */
-
-.aviso-opcionais{
-  display:flex;
+.atalho-configurador{
+  display:inline-flex;
   align-items:center;
-  flex-wrap:wrap;
-  gap:8px;
-  margin:0 0 30px;
+  gap:10px;
+  margin-bottom:30px;
+  padding:13px 20px;
+  border:1px solid var(--azul);
+  border-radius:8px;
+  background:var(--azul);
+  color:white;
   font-size:12px;
-  line-height:1.7;
-  color:var(--cinza);
-}
-
-.aviso-opcionais strong{
-  color:var(--azul);
-}
-
-.aviso-opcionais a{
-  color:var(--azul-claro);
   font-weight:700;
   text-decoration:none;
 }
 
-.aviso-opcionais a:hover{
-  text-decoration:underline;
+.atalho-configurador:hover{
+  background:var(--azul-claro);
+  border-color:var(--azul-claro);
 }
 
-html{
-  scroll-behavior:smooth;
-}
-
-/* VISUALIZADOR 360 */
+/* VISUALIZADOR */
 
 .painel{
   overflow:hidden;
@@ -233,28 +224,71 @@ html{
   text-decoration:underline;
 }
 
-/* ACESSÓRIOS OPCIONAIS */
+/* CONFIGURADOR */
 
-.opcionais{
+.configurador{
   margin-top:30px;
   padding:30px;
   border:1px solid var(--borda);
   border-radius:17px;
-  background:rgba(255,255,255,.94);
+  background:rgba(255,255,255,.96);
   scroll-margin-top:25px;
 }
 
-.opcionais h2{
+.configurador h2{
   margin:0 0 12px;
-  font-size:19px;
+  font-size:21px;
   letter-spacing:.5px;
 }
 
-.opcionais-descricao{
-  margin:0 0 25px;
+.configurador-descricao{
+  margin:0 0 26px;
   color:var(--cinza);
   font-size:14px;
   line-height:1.7;
+}
+
+.produto-padrao{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:15px;
+  padding:20px;
+  margin-bottom:26px;
+  border:1px solid var(--borda);
+  border-radius:12px;
+  background:#f4fafd;
+}
+
+.produto-padrao strong{
+  display:block;
+  font-size:16px;
+}
+
+.produto-padrao p{
+  margin:7px 0 0;
+  font-size:12px;
+  color:var(--cinza);
+  line-height:1.6;
+}
+
+.produto-incluido{
+  flex-shrink:0;
+  padding:8px 12px;
+  border-radius:6px;
+  background:#e1f0f7;
+  color:var(--azul);
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:.5px;
+}
+
+.subtitulo{
+  margin:0 0 18px;
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:1.2px;
+  color:var(--azul-claro);
 }
 
 .grade-opcionais{
@@ -266,28 +300,30 @@ html{
 .opcional{
   display:flex;
   flex-direction:column;
-  overflow:hidden;
   min-width:0;
-  border:1px solid var(--borda);
+  overflow:hidden;
+  border:2px solid var(--borda);
   border-radius:12px;
   background:white;
-  transition:box-shadow .2s,border-color .2s;
+  transition:border-color .2s,box-shadow .2s;
 }
 
 .opcional:hover{
   border-color:#a9c8d8;
-  box-shadow:0 8px 22px rgba(9,45,89,.06);
+}
+
+.opcional.selecionado{
+  border-color:var(--azul-claro);
+  box-shadow:0 5px 18px rgba(37,130,165,.12);
 }
 
 .opcional-imagem{
-  position:relative;
   display:flex;
   align-items:center;
   justify-content:center;
   width:100%;
   aspect-ratio:4/3;
   padding:15px;
-  overflow:hidden;
   background:#f9fcfe;
   border-bottom:1px solid var(--borda);
 }
@@ -299,73 +335,226 @@ html{
   object-fit:contain;
 }
 
-.opcional-imagem .imagem-indisponivel{
+.imagem-indisponivel{
   display:none;
   color:var(--cinza);
   font-size:12px;
   text-align:center;
 }
 
-.opcional-imagem.sem-imagem img{
+.sem-imagem img{
   display:none;
 }
 
-.opcional-imagem.sem-imagem .imagem-indisponivel{
+.sem-imagem .imagem-indisponivel{
   display:block;
 }
 
 .opcional-conteudo{
-  flex:1;
   display:flex;
+  flex:1;
   flex-direction:column;
-  align-items:center;
-  justify-content:center;
-  padding:20px 15px;
-  text-align:center;
+  padding:20px 17px;
 }
 
 .opcional-conteudo h3{
   margin:0 0 8px;
-  font-size:15px;
-  font-weight:700;
+  font-size:16px;
 }
 
 .opcional-conteudo p{
-  margin:0;
+  margin:0 0 18px;
   color:var(--cinza);
   font-size:12px;
   line-height:1.6;
 }
 
-.botao-modelos{
-  display:inline-flex;
+.controle-opcional{
+  display:flex;
   align-items:center;
-  justify-content:center;
   gap:10px;
+  min-height:45px;
+  margin-top:auto;
+  padding:12px;
+  border:1px solid var(--borda);
+  border-radius:8px;
+  background:#f9fcfe;
+  font-size:12px;
+  font-weight:700;
+  cursor:pointer;
+}
+
+.controle-opcional input{
+  width:18px;
+  height:18px;
+  flex-shrink:0;
+  margin:0;
+  accent-color:var(--azul-claro);
+  cursor:pointer;
+}
+
+.selecionado .controle-opcional{
+  background:#eaf6fb;
+  border-color:#a5cedf;
+}
+
+.rotulo-suporte{
+  display:block;
+  margin:0 0 8px;
+  font-size:12px;
+  font-weight:700;
+}
+
+.seletor-suporte{
+  width:100%;
+  min-height:45px;
+  padding:10px;
+  border:1px solid var(--borda);
+  border-radius:8px;
+  background:#f9fcfe;
+  color:var(--azul);
+  font-family:inherit;
+  font-size:12px;
+  cursor:pointer;
+}
+
+.botao-modelos{
+  display:block;
+  width:fit-content;
   margin-top:15px;
-  padding:12px 20px;
-  border:1px solid var(--azul);
-  border-radius:7px;
-  background:var(--azul);
-  color:white;
+  color:var(--azul-claro);
   font-size:11px;
   font-weight:700;
   text-decoration:none;
-  transition:background .2s;
 }
 
 .botao-modelos:hover{
-  background:var(--azul-claro);
-  border-color:var(--azul-claro);
+  text-decoration:underline;
 }
 
 .nota-opcionais{
-  margin:24px 0 0;
-  padding:17px 0 0;
-  border-top:1px solid var(--borda);
+  margin:22px 0 0;
   color:var(--cinza);
   font-size:12px;
   line-height:1.8;
+}
+
+/* RESUMO DA CONFIGURAÇÃO */
+
+.resumo{
+  margin-top:30px;
+  overflow:hidden;
+  border:1px solid var(--borda);
+  border-radius:12px;
+  background:#f9fcfe;
+}
+
+.resumo-cabecalho{
+  padding:18px 22px;
+  background:var(--azul);
+  color:white;
+}
+
+.resumo-cabecalho h3{
+  margin:0;
+  font-size:14px;
+  letter-spacing:1px;
+}
+
+.resumo-conteudo{
+  padding:22px;
+}
+
+.resumo-produto{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+  padding-bottom:18px;
+  border-bottom:1px solid var(--borda);
+}
+
+.resumo-produto strong{
+  font-size:17px;
+}
+
+.resumo-produto p{
+  margin:6px 0 0;
+  color:var(--cinza);
+  font-size:12px;
+}
+
+.resumo-status{
+  color:var(--azul-claro);
+  font-size:11px;
+  font-weight:700;
+}
+
+.resumo-lista{
+  list-style:none;
+  padding:0;
+  margin:16px 0;
+}
+
+.resumo-lista li{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:11px 0;
+  font-size:13px;
+  border-bottom:1px solid var(--borda);
+}
+
+.resumo-lista li::before{
+  content:"✓";
+  color:var(--azul-claro);
+  font-weight:700;
+}
+
+.sem-opcionais{
+  margin:18px 0;
+  color:var(--cinza);
+  font-size:13px;
+  line-height:1.6;
+}
+
+.resumo-rodape{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:15px;
+  padding-top:15px;
+  border-top:1px solid var(--borda);
+}
+
+.contador{
+  font-size:12px;
+  color:var(--cinza);
+}
+
+.contador strong{
+  color:var(--azul);
+  font-size:16px;
+}
+
+.limpar{
+  padding:11px 16px;
+  border:1px solid var(--borda);
+  border-radius:8px;
+  background:white;
+  color:var(--azul);
+  font-size:11px;
+  font-weight:700;
+  cursor:pointer;
+}
+
+.limpar:hover{
+  background:#eaf6fb;
+}
+
+.limpar:disabled{
+  opacity:.45;
+  cursor:default;
 }
 
 /* DIMENSÕES */
@@ -416,6 +605,7 @@ html{
   margin:18px 0 0;
   color:var(--cinza);
   font-size:12px;
+  line-height:1.7;
 }
 
 /* RODAPÉ */
@@ -428,7 +618,15 @@ footer{
   font-size:12px;
 }
 
-/* RESPONSIVIDADE */
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible{
+  outline:3px solid #2582a5;
+  outline-offset:3px;
+}
+
+/* MOBILE */
 
 @media(max-width:700px){
 
@@ -436,17 +634,11 @@ footer{
     padding:18px 15px;
   }
 
-  .marca{
-    gap:12px;
-  }
+  .marca{gap:12px}
 
-  .logo{
-    width:120px;
-  }
+  .logo{width:120px}
 
-  .divisoria{
-    height:35px;
-  }
+  .divisoria{height:35px}
 
   .marca-texto strong{
     font-size:14px;
@@ -485,21 +677,33 @@ footer{
     min-height:0;
   }
 
+  .configurador{
+    padding:20px;
+  }
+
+  .configurador h2{
+    font-size:18px;
+  }
+
   .grade-opcionais{
     grid-template-columns:1fr;
     gap:15px;
-  }
-
-  .opcionais{
-    padding:20px;
   }
 
   .opcional-imagem{
     aspect-ratio:4/3;
   }
 
-  .opcional-conteudo{
-    padding:18px;
+  .produto-padrao{
+    padding:15px;
+  }
+
+  .resumo-conteudo{
+    padding:17px;
+  }
+
+  .resumo-rodape{
+    flex-wrap:wrap;
   }
 
   .medidas{
@@ -514,13 +718,9 @@ footer{
 
 @media(max-width:420px){
 
-  .logo{
-    width:95px;
-  }
+  .logo{width:95px}
 
-  .marca{
-    gap:8px;
-  }
+  .marca{gap:8px}
 
   .marca-texto strong{
     font-size:12px;
@@ -531,6 +731,11 @@ footer{
     font-size:8px;
   }
 
+}
+
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{transition:none!important}
 }
 
 </style>
@@ -577,22 +782,19 @@ footer{
   <h1>BALCÃO CPU</h1>
 
   <p class="descricao">
-    Explore o Balcão CPU em 360° e consulte
-    as dimensões disponíveis do produto.
+    Explore o Balcão CPU em 360°,
+    consulte suas dimensões e personalize
+    sua configuração com os acessórios
+    opcionais disponíveis.
   </p>
 
-  <div class="aviso-opcionais">
+  <a
+    class="atalho-configurador"
+    href="#configurador">
 
-    <span>
-      <strong>Opcionais:</strong>
-      base, casulos e suportes para monitor.
-    </span>
+    CONFIGURE SEU BALCÃO ↓
 
-    <a href="#opcionais">
-      Conheça os acessórios ↓
-    </a>
-
-  </div>
+  </a>
 
   <!-- VISUALIZADOR 360 -->
 
@@ -640,23 +842,49 @@ footer{
 
   </section>
 
-  <!-- ACESSÓRIOS OPCIONAIS -->
+  <!-- CONFIGURADOR -->
 
-  <section class="opcionais" id="opcionais">
+  <section
+    class="configurador"
+    id="configurador">
 
-    <h2>ACESSÓRIOS OPCIONAIS</h2>
+    <h2>CONFIGURE SEU BALCÃO CPU</h2>
 
-    <p class="opcionais-descricao">
-      Personalize seu Balcão CPU conforme
-      as necessidades do projeto.
-      Conheça os acessórios disponíveis.
+    <p class="configurador-descricao">
+      Monte sua configuração selecionando
+      os acessórios de acordo com as
+      necessidades do seu projeto.
     </p>
+
+    <!-- PRODUTO PADRÃO -->
+
+    <div class="produto-padrao">
+
+      <div>
+        <strong>Balcão CPU</strong>
+
+        <p>
+          Configuração padrão sem acessórios.
+        </p>
+      </div>
+
+      <span class="produto-incluido">
+        INCLUÍDO
+      </span>
+
+    </div>
+
+    <h3 class="subtitulo">
+      ACESSÓRIOS OPCIONAIS
+    </h3>
 
     <div class="grade-opcionais">
 
       <!-- BASE -->
 
-      <article class="opcional">
+      <article
+        class="opcional"
+        id="card-base">
 
         <div class="opcional-imagem">
 
@@ -676,7 +904,22 @@ footer{
 
           <h3>Base</h3>
 
-          <p>Acessório opcional</p>
+          <p>
+            Acessório opcional para
+            configuração do Balcão CPU.
+          </p>
+
+          <label class="controle-opcional">
+
+            <input
+              type="checkbox"
+              id="opcao-base">
+
+            <span id="texto-base">
+              Adicionar base
+            </span>
+
+          </label>
 
         </div>
 
@@ -684,7 +927,9 @@ footer{
 
       <!-- CASULOS -->
 
-      <article class="opcional">
+      <article
+        class="opcional"
+        id="card-casulos">
 
         <div class="opcional-imagem">
 
@@ -704,7 +949,22 @@ footer{
 
           <h3>Casulos</h3>
 
-          <p>Acessório opcional</p>
+          <p>
+            Acessórios opcionais para
+            configuração do Balcão CPU.
+          </p>
+
+          <label class="controle-opcional">
+
+            <input
+              type="checkbox"
+              id="opcao-casulos">
+
+            <span id="texto-casulos">
+              Adicionar casulos
+            </span>
+
+          </label>
 
         </div>
 
@@ -712,7 +972,9 @@ footer{
 
       <!-- SUPORTES PARA MONITOR -->
 
-      <article class="opcional">
+      <article
+        class="opcional"
+        id="card-suporte">
 
         <div class="opcional-imagem">
 
@@ -730,15 +992,54 @@ footer{
 
         <div class="opcional-conteudo">
 
-          <h3>Suportes para Monitor</h3>
+          <h3>Suporte para Monitor</h3>
 
-          <p>Diferentes modelos disponíveis</p>
+          <p>
+            Escolha o modelo de suporte
+            desejado.
+          </p>
+
+          <label
+            class="rotulo-suporte"
+            for="opcao-suporte">
+
+            Modelo de suporte
+
+          </label>
+
+          <select
+            class="seletor-suporte"
+            id="opcao-suporte">
+
+            <option value="">
+              Sem suporte
+            </option>
+
+            <option value="Suporte Simples">
+              Suporte Simples
+            </option>
+
+            <option value="Suporte Duplo">
+              Suporte Duplo
+            </option>
+
+            <option value="Suporte Simples + Numeração">
+              Suporte Simples + Numeração
+            </option>
+
+            <option value="Suporte Duplo + Numeração">
+              Suporte Duplo + Numeração
+            </option>
+
+          </select>
 
           <a
             class="botao-modelos"
-            href="suportes-monitor.html">
+            href="suportes-monitor.html"
+            target="_blank"
+            rel="noopener noreferrer">
 
-            VER MODELOS →
+            CONHEÇA OS MODELOS ↗
 
           </a>
 
@@ -752,18 +1053,103 @@ footer{
 
       A base, os casulos e os suportes para
       monitor são acessórios opcionais e não
-      acompanham a configuração padrão do
-      Balcão CPU.
+      acompanham a configuração padrão.
 
       <br>
 
       Imagens meramente ilustrativas.
+      A seleção dos acessórios não altera
+      a visualização 360°.
 
     </p>
 
+    <!-- RESUMO -->
+
+    <section
+      class="resumo"
+      aria-labelledby="titulo-resumo">
+
+      <div class="resumo-cabecalho">
+
+        <h3 id="titulo-resumo">
+          SUA CONFIGURAÇÃO
+        </h3>
+
+      </div>
+
+      <div
+        class="resumo-conteudo"
+        aria-live="polite">
+
+        <div class="resumo-produto">
+
+          <div>
+
+            <strong>Balcão CPU</strong>
+
+            <p>
+              P 418 × L 642 × A 817 mm
+            </p>
+
+          </div>
+
+          <span
+            class="resumo-status"
+            id="resumo-status">
+
+            CONFIGURAÇÃO PADRÃO
+
+          </span>
+
+        </div>
+
+        <p
+          class="sem-opcionais"
+          id="sem-opcionais">
+
+          Nenhum acessório selecionado.
+
+        </p>
+
+        <ul
+          class="resumo-lista"
+          id="resumo-lista"
+          hidden>
+        </ul>
+
+        <div class="resumo-rodape">
+
+          <div class="contador">
+
+            <strong id="total-opcionais">
+              0
+            </strong>
+
+            <span id="texto-contador">
+              acessórios selecionados
+            </span>
+
+          </div>
+
+          <button
+            class="limpar"
+            id="limpar-configuracao"
+            type="button"
+            disabled>
+
+            LIMPAR CONFIGURAÇÃO
+
+          </button>
+
+        </div>
+
+      </div>
+
+    </section>
+
   </section>
 
-  <!-- DIMENSÕES DISPONÍVEIS -->
+  <!-- DIMENSÕES -->
 
   <section class="informacoes">
 
@@ -789,8 +1175,12 @@ footer{
     </div>
 
     <p class="unidade">
-      Todas as dimensões estão expressas
+
+      Dimensões do Balcão CPU conforme
+      configuração padrão informada.
+      Todas as medidas estão expressas
       em milímetros (mm).
+
     </p>
 
   </section>
@@ -803,21 +1193,17 @@ footer{
 
 <script>
 
-/*
-  Estrutura original do KeyShotXR:
-
-  KeyShotXR/
-    BALCAO CPU FLEX .19.html
-    BALCAO CPU FLEX .19/
-      files/
-*/
+/* ===================================
+   VISUALIZADOR KEYSHOTXR ORIGINAL
+=================================== */
 
 const url360 = new URL(
   "../KeyShotXR/BALCAO%20CPU%20FLEX%20.19.html",
   document.baseURI
 );
 
-const paginaAtual = new URL(window.location.href);
+const paginaAtual =
+  new URL(window.location.href);
 
 const visualizador =
   document.getElementById("visualizador");
@@ -845,6 +1231,212 @@ if (
   link360.href = url360.href;
 
 }
+
+/* ===================================
+   CONFIGURADOR BALCÃO CPU - V1.0
+=================================== */
+
+const opcaoBase =
+  document.getElementById("opcao-base");
+
+const opcaoCasulos =
+  document.getElementById("opcao-casulos");
+
+const opcaoSuporte =
+  document.getElementById("opcao-suporte");
+
+const cardBase =
+  document.getElementById("card-base");
+
+const cardCasulos =
+  document.getElementById("card-casulos");
+
+const cardSuporte =
+  document.getElementById("card-suporte");
+
+const textoBase =
+  document.getElementById("texto-base");
+
+const textoCasulos =
+  document.getElementById("texto-casulos");
+
+const resumoLista =
+  document.getElementById("resumo-lista");
+
+const semOpcionais =
+  document.getElementById("sem-opcionais");
+
+const resumoStatus =
+  document.getElementById("resumo-status");
+
+const totalOpcionais =
+  document.getElementById("total-opcionais");
+
+const textoContador =
+  document.getElementById("texto-contador");
+
+const botaoLimpar =
+  document.getElementById("limpar-configuracao");
+
+/* OBTER CONFIGURAÇÃO */
+
+function obterConfiguracao(){
+
+  return {
+
+    produto:"Balcão CPU",
+
+    base:opcaoBase.checked,
+
+    casulos:opcaoCasulos.checked,
+
+    suporte:opcaoSuporte.value || null
+
+  };
+
+}
+
+/* ATUALIZAR CONFIGURAÇÃO */
+
+function atualizarConfiguracao(){
+
+  const configuracao =
+    obterConfiguracao();
+
+  const acessorios = [];
+
+  /* BASE */
+
+  if(configuracao.base){
+
+    acessorios.push("Base");
+
+  }
+
+  cardBase.classList.toggle(
+    "selecionado",
+    configuracao.base
+  );
+
+  textoBase.textContent =
+    configuracao.base
+    ? "Base adicionada"
+    : "Adicionar base";
+
+  /* CASULOS */
+
+  if(configuracao.casulos){
+
+    acessorios.push("Casulos");
+
+  }
+
+  cardCasulos.classList.toggle(
+    "selecionado",
+    configuracao.casulos
+  );
+
+  textoCasulos.textContent =
+    configuracao.casulos
+    ? "Casulos adicionados"
+    : "Adicionar casulos";
+
+  /* SUPORTE */
+
+  if(configuracao.suporte){
+
+    acessorios.push(
+      configuracao.suporte
+    );
+
+  }
+
+  cardSuporte.classList.toggle(
+    "selecionado",
+    Boolean(configuracao.suporte)
+  );
+
+  /* RESUMO */
+
+  resumoLista.replaceChildren();
+
+  acessorios.forEach(function(acessorio){
+
+    const item =
+      document.createElement("li");
+
+    item.textContent = acessorio;
+
+    resumoLista.appendChild(item);
+
+  });
+
+  const quantidade =
+    acessorios.length;
+
+  resumoLista.hidden =
+    quantidade === 0;
+
+  semOpcionais.hidden =
+    quantidade > 0;
+
+  totalOpcionais.textContent =
+    quantidade;
+
+  textoContador.textContent =
+    quantidade === 1
+    ? "opção de acessório selecionada"
+    : "opções de acessórios selecionadas";
+
+  resumoStatus.textContent =
+    quantidade > 0
+    ? "PERSONALIZADO"
+    : "CONFIGURAÇÃO PADRÃO";
+
+  botaoLimpar.disabled =
+    quantidade === 0;
+
+}
+
+/* LIMPAR CONFIGURAÇÃO */
+
+function limparConfiguracao(){
+
+  opcaoBase.checked = false;
+
+  opcaoCasulos.checked = false;
+
+  opcaoSuporte.value = "";
+
+  atualizarConfiguracao();
+
+}
+
+/* EVENTOS */
+
+opcaoBase.addEventListener(
+  "change",
+  atualizarConfiguracao
+);
+
+opcaoCasulos.addEventListener(
+  "change",
+  atualizarConfiguracao
+);
+
+opcaoSuporte.addEventListener(
+  "change",
+  atualizarConfiguracao
+);
+
+botaoLimpar.addEventListener(
+  "click",
+  limparConfiguracao
+);
+
+/* INICIALIZAÇÃO SEM ACESSÓRIOS */
+
+limparConfiguracao();
 
 </script>
 
